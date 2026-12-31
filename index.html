@@ -147,7 +147,7 @@ body.lesson.touch #hint{top:calc(max(8px,env(safe-area-inset-top)) + 86px)}
 #board3{display:flex;align-items:center;gap:26px}
 #keyb div,#keya div{display:flex;gap:6px;margin-top:6px}#keyb .k2{padding-left:14px}
 #keyb kbd,#keya kbd{width:46px;height:42px;border-radius:8px;border:1.5px solid #3a362e;background:#0b0a08;color:#6d675c;font:inherit;font-size:18px;line-height:39px;text-align:center;box-sizing:border-box}
-#keyb kbd[data-k=ShiftLeft],#keya kbd[data-k=ShiftLeft],#keya kbd[data-k=ControlLeft]{width:78px}#keya{display:none}.arrows #keya{display:block}.arrows #keyb{display:none}#keya .a1 :first-child{margin-right:98px}#keya .a2 :first-child{margin-right:46px}#keyb .k3{margin-left:-46px}
+#keyb kbd[data-k=ShiftLeft],#keya kbd[data-k=ShiftLeft],#keya kbd[data-k=ControlRight]{width:78px}#keya{display:none}.arrows #keya{display:block}.arrows #keyb{display:none}#keya .a1 :first-child{margin-right:98px}#keya .a2 :first-child{margin-right:46px}#keyb .k3{margin-left:-46px}
 #keyb .hit,#keya .hit{border-color:#ffb000;background:#ffb000;color:#140d00;font-weight:700;animation:press 1s infinite}
 #keyb .down,#keya .down{border-color:#fff;background:#fff;color:#000;font-weight:700;animation:none;transform:translateY(3px)}
 #mousepic{width:58px;fill:#0b0a08;stroke:#6d675c;stroke-width:2}#mousepic .lmb.hit{fill:#ffb000;stroke:#ffb000;animation:press 1s infinite}
@@ -199,7 +199,7 @@ body.lesson.touch #hint{top:calc(max(8px,env(safe-area-inset-top)) + 86px)}
 <button id="throw" hidden aria-label="Throw bottle"><span id="knob"><svg viewBox="0 0 24 30"><path d="M9.5 2h5v8c3 2 4 4 4 7v11h-13V17c0-3 1-5 4-7z"/></svg><span id="left"></span></span><kbd class="keys" id="bkey">E</kbd><u></u></button>
 <div id="pad" aria-hidden="true"><i></i><u></u></div>
 <figure id="film" hidden aria-hidden="true"><figcaption>How it's done</figcaption><canvas></canvas></figure>
-<div id="coach" hidden aria-hidden="true"><p id="coachp"></p><div id="board3"><div id="keyb"><div class="k1"><kbd>Q</kbd><kbd data-k="KeyW">W</kbd><kbd data-k="KeyE">E</kbd><kbd>R</kbd><kbd>T</kbd></div><div class="k2"><kbd data-k="KeyA">A</kbd><kbd data-k="KeyS">S</kbd><kbd data-k="KeyD">D</kbd><kbd>F</kbd><kbd>G</kbd></div><div class="k3"><kbd data-k="ShiftLeft">Shift</kbd><kbd>Z</kbd><kbd>X</kbd><kbd>C</kbd><kbd>V</kbd></div></div><div id="keya"><div class="a1"><kbd data-k="ShiftLeft">Shift</kbd><kbd data-k="ArrowUp">↑</kbd></div><div class="a2"><kbd data-k="ControlLeft">Ctrl</kbd><kbd data-k="ArrowLeft">←</kbd><kbd data-k="ArrowDown">↓</kbd><kbd data-k="ArrowRight">→</kbd></div></div><svg id="mousepic" viewBox="0 0 60 88"><path class="lmb" d="M29 3v31H4V28C4 14 14 3 29 3z"/><path d="M31 3v31h25V28C56 14 46 3 31 3zM4 37h52v22a26 26 0 0 1-52 0z"/></svg></div></div>
+<div id="coach" hidden aria-hidden="true"><p id="coachp"></p><div id="board3"><div id="keyb"><div class="k1"><kbd>Q</kbd><kbd data-k="KeyW">W</kbd><kbd data-k="KeyE">E</kbd><kbd>R</kbd><kbd>T</kbd></div><div class="k2"><kbd data-k="KeyA">A</kbd><kbd data-k="KeyS">S</kbd><kbd data-k="KeyD">D</kbd><kbd>F</kbd><kbd>G</kbd></div><div class="k3"><kbd data-k="ShiftLeft">Shift</kbd><kbd>Z</kbd><kbd>X</kbd><kbd>C</kbd><kbd>V</kbd></div></div><div id="keya"><div class="a1"><kbd data-k="ShiftLeft">Shift</kbd><kbd data-k="ArrowUp">↑</kbd></div><div class="a2"><kbd data-k="ControlRight">Ctrl</kbd><kbd data-k="ArrowLeft">←</kbd><kbd data-k="ArrowDown">↓</kbd><kbd data-k="ArrowRight">→</kbd></div></div><svg id="mousepic" viewBox="0 0 60 88"><path class="lmb" d="M29 3v31H4V28C4 14 14 3 29 3z"/><path d="M31 3v31h25V28C56 14 46 3 31 3zM4 37h52v22a26 26 0 0 1-52 0z"/></svg></div></div>
 <p id="hint" style="opacity:0"></p>
 <p id="alert" role="status" hidden></p>
 
@@ -209,7 +209,7 @@ body.lesson.touch #hint{top:calc(max(8px,env(safe-area-inset-top)) + 86px)}
   <div class="bar"><div id="pager"><button id="back" aria-label="Earlier levels">‹</button><h2><span class="wide">Levels </span><b id="range"></b></h2><button id="fore" aria-label="Later levels">›</button></div><span id="total"></span><button id="who" hidden></button><button class="full" aria-label="Full screen"><svg viewBox="0 0 24 24"><path class="grow" d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/><path class="shrink" d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5"/></svg></button></div>
   <div id="grid"></div>
   <div id="extras"><div id="lessons"><span>Tutorial</span><button data-n="-1">1 Sneak</button><button data-n="-2">2 Listen</button><button data-n="-3">3 Throw</button></div><button id="boardb" hidden>Leaderboard</button></div>
-  <p class="how keys" style="max-width:none"><b>WASD</b> or <b>arrows</b> to move, <b>Shift</b> to creep, <b>E</b> or <b>left Ctrl</b> then <b>click</b> to throw a bottle.</p>
+  <p class="how keys" style="max-width:none"><b>WASD</b> or <b>arrows</b> to move, <b>Shift</b> to creep, <b>E</b> or <b>right Ctrl</b> then <b>click</b> to throw a bottle.</p>
   <p class="how drag" id="howto"><b>Stick</b> to move, <b>a little</b> to creep. Drag the <b>bottle</b> to throw. <b>Pinch</b> to zoom.</p>
 </main>
 
@@ -486,7 +486,7 @@ function useKeys(on) {
 }
 const spoken = text => {
   const touch = isTouch();
-  return text.replace('{Walk}', touch ? 'Push the stick all the way to walk' : arrows ? 'Walk with the arrow keys' : 'Walk with WASD or the arrow keys').replace('{Creep}', touch ? 'Push the stick only a little to creep silently' : 'Hold Shift to creep silently').replace('{Throw}', touch ? 'Drag the bottle to aim and let go to throw it' : 'Press ' + (arrows ? 'left Ctrl' : 'E') + ', aim with the mouse and click to throw a bottle');
+  return text.replace('{Walk}', touch ? 'Push the stick all the way to walk' : arrows ? 'Walk with the arrow keys' : 'Walk with WASD or the arrow keys').replace('{Creep}', touch ? 'Push the stick only a little to creep silently' : 'Hold Shift to creep silently').replace('{Throw}', touch ? 'Drag the bottle to aim and let go to throw it' : 'Press ' + (arrows ? 'right Ctrl' : 'E') + ', aim with the mouse and click to throw a bottle');
 };
 /* The coach steps in when a player gets stuck on a step: caught twice, three wrong moves, or a long wait.
    It works out the next move and shows it on a picture of the keyboard, or as a finger on the real stick and bottle. */
@@ -527,7 +527,7 @@ function drawCoach(on) {
   if (m.throw) {
     if (touch) say = 'Drag this way, then let go';
     else if (mouse.on) say = 'Point at the blue circle, then click';
-    else { say = arrows ? 'Press left Ctrl' : 'Press E'; hit.add(arrows ? 'ControlLeft' : 'KeyE'); }
+    else { say = arrows ? 'Press right Ctrl' : 'Press E'; hit.add(arrows ? 'ControlRight' : 'KeyE'); }
   } else if (m.wait === undefined) {
     const way = m.x ? m.x > 0 ? 3 : 1 : m.y > 0 ? 2 : 0, key = (arrows ? '↑←↓→' : 'WASD')[way];
     hit.add(arrows ? ['ArrowUp', 'ArrowLeft', 'ArrowDown', 'ArrowRight'][way] : 'Key' + key); if (m.creep) hit.add('ShiftLeft');
@@ -1508,8 +1508,8 @@ function results() {
 /* ───────── Input ───────── */
 const MOVE = ['KeyW', 'KeyA', 'KeyS', 'KeyD', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ShiftLeft', 'ShiftRight'];
 addEventListener('keydown', e => {
-  // left Ctrl takes out the bottle, so arrows and Shift must keep working while it is held
-  if (e.metaKey || e.altKey || e.ctrlKey && !(phase === 'play' && /^(ControlLeft|Arrow|Shift)/.test(e.code))) return;
+  // right Ctrl takes out the bottle, so arrows and Shift must keep working while it is held
+  if (e.metaKey || e.altKey || e.ctrlKey && !(phase === 'play' && /^(ControlRight|Arrow|Shift)/.test(e.code))) return;
   if (!$('account').hidden || !$('board').hidden) { if (e.code === 'Escape') goBack(); return; }       // typing a name must not steer the game
   if (MOVE.includes(e.code)) {
     keys.add(e.code);
@@ -1517,9 +1517,9 @@ addEventListener('keydown', e => {
     if (phase === 'play' && !e.code.startsWith('Shift') && arrows !== e.code.startsWith('Arrow')) useKeys(!arrows);
   }
   if (e.repeat) return;
-  if (!MOVE.includes(e.code) && !['KeyE', 'ControlLeft', 'KeyM', 'KeyP', 'KeyR', 'Escape'].includes(e.code)) oops();
+  if (!MOVE.includes(e.code) && !['KeyE', 'ControlRight', 'KeyM', 'KeyP', 'KeyR', 'Escape'].includes(e.code)) oops();
   if (e.code === 'KeyM') Snd.toggle();
-  if (e.code === 'KeyE' || e.code === 'ControlLeft') mouseAim(!mouse.on);
+  if (e.code === 'KeyE' || e.code === 'ControlRight') mouseAim(!mouse.on);
   if (e.code === 'Escape' && mouse.on) return mouseAim(false);
   if ((e.code === 'Escape' || e.code === 'KeyP') && phase === 'play') pause(!paused);
   if (e.code === 'KeyR' && phase === 'play') loadLevel(li);
