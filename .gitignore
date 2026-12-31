@@ -1,0 +1,14 @@
+# Player accounts and progress: never commit
+data/
+*.db
+*.db-shm
+*.db-wal
+*.db-journal
+accounts.json*
+
+# Local settings and logs
+.env
+.env.*
+.claude/settings.local.json
+node_modules/
+*.log
