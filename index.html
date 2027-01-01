@@ -1542,7 +1542,9 @@ const aimReach = () => THROW * Math.min(1, aimed() / AIM_MAX);
 const mouse = { on: false, x: 0, y: 0 };         // E turns aiming on, the mouse points, a click fires
 function aimNow() {                             // { a: angle, d: distance } while a throw is being aimed
   if (demo) return L.aim;
-  if (mouse.on && chase() && held()) return { a: eye.yaw, d: eye.reach };
+  if (mouse.on && chase()) {                    // where the crosshair in the middle of the screen meets the floor, as far as a throw goes
+    const [x, y] = ground(W / 2, H / 2), dx = x - player.x, dy = y - player.y; return { a: Math.atan2(dy, dx), d: Math.max(20, Math.min(THROW, Math.hypot(dx, dy))) };
+  }
   if (mouse.on) { const [mx, my] = in3d() ? ground(mouse.x, mouse.y) : [mouse.x / cam.s + cam.x, mouse.y / cam.s + cam.y], dx = mx - player.x, dy = my - player.y; return { a: Math.atan2(dy, dx), d: Math.min(THROW, Math.hypot(dx, dy)) }; }
   return aim.id !== null && aimed() > AIM_MIN ? { a: Math.atan2(aim.y - aim.y0, aim.x - aim.x0) + (chase() ? eye.yaw + Math.PI / 2 : 0), d: aimReach() } : null;
 }
@@ -2036,7 +2038,7 @@ cv.addEventListener('pointerdown', e => {
   stick.id = e.pointerId; stick.fixed = false; stick.x0 = stick.x = e.clientX; stick.y0 = stick.y = e.clientY;
   try { cv.setPointerCapture(e.pointerId); } catch {}
 });
-addEventListener('mousemove', e => { if (chase() && phase === 'play' && !paused && (held() || e.target === cv && !mouse.on && !isTouch())) turnEye(e.movementX, e.movementY); });
+addEventListener('mousemove', e => { if (chase() && phase === 'play' && !paused && (held() || e.target === cv && !isTouch())) turnEye(e.movementX, e.movementY); });
 document.addEventListener('pointerlockchange', () => { if (held() && !wantsLock()) return letGo();      // it came too late: a menu is open by now
   if (!held() && chase() && phase === 'play' && !paused && (!duo?.net || document.hasFocus())) pause(true); });      // Esc gives the pointer back
 cv.addEventListener('pointermove', e => {
@@ -2495,7 +2497,7 @@ function drawWorld() {
     gr.addColorStop(0, `rgba(${RED},${(calm ? .04 : .16) * k * k})`); gr.addColorStop(1, `rgba(${RED},${(calm ? .3 : .75) * k})`);
     ctx.fillStyle = gr; ctx.fillRect(0, 0, W, H);
   }
-  if (chase()) drawMini(shot);
+  if (chase()) { if (phase === 'play' && !isTouch() && player.bottles) drawCross(!!shot); drawMini(shot); }
   drawPad();
   if (stick.id !== null && !stick.fixed && phase === 'play') {
     const dx = stick.x - stick.x0, dy = stick.y - stick.y0, loud = Math.hypot(dx, dy) >= STICK_QUIET;
@@ -2515,7 +2517,7 @@ const TILT = 60 * Math.PI / 180, UP = Math.sin(TILT), LEAN = Math.cos(TILT), WAL
 const in3d = () => view.mode !== '2d' && view.ok;
 /* Behind the player: the camera turns with the mouse or a finger, and WASD and the stick go where it looks. It climbs when a
    wall stands between it and the player. The whole level is in the corner, with the walls that sound has shown so far. */
-const eye = { yaw: 0, tilt: .5, lean: .5, far: 118, reach: 150, x: 0, y: 0, t: 0, looked: -9, id: null, px: 0, py: 0, e: [0, 0, 0], R: [0, 1, 0], U: [0, 0, 1], F: [1, 0, 0], sx: 0, sy: 0 };
+const eye = { yaw: 0, tilt: .5, lean: .5, far: 118, x: 0, y: 0, t: 0, looked: -9, id: null, px: 0, py: 0, e: [0, 0, 0], R: [0, 1, 0], U: [0, 0, 1], F: [1, 0, 0], sx: 0, sy: 0 };
 const chase = () => view.mode === 'chase' && view.ok && !demo && !shared() && phase !== 'title';
 const held = () => document.pointerLockElement === cv;
 /* The mouse is locked while playing in this view, and free in every menu. Browsers refuse the lock for about a second after Esc,
@@ -2530,7 +2532,7 @@ function letGo() { if (held()) document.exitPointerLock(); }
 let turnSpeed = Math.max(20, Math.min(300, +store.get('turn') || 100));      // percent, from the settings; each device keeps its own
 function turnEye(dx, dy, k = .0026) {
   k *= turnSpeed / 100; dx = Math.max(-250, Math.min(250, dx)); dy = Math.max(-250, Math.min(250, dy)); eye.yaw += dx * k; eye.looked = now;
-  if (mouse.on && held()) eye.reach = Math.max(45, Math.min(THROW, eye.reach - dy * .7)); else eye.tilt = Math.max(.2, Math.min(1.1, eye.tilt + dy * k * .8));
+  eye.tilt = Math.max(.2, Math.min(1.1, eye.tilt + dy * k * .8));
 }
 function faceOpen() {                           // a level starts looking down the longest way
   let best = -1; for (let i = 0; i < 4; i++) { const a = i * Math.PI / 2; let d = 0; while (d < 2000 && !solid(Math.floor((player.x + Math.cos(a) * d) / T), Math.floor((player.y + Math.sin(a) * d) / T))) d += T / 2; if (d > best) { best = d; eye.yaw = a; } }
@@ -2925,6 +2927,13 @@ function remembered() {                         // the light map, over a faint t
   memox.globalCompositeOperation = 'source-over'; memox.globalAlpha = 1; memox.clearRect(0, 0, L.gw, L.gh); memox.drawImage(L.seen, 0, 0);
   memox.globalCompositeOperation = 'source-in'; memox.fillStyle = 'rgba(120,140,185,.3)'; memox.fillRect(0, 0, L.gw, L.gh);
   memox.globalCompositeOperation = 'source-over'; memox.drawImage(L.fc, 0, 0); return memo;
+}
+function drawCross(on) {                          // small while walking, bright and wider while aiming a grenade
+  const x = W / 2, y = H / 2, gap = on ? 7 : 4, end = on ? 17 : 9; ctx.setLineDash([]); ctx.lineCap = 'round';
+  for (const [w, c] of [[on ? 5 : 3.5, `rgba(0,0,0,${on ? .7 : .45})`], [on ? 2.4 : 1.6, on ? `rgb(${ICE})` : 'rgba(255,255,255,.55)']]) {
+    ctx.strokeStyle = ctx.fillStyle = c; ctx.lineWidth = w; ctx.beginPath(); for (const [a, b] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { ctx.moveTo(x + a * gap, y + b * gap); ctx.lineTo(x + a * end, y + b * end); } ctx.stroke();
+    ctx.beginPath(); ctx.arc(x, y, w * .7, 0, 7); ctx.fill();
+  }
 }
 const mini = document.createElement('canvas'), minix = mini.getContext('2d');
 function drawMini(shot) {                       // the whole level in the corner
