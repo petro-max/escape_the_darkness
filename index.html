@@ -526,6 +526,7 @@ for (const [en, de, fr] of [
   ['Green hatches in the floor hide you. {Sneak} on one, stand still, and guards walk over you.', 'Grüne Luken im Boden verstecken dich. {Sneak}, wenn du auf einer stehst, bleib still, und Wachen laufen über dich hinweg.', 'Les trappes vertes te cachent. {Sneak} sur une trappe, reste immobile, et les gardes passent au-dessus de toi.'],
   ['A hatch. {Sneak} on it and stand still to hide below the floor.', 'Eine Luke. {Sneak} und steh darauf still, um dich unter dem Boden zu verstecken.', 'Une trappe. {Sneak} et reste immobile dessus pour te cacher sous le sol.'],
   ['A blind hunter sleeps here. It follows the sound of steps. Stand still and it cannot find you.', 'Hier schläft ein blinder Jäger. Er folgt dem Klang von Schritten. Steh still, dann findet er dich nicht.', 'Un chasseur aveugle dort ici. Il suit le bruit des pas. Reste immobile et il ne te trouvera pas.'],
+  ['Your browser has switched 3D off. Turn on graphics acceleration in the browser settings, then close the browser completely and open it again.', 'Dein Browser hat 3D abgeschaltet. Schalte in den Browser-Einstellungen die Grafikbeschleunigung ein, schließe den Browser dann ganz und öffne ihn neu.', 'Ton navigateur a coupé la 3D. Active l’accélération graphique dans ses réglages, puis ferme-le complètement et rouvre-le.'],
   ['Hidden', 'Versteckt', 'Caché'], ['Hide and seek', 'Verstecken', 'Cache-cache'], ['Hide and seek {0}', 'Verstecken {0}', 'Cache-cache {0}'], ['Pick a level.', 'Wähle ein Level.', 'Choisis un niveau.'],
   ['One of you is the guard, a different one each round. The others share the keys and have three minutes to get out.', 'Einer von euch ist die Wache, jede Runde ein anderer. Die übrigen teilen sich die Schlüssel und haben drei Minuten, um zu entkommen.', 'L’un de vous est le garde, un autre à chaque manche. Les autres partagent les clés et ont trois minutes pour sortir.'],
   ['You are the guard. Listen for steps and catch everyone before they get out.', 'Du bist die Wache. Achte auf Schritte und fang alle, bevor sie entkommen.', 'Tu es le garde. Écoute les pas et attrape tout le monde avant la sortie.'],
@@ -2076,7 +2077,7 @@ function show(id) {
   for (const s of ['langs', 'home', 'feats', 'shop', 'title', 'pause', 'end', 'account', 'board', 'multi']) $(s).hidden = s !== id;
   $('pad').style.visibility = id === 'hud' ? 'visible' : 'hidden'; holdStill(['hud', 'pause', 'end'].includes(id));
   $('hud').hidden = $('kit').hidden = id !== 'hud' && id !== 'pause';
-  $('throw').hidden = $('sneak').hidden = id !== 'hud'; $('nade').hidden = id !== 'hud' || !!duo || !!L.steps; $('pov').hidden = id !== 'hud' || shared() || !view.had;
+  $('throw').hidden = $('sneak').hidden = id !== 'hud'; $('nade').hidden = id !== 'hud' || !!duo || !!L.steps; $('pov').hidden = id !== 'hud' || shared();
   $('duohud').hidden = !duo || id !== 'hud' && id !== 'pause'; $('duohud').className = duo?.net ? 'net' : 'two';
   if (shared()) $('kit').hidden = $('throw').hidden = true;
   $('skip').hidden = id !== 'hud' || !L.steps; boxed = '';      // placed again with the text box
@@ -2776,7 +2777,7 @@ function eyeLens() {
   for (let i = 0; i < 3; i++) m.push(ax * R[i] + sx * F[i], ay * U[i] + sy * F[i], A * F[i], F[i]);
   const w = -dot3(F, e); return [...m, -ax * dot3(R, e) + sx * w, -ay * dot3(U, e) + sy * w, A * w + Z, w];
 }
-const flat = document.createElement('canvas'), flatx = flat.getContext('2d'), glc = $('gl');
+const flat = document.createElement('canvas'), flatx = flat.getContext('2d'); let glc = $('gl');
 function layFlat() {                            // where the floor is painted this frame
   const k = view.k = chase() ? Math.min(2, (isTouch() ? 1100 : 1600) / Math.max(L.w, L.h)) : Math.min(cam.s * dpr, 1600 / Math.max(L.w, L.h)), w = Math.ceil(L.w * k), h = Math.ceil(L.h * k);
   if (flat.width !== w || flat.height !== h) { flat.width = w; flat.height = h; }
@@ -2808,7 +2809,7 @@ function ground(px, py) {                       // and back, to a point on the f
 const figureSize = () => phase === 'title' ? 1.3 : chase() ? .78 : Math.min(cam.s < .45 ? 2.1 : 1.7, Math.max(1.3, 1.15 / cam.s));
 const Solid = {
   start() {
-    const gl = this.gl = glc.getContext('webgl', { antialias: true, alpha: false, powerPreference: 'high-performance' }); if (!gl) return;
+    const gl = this.gl = glc.getContext('webgl', { antialias: true, alpha: false, powerPreference: view.tries ? 'default' : 'high-performance' }); if (!gl) throw new Error('the browser gives no 3D graphics');
     const build = (v, f) => {
       const p = gl.createProgram();
       for (const [type, code] of [[gl.VERTEX_SHADER, v], [gl.FRAGMENT_SHADER, 'precision mediump float;' + f]]) { const s = gl.createShader(type); gl.shaderSource(s, code); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); gl.attachShader(p, s); }
@@ -2833,7 +2834,7 @@ const Solid = {
     this.house = gl.createBuffer(); this.level = null;
     this.pics = [0, 1].map(() => { const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t); for (const [k, x] of [[gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR]]) gl.texParameteri(gl.TEXTURE_2D, k, x); return t; });
     gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true); gl.clearColor(0, 0, 0, 1); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.depthFunc(gl.LEQUAL);
-    view.ok = view.had = true;
+    view.ok = true;
   },
   raise() {                                     // walls of this level: tops stay black, sides and rims answer to light
     const gl = this.gl, v = [], h = this.high = chase() ? TALL : WALL, rim = 2.6 * Math.min(1.5, fat()), quad = (a, b, c, d) => v.push(...a, ...b, ...c, ...a, ...c, ...d);
@@ -3221,14 +3222,25 @@ function drawGlows() {                          // on the floor: a shine under k
   }
 }
 function setView(to = view.mode) {
-  view.mode = to; glc.hidden = !in3d(); if (!view.had) $('pov').hidden = true; if (L) fit();
-  for (const b of document.querySelectorAll('.view3')) { b.textContent = tl(!in3d() ? 'View: 2D' : view.mode === 'chase' ? 'View: behind you' : 'View: 3D from above'); b.hidden = !view.had; }
+  view.mode = to; glc.hidden = !in3d(); if (L) fit();
+  for (const b of document.querySelectorAll('.view3')) { b.textContent = tl(!in3d() ? 'View: 2D' : view.mode === 'chase' ? 'View: behind you' : 'View: 3D from above'); }
 }
-function noSolid(e) { console.warn('3D view is off:', e); view.ok = false; setView(); }
-try { Solid.start(); } catch (e) { noSolid(e); }
+/* 3D can stop at any time: the browser may take the graphics away, or refuse them. The game goes on in 2D, and 3D is tried again by itself,
+   each time on a new canvas, because a canvas that lost its graphics may never get them back. */
+view.tries = 0; let retry = 0, since3d = 0;
+function noSolid(e) {
+  console.warn('3D view is off:', e); view.ok = false; if (performance.now() - since3d > 30000) view.tries = 0; setView();
+  clearTimeout(retry); if (view.tries < 6) retry = setTimeout(newSolid, [300, 1000, 3000, 8000, 20000, 60000][view.tries]);
+}
+function newSolid() {                           // true if 3D works again
+  clearTimeout(retry); if (view.ok) return true; view.tries++;
+  const c = document.createElement('canvas'), old = glc; c.id = 'gl'; c.hidden = true; for (const q of old.attributes) if (!['id', 'hidden', 'width', 'height'].includes(q.name)) c.setAttribute(q.name, q.value);
+  old.replaceWith(c); glc = c; try { Solid.gl?.getExtension('WEBGL_lose_context')?.loseContext(); } catch {} Solid.gl = null; minding();
+  try { Solid.start(); since3d = performance.now(); setView(); return true; } catch (e) { noSolid(e); return false; }
+}
+function minding() { const c = glc; c.addEventListener('webglcontextlost', e => { e.preventDefault(); if (c === glc && view.ok) noSolid('graphics were lost'); }); }
+minding(); try { Solid.start(); since3d = performance.now(); } catch (e) { noSolid(e); }
 setView();
-glc.addEventListener('webglcontextlost', e => { e.preventDefault(); noSolid('graphics were lost'); });
-glc.addEventListener('webglcontextrestored', () => { try { Solid.start(); } catch (e) { noSolid(e); } setView(); });
 let zoomed = 0;
 cv.addEventListener('wheel', e => {             // closer, and the camera walks along; on a shared screen both must stay in sight
   if (phase !== 'play' || paused || shared() || e.ctrlKey) return;
@@ -3237,7 +3249,10 @@ cv.addEventListener('wheel', e => {             // closer, and the camera walks 
   clearTimeout(zoomed); zoomed = setTimeout(() => { if (L) drawMask(); }, 160);
 }, { passive: false });
 const flipView = () => {
-  const gone = !view.ok; if (gone) { try { Solid.start(); } catch {} if (!view.ok) return; }      // 3D had stopped: try to bring it back
+  const gone = !view.ok; if (gone && !newSolid()) {      // 3D had stopped, and does not come back: say why
+    const text = tl('Your browser has switched 3D off. Turn on graphics acceleration in the browser settings, then close the browser completely and open it again.');
+    if (phase === 'play' && !paused) { $('hint').textContent = text; $('hint').style.opacity = 1; L.told = time + 5; } else for (const b of document.querySelectorAll('.view3')) b.textContent = text; return;
+  }
   const to = gone ? 'chase' : VIEWS[(VIEWS.indexOf(view.mode) + 1) % 3]; store.set('camera', to); setView(to); dropAim(); eye.id = null; if (!stick.fixed) stick.id = null; if (!chase()) letGo(); else if (!paused && phase === 'play') grab(); };
 $('nade').onpointerdown = e => { e.preventDefault(); nextNade(); }; $('nade').onclick = e => { if (!e.detail) nextNade(); };
 $('pov').onpointerdown = e => { e.preventDefault(); flipView(); };      // at once, also while the other thumb steers
