@@ -288,7 +288,7 @@ body.lesson.touch #hint{top:calc(max(8px,env(safe-area-inset-top)) + 86px)}
   <h2>Paused</h2>
   <div class="row"><button id="resume">Resume</button><button id="again">Restart level</button><button id="quit">All levels</button></div>
   <button class="view3">View: 3D</button>
-  <p class="how keys" data-t><b>Esc</b> pause, <b>R</b> restart, <b>M</b> sound, <b>V</b> 2D or 3D, <b>mouse wheel</b> zoom</p>
+  <p class="how keys" data-t><b>Esc</b> pause, <b>R</b> restart, <b>M</b> sound, <b>V</b> change view, <b>mouse wheel</b> zoom</p>
 </section>
 
 <section class="screen" id="account" hidden>
@@ -342,6 +342,9 @@ for (const [en, de, fr] of [
   ['★ Shop', '★ Laden', '★ Boutique'],
   ['Shop', 'Laden', 'Boutique'],
   ['View: 3D', 'Ansicht: 3D', 'Vue : 3D'],
+  ['View: behind you', 'Ansicht: von hinten', 'Vue : de dos'], ['View: 3D from above', 'Ansicht: 3D von oben', 'Vue : 3D du dessus'],
+  ['Esc: menu and mouse pointer', 'Esc: Menü und Mauszeiger', 'Échap : menu et pointeur'], ['Click to look around with the mouse', 'Klicke, um dich mit der Maus umzusehen', 'Clique pour regarder avec la souris'],
+  ['Push the stick to walk and drag anywhere to look', 'Lauf mit dem Stick und wische zum Umsehen', 'Marche avec le stick et glisse pour regarder'], ['Walk with the arrow keys and look with the mouse', 'Lauf mit den Pfeiltasten und schau mit der Maus', 'Marche avec les flèches et regarde avec la souris'], ['Walk with WASD and look with the mouse', 'Lauf mit WASD und schau mit der Maus', 'Marche avec WASD et regarde avec la souris'],
   ['View: 2D', 'Ansicht: 2D', 'Vue : 2D'],
   ['Back', 'Zurück', 'Retour'],
   ['‹ Back', '‹ Zurück', '‹ Retour'],
@@ -355,7 +358,7 @@ for (const [en, de, fr] of [
   ['Leaderboard', 'Bestenliste', 'Classement'],
   ['<b>WASD</b> or <b>arrows</b> to move, <b>Shift</b> to sneak, <b>E</b> or <b>right Ctrl</b> then <b>click</b> to throw a grenade.', '<b>WASD</b> oder <b>Pfeiltasten</b> zum Laufen, <b>Shift</b> zum Schleichen, <b>E</b> oder <b>Strg rechts</b> und dann <b>Klick</b>, um eine Granate zu werfen.', '<b>WASD</b> ou <b>flèches</b> pour marcher, <b>Maj</b> pour avancer sans bruit, <b>E</b> ou <b>Ctrl droite</b> puis <b>clic</b> pour lancer une grenade.'],
   ['<b>Stick</b> to move, tap <b>Sneak</b> to be silent. Drag the <b>grenade</b> to throw. <b>Pinch</b> to zoom.', '<b>Stick</b> zum Laufen, <b>Leise</b> antippen zum Schleichen. Zieh die <b>Granate</b> zum Werfen. Mit <b>zwei Fingern</b> zoomen.', '<b>Stick</b> pour marcher, touche <b>Furtif</b> pour ne pas faire de bruit. Fais glisser la <b>grenade</b> pour la lancer. <b>Pince</b> pour zoomer.'],
-  ['<b>Esc</b> pause, <b>R</b> restart, <b>M</b> sound, <b>V</b> 2D or 3D, <b>mouse wheel</b> zoom', '<b>Esc</b> Pause, <b>R</b> Neustart, <b>M</b> Ton, <b>V</b> 2D oder 3D, <b>Mausrad</b> Zoom', '<b>Échap</b> pause, <b>R</b> recommencer, <b>M</b> son, <b>V</b> 2D ou 3D, <b>molette</b> zoom'],
+  ['<b>Esc</b> pause, <b>R</b> restart, <b>M</b> sound, <b>V</b> change view, <b>mouse wheel</b> zoom', '<b>Esc</b> Pause, <b>R</b> Neustart, <b>M</b> Ton, <b>V</b> Ansicht wechseln, <b>Mausrad</b> Zoom', '<b>Échap</b> pause, <b>R</b> recommencer, <b>M</b> son, <b>V</b> changer de vue, <b>molette</b> zoom'],
   ['Pause', 'Pause', 'Pause'],
   ['Full screen', 'Vollbild', 'Plein écran'],
   ['Toggle sound', 'Ton an oder aus', 'Activer ou couper le son'],
@@ -601,7 +604,7 @@ function readPage() {
 function writePage() {
   document.documentElement.lang = lang || 'en';
   for (const [put, en] of written) put(tl(en));
-  useKeys(arrows); setView(view.on); $('langb').textContent = tl('Language: {0}', LANGS[lang || 'en']);
+  useKeys(arrows); setView(); $('langb').textContent = tl('Language: {0}', LANGS[lang || 'en']);
 }
 function setLang(to) { lang = to; store.set('lang', to); writePage(); }
 let afterLang = null;
@@ -843,7 +846,7 @@ function useKeys(on) {
 }
 const spoken = text => {
   const touch = isTouch();
-  return tl(text).replace('{Walk}', tl(touch ? 'Push the stick to walk' : arrows ? 'Walk with the arrow keys' : 'Walk with WASD or the arrow keys')).replace('{Sneak}', tl(touch ? 'Tap Sneak to walk silently' : 'Hold Shift to sneak silently')).replace('{Throw}', touch ? tl('Drag the grenade to aim and let go to throw it') : tl('Press {0}, aim with the mouse and click to throw a grenade', arrows ? tl('right Ctrl') : 'E'));
+  return tl(text).replace('{Walk}', tl(chase() ? touch ? 'Push the stick to walk and drag anywhere to look' : arrows ? 'Walk with the arrow keys and look with the mouse' : 'Walk with WASD and look with the mouse' : touch ? 'Push the stick to walk' : arrows ? 'Walk with the arrow keys' : 'Walk with WASD or the arrow keys')).replace('{Sneak}', tl(touch ? 'Tap Sneak to walk silently' : 'Hold Shift to sneak silently')).replace('{Throw}', touch ? tl('Drag the grenade to aim and let go to throw it') : tl('Press {0}, aim with the mouse and click to throw a grenade', arrows ? tl('right Ctrl') : 'E'));
 };
 /* The coach steps in when a player gets stuck on a step: caught twice, three wrong moves, or a long wait.
    It works out the next move and shows it on a picture of the keyboard, or as a finger on the real stick and bottle. */
@@ -880,7 +883,9 @@ function drawCoach(on) {
   $('coach').hidden = !on;
   for (const b of [pad, but, quiet]) { b.classList.remove('help'); b.lastChild.style.opacity = 0; }
   if (!on) return;
-  const m = nextMove(), hit = new Set(), tap = touch && !m.throw && m.wait === undefined && m.sneak !== sneaking; let say = m.wait;
+  const m = nextMove(), seenAs = (x, y) => { const c = Math.cos(eye.yaw), s = Math.sin(eye.yaw); return chase() ? [y * c - x * s, -x * c - y * s] : [x, y]; }, hit = new Set();
+  if (m.x !== undefined) { const [a, b] = seenAs(m.x, m.y); if (Math.abs(a) > Math.abs(b)) { m.x = Math.sign(a); m.y = 0; } else { m.x = 0; m.y = Math.sign(b); } }
+  const tap = touch && !m.throw && m.wait === undefined && m.sneak !== sneaking; let say = m.wait;
   if (m.throw) {
     if (touch) say = tl('Drag this way, then let go');
     else if (mouse.on) say = tl('Point at the blue circle, then click');
@@ -896,7 +901,7 @@ function drawCoach(on) {
   if (!touch || m.wait !== undefined) return;
   // a finger that presses, slides and lets go, again and again
   let x = m.x, y = m.y, far = tap ? 0 : 56, el = tap ? quiet : pad;
-  if (m.throw) { const q = throwTarget(), dx = q.x - player.x, dy = q.y - player.y, d = Math.hypot(dx, dy); x = dx / d; y = dy / d; far = AIM_MAX * Math.min(1, d / THROW); el = but; }
+  if (m.throw) { const q = throwTarget(), dx = q.x - player.x, dy = q.y - player.y, d = Math.hypot(dx, dy); [x, y] = seenAs(dx / d, dy / d); far = AIM_MAX * Math.min(1, d / THROW); el = but; }
   const t = now % 1.8 / 1.8, go = Math.min(1, Math.max(0, (t - .15) / .35)), ease = go * go * (3 - 2 * go);
   el.classList.add('help'); el.lastChild.style.opacity = t < .1 ? t * 10 : t > .85 ? (1 - t) / .15 : 1;
   el.lastChild.style.transform = `translate(${x * far * ease}px,${y * far * ease}px)`;
@@ -984,12 +989,13 @@ function drawFilm() {
   const face = S.throwAt > 0 ? Math.atan2(S.mark[1] - py, S.mark[0] - px) : goes(t, S.path)[2], [hx, hy] = P(px, py);
   drawHero(g, { x: hx, y: hy, a: turn(face), gait: t * (S.sneak ? 6 : 11), go: moving ? 1 : 0, slow: S.sneak ? 1 : 0, k: .6, hold: S.throwAt > 0 && t > .8 && t < S.throwAt });
   // hands
-  const dir = goes(t, S.path)[2], down = moving, slow = !!S.sneak, seg = Math.abs(Math.cos(dir)) > .7 ? Math.cos(dir) > 0 ? 3 : 1 : Math.sin(dir) > 0 ? 2 : 0;
+  const dir = goes(t, S.path)[2], down = moving, slow = !!S.sneak, seg = chase() ? 0 : Math.abs(Math.cos(dir)) > .7 ? Math.cos(dir) > 0 ? 3 : 1 : Math.sin(dir) > 0 ? 2 : 0;
   if (touch) {
     const bottle = S.throwAt > 0, cx = tall ? 69 : bottle ? 84 : 64, cy = tall ? bottle ? 70 : 88 : 82, r = 15;
     let x = 0, y = 0, held = down;
     if (bottle) { const [a, b] = P(...S.mark), [q, w] = P(px, py), d = Math.hypot(a - q, b - w); x = (a - q) / d * 13 * aimed; y = (b - w) / d * 13 * aimed; held = t > .7 && t < S.throwAt; if (!held) x = y = 0; }
     else if (down) { const far = 13; x = tall ? Math.sin(dir) * far : Math.cos(dir) * far; y = tall ? Math.cos(dir) * far : Math.sin(dir) * far; }
+    if (chase()) [x, y] = tall ? [x, -y] : [y, -x];                       // forward is up on the stick
     g.lineWidth = 1.3; g.strokeStyle = bottle ? '#a9dcef' : '#8d95a8'; dot(cx, cy, r); g.stroke();
     if (!bottle) cap(tall ? 52 : 92, tall ? 44 : 74, 34, tl('Sneak'), slow && t > .25);
     g.fillStyle = held ? '#ffb000' : '#76809a'; dot(cx + x, cy + y, 6); g.fill();
@@ -1195,7 +1201,7 @@ const Snd = {
   // loudness and pan of a world position relative to the player
   at(x, y, range) {
     const dx = x - player.x, d = Math.hypot(dx, y - player.y);
-    return { v: Math.max(.05, 1 - d / range) ** 1.5, pan: dx / 420 };
+    return { v: Math.max(.05, 1 - d / range) ** 1.5, pan: (chase() ? (y - player.y) * Math.cos(eye.yaw) - dx * Math.sin(eye.yaw) : dx) / 420 };
   },
   guardStep(x, y) {
     if (!this.ready()) return;
@@ -1299,7 +1305,8 @@ function loadLevel(n) {
   const G = isTouch() && H > W ? turned(generate(n)) : generate(n), { cols, rows } = G, at = q => ({ ...q, x: (q.c + .5) * T, y: (q.r + .5) * T });
   if (n !== li && !isTouch()) cam.z = 1;        // a new level starts with the whole map
   li = n; demo = n === 0;
-  L = { ...G, w: cols * T, h: rows * T, gw: cols * SUB, gh: rows * SUB, exit: at(G.exit), swing: 0, beam: null, doorKeys: G.doorKeys.map(at),
+  const before = L, same = before?.seen && before.of === n && before.flipped === G.flipped;      // another try keeps what was seen
+  L = { ...G, of: n, w: cols * T, h: rows * T, gw: cols * SUB, gh: rows * SUB, exit: at(G.exit), swing: 0, beam: null, doorKeys: G.doorKeys.map(at),
     cables: G.cables.map(q => ({ ...at(q), seed: (q.c * 7 + q.r * 13) % 10 })), creaks: G.creaks.map(at), creakSet: new Set(G.creaks.map(q => q.r * cols + q.c)) };
   waves = []; ripples = []; ghosts = []; catcher = null; bottle = null; booms = []; dropAim();
   for (const l of L.lasers) { l.x = (l.x0 + l.x1) / 2; l.y = (l.y0 + l.y1) / 2; l.was = true; }
@@ -1326,10 +1333,11 @@ function loadLevel(n) {
   }
   light = new Float32Array(L.gw * L.gh); cold = new Float32Array(L.gw * L.gh);
   L.fc = document.createElement('canvas'); L.fc.width = L.gw; L.fc.height = L.gh;
+  L.seen = same ? before.seen : document.createElement('canvas'); if (!same) { L.seen.width = L.gw; L.seen.height = L.gh; }
   L.fx = L.fc.getContext('2d'); L.img = L.fx.createImageData(L.gw, L.gh);
   const s = at(G.start);
   player = { x: s.x, y: s.y, vx: 0, vy: 0, a: 0, stride: 0, panic: 0, calm: true, bottles: G.bottles, creak: -1 };
-  time = 0; sparkT = 1; beatT = 0;
+  time = 0; sparkT = 1; beatT = 0; faceOpen();
   phase = 'play'; phaseT = 0; paused = false; coach.wrong = coach.stuck = 0; document.body.classList.toggle('lesson', !!L.steps); $('hint').style.width = boxed = ''; $('coach').hidden = true;
   if (!stick.fixed) stick.id = null;            // a thumb on the fixed stick keeps steering after a restart
   fit();
@@ -1341,7 +1349,7 @@ function loadLevel(n) {
   show('hud'); kit();
 }
 function turnLevel() {
-  const o = L, p = player, foes = enemies, b = bottle, was = [time, sparkT, beatT, paused, $('hint').textContent, $('hint').style.opacity];
+  const o = L, p = player, foes = enemies, b = bottle, was = [time, sparkT, beatT, paused, $('hint').textContent, $('hint').style.opacity, eye.yaw];
   const swap = q => ({ ...q, x: q.y, y: q.x }), angle = a => Math.PI / 2 - a;
   loadLevel(li);
   L.doorKeys = o.doorKeys.map(q => ({ ...swap(q), c: q.r, r: q.c }));
@@ -1352,7 +1360,7 @@ function turnLevel() {
     Object.assign(e, { x: f.y, y: f.x, a: angle(f.a), t: f.t, foot: f.foot, next: f.next, mode: f.mode, wait: f.wait, trail: f.trail && f.trail.map(swap) });
   });
   if (b) bottle = { ...swap(b), x0: b.y0, y0: b.x0 };
-  if (o.beam) openDoor(true);
+  eye.yaw = Math.PI / 2 - was[6]; if (o.beam) openDoor(true);
   for (const k of ['swing', 'told', 'tried', 'step', 'walked', 'sneaked']) L[k] = o[k];
   [time, sparkT, beatT] = was; $('hint').textContent = was[4]; $('hint').style.opacity = was[5];
   kit(); cam.x = null;
@@ -1423,6 +1431,10 @@ function emit(x, y, max, speed, opt = {}) {
 /* ───────── Simulation ───────── */
 function readInput() {
   if (demo) return bot();
+  const q = handles(); if (!q.v || !chase()) return q;
+  const c = Math.cos(eye.yaw), s = Math.sin(eye.yaw); return { x: -q.y * c - q.x * s, y: -q.y * s + q.x * c, v: q.v };      // up is where the camera looks
+}
+function handles() {
   let x = 0, y = 0, slow = keys.has('ShiftLeft') || keys.has('ShiftRight') || sneaking;
   if (keys.has('KeyA') || keys.has('ArrowLeft')) x--;
   if (keys.has('KeyD') || keys.has('ArrowRight')) x++;
@@ -1507,8 +1519,9 @@ const aimReach = () => THROW * Math.min(1, aimed() / AIM_MAX);
 const mouse = { on: false, x: 0, y: 0 };         // E turns aiming on, the mouse points, a click fires
 function aimNow() {                             // { a: angle, d: distance } while a throw is being aimed
   if (demo) return L.aim;
+  if (mouse.on && chase() && held()) return { a: eye.yaw, d: eye.reach };
   if (mouse.on) { const [mx, my] = in3d() ? ground(mouse.x, mouse.y) : [mouse.x / cam.s + cam.x, mouse.y / cam.s + cam.y], dx = mx - player.x, dy = my - player.y; return { a: Math.atan2(dy, dx), d: Math.min(THROW, Math.hypot(dx, dy)) }; }
-  return aim.id !== null && aimed() > AIM_MIN ? { a: Math.atan2(aim.y - aim.y0, aim.x - aim.x0), d: aimReach() } : null;
+  return aim.id !== null && aimed() > AIM_MIN ? { a: Math.atan2(aim.y - aim.y0, aim.x - aim.x0) + (chase() ? eye.yaw + Math.PI / 2 : 0), d: aimReach() } : null;
 }
 function mouseAim(on) {
   if (on && (phase !== 'play' || paused || !player.bottles)) return;
@@ -1845,6 +1858,7 @@ function show(id) {
   if (id !== 'hud' && id !== 'pause') $('hint').style.opacity = 0;
   const b = id !== 'hud' && ($(id).querySelector('.now') || $(id).querySelector('button:not([hidden]):enabled'));
   if (b) b.focus({ preventScroll: true }); else if (document.activeElement) document.activeElement.blur();
+  if (id === 'hud') grab(); else letGo();
 }
 function current() {
   let n = 1; while (n <= NIGHTMARE && unlocked(n + 1)) n++;
@@ -1964,6 +1978,17 @@ cv.addEventListener('pointerdown', e => {
       return;
     }
   }
+  if (chase() && playing) {
+    if (e.pointerType === 'mouse') {
+      mouse.x = e.clientX; mouse.y = e.clientY;
+      if (e.button === 2) return mouseAim(!mouse.on);
+      if (mouse.on && !e.button) { if (!bottle) { const { a, d } = aimNow(); mouseAim(false); throwBottle(a, d); } return; }
+      if (L.steps && L.steps[L.step][2] === 'throw') oops();
+      return grab();
+    }
+    if (eye.id === null) { eye.id = e.pointerId; eye.px = e.clientX; eye.py = e.clientY; try { cv.setPointerCapture(e.pointerId); } catch {} }
+    return;
+  }
   if (e.pointerType === 'touch' && playing) {
     fingers.set(e.pointerId, { x: e.clientX, y: e.clientY });
     if (fingers.size === 2) { if (!stick.fixed) stick.id = null; Object.assign(pinch, { on: true, d: spread(), z: cam.z }); }    // a second finger on the map zooms
@@ -1979,7 +2004,10 @@ cv.addEventListener('pointerdown', e => {
   stick.id = e.pointerId; stick.fixed = false; stick.x0 = stick.x = e.clientX; stick.y0 = stick.y = e.clientY;
   try { cv.setPointerCapture(e.pointerId); } catch {}
 });
+addEventListener('mousemove', e => { if (chase() && phase === 'play' && !paused && (held() || e.buttons & 1 && !mouse.on && !isTouch())) turnEye(e.movementX, e.movementY); });
+document.addEventListener('pointerlockchange', () => { if (!held() && chase() && phase === 'play' && !paused && (!duo?.net || document.hasFocus())) pause(true); });      // Esc gives the pointer back
 cv.addEventListener('pointermove', e => {
+  if (e.pointerId === eye.id) { turnEye(e.clientX - eye.px, e.clientY - eye.py, .0065); eye.px = e.clientX; eye.py = e.clientY; return; }
   const f = fingers.get(e.pointerId);
   if (f) { f.x = e.clientX; f.y = e.clientY; if (pinch.on && fingers.size === 2) zoomTo(pinch.z * spread() / pinch.d); }
   if (e.pointerId !== stick.id) return;
@@ -1989,7 +2017,7 @@ cv.addEventListener('pointermove', e => {
   if (m > STICK_MAX) { stick.x0 += dx * (1 - STICK_MAX / m); stick.y0 += dy * (1 - STICK_MAX / m); }   // base follows the thumb
 });
 for (const n of ['pointerup', 'pointercancel']) cv.addEventListener(n, e => {
-  fingers.delete(e.pointerId);
+  fingers.delete(e.pointerId); if (e.pointerId === eye.id) eye.id = null;
   if (pinch.on && fingers.size < 2) { if (cam.z < 1.08) zoomTo(1); drawMask(); }
   if (!fingers.size) pinch.on = false;                                     // steer again once both fingers are up
   if (e.pointerId !== stick.id) return;
@@ -2040,7 +2068,7 @@ $('throw').addEventListener('pointermove', e => {
 });
 $('throw').addEventListener('pointerup', e => {
   if (e.pointerId !== aim.id) return;
-  const far = aimed() > AIM_MIN, a = Math.atan2(aim.y - aim.y0, aim.x - aim.x0), reach = aimReach(), used = aim.used;
+  const far = aimed() > AIM_MIN, a = Math.atan2(aim.y - aim.y0, aim.x - aim.x0) + (chase() ? eye.yaw + Math.PI / 2 : 0), reach = aimReach(), used = aim.used;
   dropAim();
   if (far) throwBottle(a, reach); else if (!used) throwBottle();
 });
@@ -2070,7 +2098,7 @@ $('pbtn').onclick = () => pause(!paused);
 
 /* ───────── Camera ───────── */
 const cam = { s: 1, x: 0, y: 0, base: 1, z: 1, top: 70, end: 70, left: 0, right: 0 };          // z is the pinch zoom; 1 shows the whole map
-const fat = () => Math.min(1.9, Math.max(1, .7 / cam.s));                  // thicker lines and figures when the map is drawn small
+const fat = () => chase() ? 1 : Math.min(1.9, Math.max(1, .7 / cam.s));                  // thicker lines and figures when the map is drawn small
 function zoomTo(z) {
   z = Math.max(1, Math.min(z, Math.max(1, 1.8 / cam.base)));
   cam.z = z; cam.s = cam.base * z;
@@ -2096,7 +2124,7 @@ function fit() {
 }
 function drawMask() {
   // the outline is drawn once, in white; each frame it is only coloured by the light map
-  const m = L.mask = document.createElement('canvas'), k = Math.min(cam.s * dpr, 3000 / Math.max(L.w, L.h)), w = fat(), g = m.getContext('2d');
+  const m = L.mask = document.createElement('canvas'), k = chase() ? Math.min(2, 2048 / Math.max(L.w, L.h)) : Math.min(cam.s * dpr, 3000 / Math.max(L.w, L.h)), w = fat(), g = m.getContext('2d');
   m.width = Math.ceil(L.w * k); m.height = Math.ceil(L.h * k);
   g.scale(k, k); g.lineCap = 'round'; g.strokeStyle = '#fff';
   g.globalAlpha = .2; g.lineWidth = 8.5 * w; g.stroke(L.outline);
@@ -2318,7 +2346,7 @@ function drawWorld() {
     const a = Math.min(1, light[i]), c = Math.min(1, cold[i]), e = L.beam ? L.beam[i] * L.swing : 0, sum = a + c + e || 1;
     px[q] = (r * a + 170 * c + 255 * e) / sum; px[q + 1] = (g * a + 225 * c + 232 * e) / sum; px[q + 2] = (b * a + 245 * c + 178 * e) / sum; px[q + 3] = Math.min(1, (a + c + e) * 1.15) * 255;
   }
-  L.fx.putImageData(L.img, 0, 0);
+  L.fx.putImageData(L.img, 0, 0); if (!demo) L.seen.getContext('2d').drawImage(L.fc, 0, 0);
   const s = deep ? view.k : cam.s * dpr, ox = deep ? 0 : cam.x, oy = deep ? 0 : cam.y;
   ctx.setTransform(s, 0, 0, s, -ox * s, -oy * s);
   ctx.imageSmoothingEnabled = true;
@@ -2413,6 +2441,10 @@ function drawWorld() {
   } else { ctx = screen; try { Solid.draw(shot); if (shot) drawAim(shot, thick); } catch (e) { noSolid(e); } }
 
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  if (chase() && phase === 'play') for (const q of L.doorKeys.length ? L.doorKeys : [L.exit]) {      // a small mark over each goal, also behind walls
+    const [a, b] = project(q.x, q.y, 40), s = 5.5; if (a < 0 || a > W || b < 0 || b > H) continue;
+    ctx.fillStyle = `rgba(${L.doorKeys.length ? KEY : GOLD},.85)`; ctx.beginPath(); ctx.moveTo(a, b - s); ctx.lineTo(a + s, b); ctx.lineTo(a, b + s); ctx.lineTo(a - s, b); ctx.fill();
+  }
   // pointers to goals that are off screen: missing keys, then the door
   for (const q of [...(L.doorKeys.length ? L.doorKeys : [L.exit]), ...(duo?.net ? mates : [])]) {
     const [ex, ey] = deep ? project(q.x, q.y) : [(q.x - cam.x) * cam.s, (q.y - cam.y) * cam.s];
@@ -2425,6 +2457,7 @@ function drawWorld() {
     gr.addColorStop(0, `rgba(${RED},${(calm ? .04 : .16) * k * k})`); gr.addColorStop(1, `rgba(${RED},${(calm ? .3 : .75) * k})`);
     ctx.fillStyle = gr; ctx.fillRect(0, 0, W, H);
   }
+  if (chase()) drawMini(shot);
   drawPad();
   if (stick.id !== null && !stick.fixed && phase === 'play') {
     const dx = stick.x - stick.x0, dy = stick.y - stick.y0, loud = Math.hypot(dx, dy) >= STICK_QUIET;
@@ -2439,29 +2472,71 @@ function drawWorld() {
 /* ───────── 3D view ─────────
    Only another way to draw: rules, levels and online play know nothing about it. The floor is the flat drawing, used as a
    picture on the ground. Walls stand on it and take their light from the same light map, so darkness hides just as much. */
-const view = { on: store.get('view') !== '2d', ok: false, s: 1, D: 1, f: 1, cx: 0, cy: 0 };
+const VIEWS = ['chase', '3d', '2d'], view = { mode: VIEWS.includes(store.get('camera')) ? store.get('camera') : 'chase', ok: false, s: 1, D: 1, f: 1, cx: 0, cy: 0 };
 const TILT = 60 * Math.PI / 180, UP = Math.sin(TILT), LEAN = Math.cos(TILT), WALL = 20;
-const in3d = () => view.on && view.ok;
+const in3d = () => view.mode !== '2d' && view.ok;
+/* Behind the player: the camera turns with the mouse or a finger, and WASD and the stick go where it looks. It climbs when a
+   wall stands between it and the player. The whole level is in the corner, with the walls that sound has shown so far. */
+const eye = { yaw: 0, tilt: .5, lean: .5, far: 118, reach: 150, x: 0, y: 0, t: 0, looked: -9, id: null, px: 0, py: 0, e: [0, 0, 0], R: [0, 1, 0], U: [0, 0, 1], F: [1, 0, 0], sx: 0, sy: 0 };
+const chase = () => view.mode === 'chase' && view.ok && !demo && !shared() && phase !== 'title';
+const held = () => document.pointerLockElement === cv;
+function grab() { if (chase() && !isTouch() && !held() && cv.requestPointerLock) try { cv.requestPointerLock()?.catch?.(() => {}); } catch {} }      // refused without a click: then the next click does it
+function letGo() { if (held()) document.exitPointerLock(); }
+function turnEye(dx, dy, k = .0026) {
+  dx = Math.max(-250, Math.min(250, dx)); dy = Math.max(-250, Math.min(250, dy)); eye.yaw += dx * k; eye.looked = now;
+  if (mouse.on && held()) eye.reach = Math.max(45, Math.min(THROW, eye.reach - dy * .7)); else eye.tilt = Math.max(.2, Math.min(1.1, eye.tilt + dy * k * .8));
+}
+function faceOpen() {                           // a level starts looking down the longest way
+  let best = -1; for (let i = 0; i < 4; i++) { const a = i * Math.PI / 2; let d = 0; while (d < 2000 && !solid(Math.floor((player.x + Math.cos(a) * d) / T), Math.floor((player.y + Math.sin(a) * d) / T))) d += T / 2; if (d > best) { best = d; eye.yaw = a; } }
+  eye.tilt = eye.lean = .5; eye.x = player.x; eye.y = player.y; player.a = eye.yaw;
+}
+function aimEye() {
+  const dt = Math.min(.1, Math.max(0, now - eye.t)), mix = s => 1 - Math.exp(-dt * s), v = Math.hypot(player.vx, player.vy); eye.t = now;
+  if (Math.hypot(player.x - eye.x, player.y - eye.y) > 70) { eye.x = player.x; eye.y = player.y; } else { eye.x += (player.x - eye.x) * mix(20); eye.y += (player.y - eye.y) * mix(20); }
+  if (v > 30 && phase === 'play' && !mouse.on && now - eye.looked > 1.5 && (arrows || !held())) eye.yaw += Math.sin(Math.atan2(player.vy, player.vx) - eye.yaw) * 1.5 * dt;      // without a mouse it follows by itself
+  const c = Math.cos(eye.yaw), s = Math.sin(eye.yaw), chest = 15; let need = eye.tilt;
+  for (let d = 6; d < 70; d += 3) if (solid(Math.floor((eye.x - c * d) / T), Math.floor((eye.y - s * d) / T))) { need = Math.max(need, Math.atan2(TALL + 3 - chest, d)); break; }
+  eye.lean += (need - eye.lean) * mix(need > eye.lean ? 16 : 5);
+  const C2 = Math.cos(eye.lean), S2 = Math.sin(eye.lean); eye.F = [C2 * c, C2 * s, -S2]; eye.R = [-s, c, 0]; eye.U = [S2 * c, S2 * s, C2];
+  eye.e = [eye.x - eye.F[0] * eye.far, eye.y - eye.F[1] * eye.far, chest - eye.F[2] * eye.far];
+  view.f = Math.min(H * .9, W * 1.05); eye.sx = W > H ? -.1 : 0; eye.sy = -.2;
+}
+const TALL = 26, dot3 = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+function eyeLens() {
+  const { R, U, F, e, sx, sy } = eye, ax = 2 * view.f / W, ay = 2 * view.f / H, A = (5000 + 4) / (5000 - 4), Z = -2 * 5000 * 4 / (5000 - 4), m = [];
+  for (let i = 0; i < 3; i++) m.push(ax * R[i] + sx * F[i], ay * U[i] + sy * F[i], A * F[i], F[i]);
+  const w = -dot3(F, e); return [...m, -ax * dot3(R, e) + sx * w, -ay * dot3(U, e) + sy * w, A * w + Z, w];
+}
 const flat = document.createElement('canvas'), flatx = flat.getContext('2d'), glc = $('gl');
 function layFlat() {                            // where the floor is painted this frame
-  const k = view.k = Math.min(cam.s * dpr, 1600 / Math.max(L.w, L.h)), w = Math.ceil(L.w * k), h = Math.ceil(L.h * k);
+  const k = view.k = chase() ? Math.min(2, (isTouch() ? 1100 : 1600) / Math.max(L.w, L.h)) : Math.min(cam.s * dpr, 1600 / Math.max(L.w, L.h)), w = Math.ceil(L.w * k), h = Math.ceil(L.h * k);
   if (flat.width !== w || flat.height !== h) { flat.width = w; flat.height = h; }
   flatx.setTransform(1, 0, 0, 1, 0, 0); flatx.globalAlpha = 1; flatx.fillStyle = '#000'; flatx.fillRect(0, 0, w, h);
   return flatx;
 }
 function aimLens() {                            // same middle and nearly the same size as the flat view
+  if (chase()) return aimEye();
   const s = view.s = cam.s * (demo ? 1.12 : isTouch() ? .96 : .92);
   view.D = 2 * Math.max(H, W * .6) / s; view.f = s * view.D; view.cx = cam.x + W / 2 / cam.s; view.cy = cam.y + H / 2 / cam.s;
 }
 function project(x, y, h = 0) {                 // place in the level to pixels on the screen
+  if (chase()) {
+    const q = [x - eye.e[0], y - eye.e[1], h - eye.e[2]], w = dot3(eye.F, q), side = dot3(eye.R, q);
+    if (w < 6) return [W / 2 + (side < 0 ? -1 : 1) * W * 2, H * .7];       // behind the camera
+    return [W / 2 * (1 + eye.sx) + view.f * side / w, H / 2 * (1 - eye.sy) - view.f * dot3(eye.U, q) / w];
+  }
   const a = x - view.cx, b = y - view.cy, deep = view.D - b * LEAN - h * UP;
   return [W / 2 + view.f * a / deep, H / 2 - view.f * (h * LEAN - b * UP) / deep];
 }
 function ground(px, py) {                       // and back, to a point on the floor
+  if (chase()) {
+    const a = (px - W / 2 * (1 + eye.sx)) / view.f, b = (H / 2 * (1 - eye.sy) - py) / view.f, d = [0, 1, 2].map(i => eye.F[i] + eye.R[i] * a + eye.U[i] * b), t = eye.e[2] / Math.max(.03, -d[2]);
+    return [eye.e[0] + d[0] * t, eye.e[1] + d[1] * t];
+  }
   const v = (H / 2 - py) / view.f, b = v * view.D / (v * LEAN - UP);
   return [view.cx + (px - W / 2) / view.f * (view.D - b * LEAN), view.cy + b];
 }
-const figureSize = () => phase === 'title' ? 1.3 : Math.min(cam.s < .45 ? 2.1 : 1.7, Math.max(1.3, 1.15 / cam.s));
+const figureSize = () => phase === 'title' ? 1.3 : chase() ? .78 : Math.min(cam.s < .45 ? 2.1 : 1.7, Math.max(1.3, 1.15 / cam.s));
 const Solid = {
   start() {
     const gl = this.gl = glc.getContext('webgl', { antialias: true, alpha: false, powerPreference: 'high-performance' }); if (!gl) return;
@@ -2492,7 +2567,7 @@ const Solid = {
     view.ok = true;
   },
   raise() {                                     // walls of this level: tops stay black, sides and rims answer to light
-    const gl = this.gl, v = [], h = WALL, rim = 2.6 * Math.min(1.5, fat()), quad = (a, b, c, d) => v.push(...a, ...b, ...c, ...a, ...c, ...d);
+    const gl = this.gl, v = [], h = this.high = chase() ? TALL : WALL, rim = 2.6 * Math.min(1.5, fat()), quad = (a, b, c, d) => v.push(...a, ...b, ...c, ...a, ...c, ...d);
     quad([0, 0, 0, 0, 0, 1], [L.w, 0, 0, L.w, 0, 1], [L.w, L.h, 0, L.w, L.h, 1], [0, L.h, 0, 0, L.h, 1]);
     for (let r = 0; r < L.rows; r++) for (let c = 0; c < L.cols; c++) {
       const x = c * T, y = r * T;
@@ -2733,11 +2808,11 @@ put('tube', GOLDEN, [-3.6, 0, 15], [.7, .7, 3]); for (let i = 0; i < 8; i++) { c
   draw(shot) {
     const gl = this.gl, dot = rgb => rgb.split(',').map(v => v / 255), fine = Math.min(dpr, 1.5), w = Math.round(W * fine), h = Math.round(H * fine);
     if (glc.width !== w || glc.height !== h) { glc.width = w; glc.height = h; }
-    if (this.level !== L || this.rimFor !== fat()) this.raise();
-    const { D, f, cx, cy } = view, V = this.lens(2 * f / W, 2 * f / H, D, cx, cy, UP, LEAN); this.tint = null;
+    const behind = chase(); if (this.level !== L || this.rimFor !== fat() || this.high !== (behind ? TALL : WALL)) this.raise();
+    const { D, f, cx, cy } = view, V = behind ? eyeLens() : this.lens(2 * f / W, 2 * f / H, D, cx, cy, UP, LEAN); this.tint = null;
     gl.viewport(0, 0, w, h); gl.depthMask(true); gl.colorMask(true, true, true, true); gl.disable(gl.BLEND); gl.enable(gl.DEPTH_TEST); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
     this.attach(this.room, this.house, 'q', V); gl.uniform2f(this.room.u.size, L.w, L.h);
-    [flat, L.fc].forEach((pic, i) => { gl.bindTexture(gl.TEXTURE_2D, this.pics[i]); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, pic); if (i) gl.drawArrays(gl.TRIANGLES, 6, this.count - 6); else gl.drawArrays(gl.TRIANGLES, 0, 6); });
+    [flat, behind ? remembered() : L.fc].forEach((pic, i) => { gl.bindTexture(gl.TEXTURE_2D, this.pics[i]); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, pic); if (i) gl.drawArrays(gl.TRIANGLES, 6, this.count - 6); else gl.drawArrays(gl.TRIANGLES, 0, 6); });
 
     this.attach(this.thing, this.shapes, 'n', V); this.later = []; this.alpha = 1;
     const k = figureSize() * 1.18, caught = phase === 'caught', at = (q, a = q.a) => ({ x: q.x, y: q.y, a, k });
@@ -2769,35 +2844,70 @@ put('tube', GOLDEN, [-3.6, 0, 15], [.7, .7, 3]); for (let i = 0; i < 8; i++) { c
     for (const [alpha, draw] of this.later) { this.alpha = alpha; gl.colorMask(false, false, false, false); draw(); gl.colorMask(true, true, true, true); draw(); }
   }
 };
+const memo = document.createElement('canvas'), memox = memo.getContext('2d');
+function remembered() {                         // the light map, over a faint trace of everything sound has shown before
+  if (memo.width !== L.gw || memo.height !== L.gh) { memo.width = L.gw; memo.height = L.gh; }
+  memox.globalCompositeOperation = 'source-over'; memox.globalAlpha = 1; memox.clearRect(0, 0, L.gw, L.gh); memox.drawImage(L.seen, 0, 0);
+  memox.globalCompositeOperation = 'source-in'; memox.fillStyle = 'rgba(120,140,185,.3)'; memox.fillRect(0, 0, L.gw, L.gh);
+  memox.globalCompositeOperation = 'source-over'; memox.drawImage(L.fc, 0, 0); return memo;
+}
+const mini = document.createElement('canvas'), minix = mini.getContext('2d');
+function drawMini(shot) {                       // the whole level in the corner
+  const touch = isTouch(), low = H < 560, top = (low ? 56 : touch ? 98 : 66) + (duo?.net ? 30 : 0), bw = touch ? Math.min(low ? 190 : 150, W * .38) : Math.max(200, Math.min(330, W * .26)), bh = low ? Math.max(70, H - top - 176) : touch ? H * .22 : H * .34;
+  const m = Math.min(bw / L.w, bh / L.h), w = L.w * m, h = L.h * m, x = W - w - (touch ? 12 : 18); let y = top;
+  for (const el of [$('hint'), $('skip')]) { if (el.hidden || el === $('hint') && (!el.textContent || el.style.opacity === '0')) continue; const q = el.getBoundingClientRect(); if (q.width && q.right > x - 8 && q.bottom > y) y = q.bottom + 10; }
+  const pw = Math.ceil(w * dpr), ph = Math.ceil(h * dpr);
+  if (!L.lines || L.lines.width !== pw) { const c = L.lines = document.createElement('canvas'), g = c.getContext('2d'); c.width = pw; c.height = ph; g.scale(pw / L.w, ph / L.h); g.strokeStyle = '#fff'; g.lineWidth = 1.3 / m; g.stroke(L.outline); }
+  if (mini.width !== pw || mini.height !== ph) { mini.width = pw; mini.height = ph; }
+  minix.globalCompositeOperation = 'source-over'; minix.clearRect(0, 0, pw, ph); for (let i = 0; i < 3; i++) minix.drawImage(L.seen, 0, 0, pw, ph);
+  minix.globalCompositeOperation = 'destination-in'; minix.drawImage(L.lines, 0, 0); minix.globalCompositeOperation = 'source-in'; minix.fillStyle = '#a98a4c'; minix.fillRect(0, 0, pw, ph);
+  ctx.save(); ctx.beginPath(); ctx.roundRect(x - 5, y - 5, w + 10, h + 10, 10); ctx.fillStyle = 'rgba(4,5,9,.82)'; ctx.fill(); ctx.strokeStyle = '#6b4b00'; ctx.lineWidth = 1.5; ctx.stroke(); ctx.clip();
+  ctx.drawImage(mini, x, y, w, h); ctx.globalCompositeOperation = 'lighter'; ctx.drawImage(flat, x, y, w, h); ctx.globalCompositeOperation = 'source-over';
+  const at = q => [x + q.x * m, y + q.y * m], spot = (q, r, c, a = 1) => { if (a <= 0) return; ctx.globalAlpha = Math.min(1, a); ctx.fillStyle = `rgb(${c})`; ctx.beginPath(); ctx.arc(...at(q), r, 0, 7); ctx.fill(); ctx.globalAlpha = 1; };
+  for (const q of L.doorKeys) spot(q, 3.6 + (calm ? 0 : Math.sin(now * 4) * .7), KEY); spot(L.exit, 4.5, L.swing ? GOLD : '196,150,70', L.swing ? 1 : lightAt(L.exit.x, L.exit.y));
+  for (const q of ghosts) spot(q, 3.2, phase === 'caught' ? RED : tone(q.kind), q.k * (1 - q.age / 1.5)); for (const e of enemies) { const v = beamAt(e.x, e.y); if (v > .1) spot(e, 3.2, tone(e.kind), v * 2); }
+  if (duo) for (const p of mates) spot(p, 3.6, p.rgb);
+  if (shot) { ctx.strokeStyle = `rgb(${ICE})`; ctx.lineWidth = 1.3; ctx.beginPath(); ctx.arc(x + (player.x + Math.cos(shot.a) * shot.d) * m, y + (player.y + Math.sin(shot.a) * shot.d) * m, 4, 0, 7); ctx.stroke(); }
+  const [px, py] = at(player); ctx.translate(px, py); ctx.rotate(eye.yaw); ctx.fillStyle = 'rgba(255,255,255,.13)'; ctx.beginPath(); ctx.moveTo(0, 0); ctx.arc(0, 0, 26, -.5, .5); ctx.fill();      // which way you look
+  ctx.fillStyle = '#fff'; ctx.strokeStyle = '#000'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(7, 0); ctx.lineTo(-4.5, -4.5); ctx.lineTo(-2, 0); ctx.lineTo(-4.5, 4.5); ctx.closePath(); ctx.fill(); ctx.stroke(); ctx.restore();
+  if (!touch && phase === 'play' && !paused) { ctx.font = '13px "Segoe UI",system-ui,sans-serif'; ctx.textAlign = 'right'; ctx.textBaseline = 'top'; ctx.fillStyle = held() ? '#8b8478' : '#ffc34a'; ctx.fillText(tl(held() ? 'Esc: menu and mouse pointer' : 'Click to look around with the mouse'), x + w + 5, y + h + 10); }
+}
 function drawAim({ a, d }, thick) {             // over everything, or a wall in front would hide where it lands
+  if (chase()) {
+    const X = player.x + Math.cos(a) * d, Y = player.y + Math.sin(a) * d; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.strokeStyle = `rgba(${ICE},.9)`; ctx.lineWidth = 2; ctx.setLineDash([5, 6]); ctx.beginPath();
+    for (let i = 1; i <= 16; i++) { const q = i / 16; ctx.lineTo(...project(player.x + (X - player.x) * q, player.y + (Y - player.y) * q, 20 * (1 - q) + Math.sin(q * Math.PI) * 18)); } ctx.stroke(); ctx.setLineDash([]); ctx.beginPath();
+    for (let i = 0; i <= 24; i++) ctx.lineTo(...project(X + Math.cos(i * .2618) * 10, Y + Math.sin(i * .2618) * 10)); ctx.stroke(); return;
+  }
   const at = q => project(player.x + Math.cos(a) * d * q, player.y + Math.sin(a) * d * q), [x, y] = at(1), r = 9 * thick * view.s; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   ctx.strokeStyle = `rgba(${ICE},.9)`; ctx.lineWidth = 1.8; ctx.setLineDash([5, 6]); ctx.beginPath(); ctx.moveTo(...at(Math.min(1, 14 / d))); ctx.lineTo(x, y); ctx.stroke(); ctx.setLineDash([]); ctx.beginPath(); ctx.ellipse(x, y, r, r * UP, 0, 0, 7); ctx.stroke();
 }
 const fading = p => p.safe ? blink(p) : phase === 'won' && (!duo || L.who < 0 || L.who === p.slot) ? Math.max(0, 1 - phaseT * 2.5) : 1;
 function drawGlows() {                          // on the floor: a shine under keys, and under each player with a soft shadow
   for (const q of L.doorKeys) { const k = Math.min(1.7, fat()), g = ctx.createRadialGradient(q.x, q.y, 2, q.x, q.y, 34 * k); g.addColorStop(0, `rgba(${KEY},.45)`); g.addColorStop(1, `rgba(${KEY},0)`); ctx.fillStyle = g; ctx.fillRect(q.x - 60, q.y - 60, 120, 120); }
+  if (chase()) { const g = ctx.createRadialGradient(player.x, player.y, 1, player.x, player.y, 95); g.addColorStop(0, 'rgba(190,205,255,.1)'); g.addColorStop(1, 'rgba(190,205,255,0)'); ctx.fillStyle = g; ctx.fillRect(player.x - 95, player.y - 95, 190, 190); ctx.fillStyle = '#000'; ctx.fill(L.walls); }
   for (const p of duo ? crew() : [player]) {
     const a = fading(p), rgb = p === player ? WHITE : p.rgb, r = 24 + (p.beat || 0) * 8, g = ctx.createRadialGradient(p.x, p.y, 1, p.x, p.y, r); if (!a) continue;
     g.addColorStop(0, `rgba(${rgb},${.4 * a})`); g.addColorStop(1, `rgba(${rgb},0)`); ctx.fillStyle = g; ctx.fillRect(p.x - r, p.y - r, r * 2, r * 2);
     ctx.fillStyle = `rgba(0,0,0,${.5 * a})`; ctx.beginPath(); ctx.ellipse(p.x, p.y, 8, 7, 0, 0, 7); ctx.fill();
   }
 }
-function setView(on) {
-  view.on = on; glc.hidden = !in3d(); if (L) fit();
-  for (const b of document.querySelectorAll('.view3')) { b.textContent = tl(in3d() ? 'View: 3D' : 'View: 2D'); b.hidden = !view.ok; }
+function setView(to = view.mode) {
+  view.mode = to; glc.hidden = !in3d(); if (L) fit();
+  for (const b of document.querySelectorAll('.view3')) { b.textContent = tl(!in3d() ? 'View: 2D' : view.mode === 'chase' ? 'View: behind you' : 'View: 3D from above'); b.hidden = !view.ok; }
 }
-function noSolid(e) { console.warn('3D view is off:', e); view.ok = false; setView(view.on); }
+function noSolid(e) { console.warn('3D view is off:', e); view.ok = false; setView(); }
 try { Solid.start(); } catch (e) { noSolid(e); }
-setView(view.on);
+setView();
 glc.addEventListener('webglcontextlost', e => { e.preventDefault(); noSolid('graphics were lost'); });
-glc.addEventListener('webglcontextrestored', () => { try { Solid.start(); } catch (e) { noSolid(e); } setView(view.on); });
+glc.addEventListener('webglcontextrestored', () => { try { Solid.start(); } catch (e) { noSolid(e); } setView(); });
 let zoomed = 0;
 cv.addEventListener('wheel', e => {             // closer, and the camera walks along; on a shared screen both must stay in sight
   if (phase !== 'play' || paused || shared() || e.ctrlKey) return;
-  e.preventDefault(); zoomTo(cam.z * Math.exp(-Math.max(-120, Math.min(120, e.deltaY)) * .0016)); if (cam.z === 1) cam.x = null;
+  e.preventDefault(); if (chase()) { eye.far = Math.max(70, Math.min(230, eye.far * Math.exp(Math.max(-120, Math.min(120, e.deltaY)) * .0016))); return; }
+  zoomTo(cam.z * Math.exp(-Math.max(-120, Math.min(120, e.deltaY)) * .0016)); if (cam.z === 1) cam.x = null;
   clearTimeout(zoomed); zoomed = setTimeout(() => { if (L) drawMask(); }, 160);
 }, { passive: false });
-const flipView = () => { if (view.ok) { store.set('view', view.on ? '2d' : '3d'); setView(!view.on); } };
+const flipView = () => { if (!view.ok) return; const to = VIEWS[(VIEWS.indexOf(view.mode) + 1) % 3]; store.set('camera', to); setView(to); dropAim(); stick.id = eye.id = null; if (!chase()) letGo(); else if (!paused && phase === 'play') grab(); };
 for (const b of document.querySelectorAll('.view3')) b.onclick = () => { flipView(); b.blur(); };
 addEventListener('keydown', e => { if (e.code === 'KeyV' && !e.repeat && !e.ctrlKey && !e.metaKey && !e.altKey && e.target.tagName !== 'INPUT') flipView(); });
 
