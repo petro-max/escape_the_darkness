@@ -50,7 +50,7 @@ const api = {
   },
   async 'POST /api/signup'(req, res, { name, password, progress }) {
     if (typeof name !== 'string' || !/^[A-Za-z0-9_-]{3,20}$/.test(name)) throw new Refuse(400, 'Use 3 to 20 letters, numbers, - or _ for the username.');
-    if (typeof password !== 'string' || password.length < 8 || password.length > 128) throw new Refuse(400, 'Use a password of at least 8 characters.');
+    if (typeof password !== 'string' || password.length < 8) throw new Refuse(400, 'Use a password of at least 8 characters.');
     const salt = randomBytes(16).toString('hex'), secret = await hash(password, salt), session = newSession(res);
     const id = db.signUp(name, salt, secret, progress, session.hash, session.expires);
     if (!id) throw new Refuse(409, 'That username is taken.');
@@ -58,7 +58,7 @@ const api = {
     return account({ id, name });
   },
   async 'POST /api/login'(req, res, { name, password, progress }) {
-    if (typeof name !== 'string' || typeof password !== 'string' || name.length > 20 || password.length > 128) throw new Refuse(401, 'Wrong username or password.');
+    if (typeof name !== 'string' || typeof password !== 'string' || name.length > 20) throw new Refuse(401, 'Wrong username or password.');
     const key = name.toLowerCase(), u = db.find(name);
     if (blocked(key)) throw new Refuse(429, 'Too many wrong passwords. Try again in 15 minutes.');
     failed(key);                                    // counted first, so parallel guesses are limited too

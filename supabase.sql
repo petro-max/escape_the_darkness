@@ -100,7 +100,7 @@ returns jsonb language plpgsql security definer set search_path = '' as $$
 declare v_id bigint;
 begin
   if p_name is null or p_name !~ '^[A-Za-z0-9_-]{3,20}$' then return game.refuse(400, 'Use 3 to 20 letters, numbers, - or _ for the username.'); end if;
-  if p_password is null or length(p_password) not between 8 and 128 then return game.refuse(400, 'Use a password of at least 8 characters.'); end if;
+  if p_password is null or length(p_password) < 8 then return game.refuse(400, 'Use a password of at least 8 characters.'); end if;
   if length(p_progress::text) > 20000 then return game.refuse(413, 'Too much data.'); end if;
   if exists (select from game.players where lower(name) = lower(p_name)) then return game.refuse(409, 'That username is taken.'); end if;
   insert into game.players (name, password_hash) values (p_name, extensions.crypt(game.hash(p_password), extensions.gen_salt('bf', 10)))
@@ -114,7 +114,7 @@ create or replace function public.game_login(p_name text, p_password text, p_pro
 returns jsonb language plpgsql security definer set search_path = '' as $$
 declare v_player game.players; v_tries int; v_hash text;
 begin
-  if p_name is null or p_password is null or length(p_name) > 20 or length(p_password) > 128 then return game.refuse(401, 'Wrong username or password.'); end if;
+  if p_name is null or p_password is null or length(p_name) > 20 then return game.refuse(401, 'Wrong username or password.'); end if;
   if length(p_progress::text) > 20000 then return game.refuse(413, 'Too much data.'); end if;
   delete from game.login_tries where until <= now();
   insert into game.login_tries as t values (lower(p_name), 1, now() + interval '15 minutes')      -- counted first, so parallel guesses are limited too
