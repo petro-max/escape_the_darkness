@@ -19,7 +19,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block}#gl[hidden
 #shop{background:#000d;overflow-y:auto;scrollbar-width:thin;gap:clamp(6px,1.4vh,14px);padding:max(18px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) 18px max(14px,env(safe-area-inset-left));box-sizing:border-box}#shop>*{flex:none}#shop h2{margin:0;font-size:clamp(26px,4.4vh,40px)}#purse b{color:#ffc34a}#shopn{min-height:1.5em;color:#ffe3a6}
 #stabs{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}#stabs button{font:inherit;font-weight:600;min-height:44px;padding:0 16px;border-radius:22px;border:1.5px solid #6b4b00;background:#000b;color:#ffc34a;cursor:pointer}#stabs [aria-pressed=true]{background:#ffb000;border-color:#ffb000;color:#140d00}
 #shopback{font:inherit;font-weight:600;min-height:48px;padding:0 28px;border-radius:24px;border:1.5px solid #ffb000;background:none;color:#ffc34a;cursor:pointer}#shopback:hover{background:#1c1300}
-#shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:10px;width:min(100%,780px)}#shelf button{font:inherit;padding:6px 6px 10px;border-radius:14px;border:1.5px solid #4a3a12;background:#000;color:#c9c2b5;cursor:pointer;min-width:0}#shelf button:hover{border-color:#ffb000}#shelf canvas{position:static;height:auto;aspect-ratio:220/180;border-radius:9px;pointer-events:none}#shelf b,#shelf span{display:block;line-height:1.35}#shelf b{color:#f4efe6;font-weight:600}#shelf span{color:#ffc34a}#shelf .own span{color:#8fd6f2}#shelf .far span{color:#857c6c}#shelf .on{border-color:#ffb000;background:#1c1300}
+#shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:10px;width:min(100%,780px)}#shelf button{font:inherit;padding:6px 6px 10px;border-radius:14px;border:1.5px solid #4a3a12;background:#000;color:#c9c2b5;cursor:pointer;min-width:0}#shelf button:hover{border-color:#ffb000}#shelf canvas{position:static;height:auto;aspect-ratio:220/180;border-radius:9px;pointer-events:none}#shelf b,#shelf span{display:block;line-height:1.35}#shelf b{color:#f4efe6;font-weight:600}#shelf span{color:#ffc34a}#shelf .own span{color:#8fd6f2}#shelf .price{color:#ffc34a!important}#shelf .far span{color:#857c6c}#shelf .on{border-color:#ffb000;background:#1c1300}
 .view3{align-self:center;flex:none;font:inherit;min-height:40px;padding:0 20px;margin-top:clamp(8px,2.4vh,22px);border-radius:20px;border:1.5px solid #5c5648;background:#000b;color:#c9c2b5;cursor:pointer}.view3:hover{border-color:#ffc34a;color:#ffc34a}.view3[hidden]{display:none}
 [hidden]{display:none!important}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
@@ -513,6 +513,10 @@ for (const [en, de, fr] of [
   ['Old radio', 'Altes Radio', 'Vieille radio'], ['Television', 'Fernseher', 'Télévision'], ['Gramophone', 'Grammofon', 'Gramophone'], ['Alarm clock', 'Wecker', 'Réveil'], ['Jukebox', 'Jukebox', 'Juke-box'],
   ['Grenade', 'Granate', 'Grenade'], ['Snowball', 'Schneeball', 'Boule de neige'], ['Pineapple', 'Ananas', 'Ananas'], ['Rubber duck', 'Gummiente', 'Canard en plastique'], ['Disco ball', 'Discokugel', 'Boule disco'], ['Golden egg', 'Goldenes Ei', 'Œuf d’or'],
   ['Bare floor', 'Nackter Boden', 'Sol nu'], ['Wooden boards', 'Holzdielen', 'Planches'], ['Chessboard', 'Schachbrett', 'Échiquier'], ['Cobblestones', 'Kopfsteinpflaster', 'Pavés'], ['Meadow', 'Wiese', 'Prairie'], ['Frozen lake', 'Gefrorener See', 'Lac gelé'], ['Royal carpet', 'Königlicher Teppich', 'Tapis royal'], ['Outer space', 'Weltraum', 'Espace'],
+  ['Night owl', 'Nachteule', 'Chouette de nuit'], ['Deep diver', 'Tiefseetaucher', 'Scaphandrier'], ['Glowcap', 'Leuchtpilz', 'Champilueur'], ['Lava golem', 'Lavagolem', 'Golem de lave'], ['Star wizard', 'Sternenzauberer', 'Mage des étoiles'], ['Neon racer', 'Neonflitzer', 'Pilote néon'],
+  ['Scarecrow', 'Vogelscheuche', 'Épouvantail'], ['Mummy', 'Mumie', 'Momie'], ['Minotaur', 'Minotaurus', 'Minotaure'], ['Beak doctor', 'Schnabeldoktor', 'Docteur à bec'],
+  ['Firefly', 'Glühwürmchen', 'Luciole'], ['Jellyfish', 'Qualle', 'Méduse'], ['Little dragon', 'Kleiner Drache', 'Petit dragon'], ['Cuckoo clock', 'Kuckucksuhr', 'Coucou'], ['Temple bell', 'Tempelglocke', 'Cloche de temple'],
+  ['Cactus', 'Kaktus', 'Cactus'], ['Pumpkin', 'Kürbis', 'Citrouille'], ['Magic potion', 'Zaubertrank', 'Potion magique'], ['Desert dunes', 'Wüstendünen', 'Dunes du désert'], ['Autumn leaves', 'Herbstlaub', 'Feuilles d’automne'], ['Circuit board', 'Leiterplatte', 'Circuit imprimé'], ['Flowing lava', 'Fließende Lava', 'Lave en fusion'],
   // two and more players
   ['Race', 'Rennen', 'Course'], ['Team', 'Team', 'Équipe'], ['Same device', 'Ein Gerät', 'Même appareil'], ['Online', 'Online', 'En ligne'],
   ['<b>White</b>: <b>WASD</b> to move, left <b>Shift</b> to sneak, <b>E</b> to throw ahead', '<b>Weiß</b>: <b>WASD</b> zum Laufen, <b>Shift</b> links zum Schleichen, <b>E</b> zum Werfen', '<b>Blanc</b> : <b>WASD</b> pour marcher, <b>Maj</b> gauche pour avancer sans bruit, <b>E</b> pour lancer'],
@@ -2535,7 +2539,7 @@ const Solid = {
     for (const s of [1, -1]) put('ball', [.06, .04, .04], [4, s * 1.6, 24 + up], slim === 1 ? [.5, .55, .7] : [.8, 1.1, 1.3]);
     if (shape === 'bones') return;
     const z = 23.2 + up, white = [1, 1, 1];
-    if (!['cap', 'robot', 'helmet', 'knight', 'hood'].includes(hat)) put('ball', hair, [-.7, 0, z + 1], [4.3, 4.4, 4.1]);
+    if (!['cap', 'robot', 'helmet', 'knight', 'hood', 'owl', 'diver', 'golem', 'neon', 'scarecrow', 'mummy', 'beak'].includes(hat)) put('ball', hair, [-.7, 0, z + 1], [4.3, 4.4, 4.1]);
     if (hat === 'cap') { put('tube', hair, [0, 0, z + 3], [4.5, 4.5, 1.5]); put('ball', hair, [-.2, 0, z + 4.4], [5.1, 5.1, 1.3]); put('box', hair, [5, 0, z + 2.2], [2.2, 3, .4], -.15); put('ball', GOLDEN, [3.3, 1.8, 15.5 + up], [.7, .8, .9], 0, 0, 0, 0, 1); }
     if (hat === 'beanie') { put('ball', top, [-.4, 0, z + 2.4], [4.7, 4.7, 3.6]); put('tube', top.map(v => v * .7), [-.3, 0, z + 1.6], [4.8, 4.8, .8]); put('ball', white, [-.4, 0, z + 6.4], [1.3, 1.3, 1.3]); }
     if (hat === 'chef') { put('tube', top, [0, 0, z + 4.6], [3.7, 3.7, 2.2]); put('ball', top, [0, 0, z + 7.8], [5.2, 5.2, 2.8]); }
@@ -2560,6 +2564,64 @@ const Solid = {
       for (const s of [1, -1]) put('ball', shoe, [0, s * 2.5, 9.5 + up], [2.5, 2.4, 2], swing * s * .85, 0, -6.4);
       put('tube', mint, [0, 0, 9.9 + up], [3.9, 4.9, .6]); put('ball', [1, .8, .35], [3.4, -3.6, 8 + up], [1.2, 1.2, 1.6], 0, 0, 0, 0, 1); put('tube', [.45, .3, .15], [3.4, -3.6, 9.6 + up], [.9, .9, .3]);
     }
+    const lit = calm ? 1 : .8 + .2 * Math.sin(now * 4);
+    if (hat === 'owl') {                        // feathered hood with a big-eyed mask, folded wings
+      const cream = [.95, .88, .72], amber = [1, .72, .15];
+      put('ball', top, [-.6, 0, z + .5], [4.9, 5, 5]); put('ball', [.06, .04, .05], [5.1, 0, z - 3.4], [.1, .1, .1]);
+      for (const s of [1, -1]) {
+        put('ball', cream, [3.3, s * 2.1, z + .9], [1.9, 2.5, 2.6]); put('ball', amber, [4.9, s * 2, z + 1], [.6, 1.5, 1.5], 0, 0, 0, 0, lit); put('ball', [.05, .03, .05], [5.4, s * 2, z + 1], [.3, .7, .8]); put('ball', top, [-.2, s * 3.4, z + 5.2], [1, 1.1, 2.4]);
+        put('ball', top, [-2, s * 4.2, 13.5 + up], [3, 3.1, 6.4], .1); put('ball', cream, [-3.6, s * 4.2, 9.5 + up], [1.7, 2.2, 3.4], .2); put('ball', top, [-4.2, s * 3.6, 7.5 + up], [1.2, 1.5, 3], .25);
+      }
+      put('ball', [1, .5, .15], [5.4, 0, z - .7], [1.5, .8, 1.2]); for (let i = 0; i < 3; i++) for (const s of [1, 0, -1]) put('ball', i % 2 ? cream : top, [3, s * 1.9, 17 - i * 2.2 + up], [1, 1.1, 1.3]);
+    }
+    if (hat === 'diver') {                      // brass helmet with round windows, air tank
+      const brass = top, sea = [.35, .95, .85], dark = top.map(v => v * .6), side = Math.PI / 2;
+      put('ball', brass, [0, 0, z + .5], [5.6, 5.6, 5.7]); put('tube', dark, [0, 0, 18.1 + up], [5, 5.7, .9]); put('tube', dark, [0, 0, z + 6.2], [1.6, 1.6, .9]);
+      put('tube', dark, [4.6, 0, z + .5], [3.4, 3.4, .9], side); put('tube', sea, [5.2, 0, z + .5], [2.7, 2.7, .6], side, 0, 0, 0, .6); for (const s of [1, -1]) { put('ball', dark, [.2, s * 4.9, z + .6], [2.2, 1, 2.2]); put('ball', sea, [.2, s * 5.5, z + .6], [1.5, .6, 1.5], 0, 0, 0, 0, .6); put('tube', brass, [-5, s * 2, 14 + up], [1.8, 1.8, 4.4]); }
+      for (let i = 0; i < 6; i++) put('ball', GOLDEN, [Math.cos(i * 1.047 + .5) * 4.8, Math.sin(i * 1.047 + .5) * 5.5, 18.9 + up], [.6, .6, .6]); put('ball', GOLDEN, [3.6, 0, 11.4 + up], [.8, 1.5, 1.2]);
+    }
+    if (hat === 'golem') {                      // blocks of rock with something burning inside
+      const hot = [1, .45 * lit + .1, .08], rock = top;
+      put('box', rock, [.2, 0, z + .3], [4.1, 4.4, 3.9]); put('box', rock.map(v => v * .75), [1.2, 0, z + 2.6], [3.9, 4.6, .9]);
+      for (const s of [1, -1]) { put('box', hot, [4.4, s * 1.9, z + 1], [.25, 1, .6], 0, 0, 0, 0, 1); put('box', rock, [-.2, s * 5.6, 18 + up], [2.7, 2.3, 2.1], .35 * s); put('box', hot, [3.5, s * 1.7, 14.6 + up], [.5, .3, 2.4], .15, 0, 0, 0, 1); }
+      put('box', hot, [4.4, 0, z - 2], [.25, 1.9, .35], 0, 0, 0, 0, 1); put('box', hot, [3.9, 0, 13 + up], [.3, 2.4, .3], 0, 0, 0, 0, 1);
+      for (let i = 0; i < 4; i++) { const f = calm ? .5 : .5 + .5 * Math.sin(now * 9 + i * 2); put('ball', i % 2 ? [1, .8, .25] : hot, [-1.5 + i * .9, (i % 2 - .5) * 2.4, z + 5 + f], [1.1, 1.1, 1.7 + f], 0, 0, 0, 0, 1); }
+    }
+    if (hat === 'wizard') {                     // crooked hat with little stars, long beard, robe
+      const copper = hair, star = [1, .92, .5];
+      put('tube', top, [0, 0, z + 3.3], [6.1, 6.1, .35]); for (let i = 0; i < 6; i++) put('tube', i ? top : [.85, .5, .2], [-.2 - i * i * .13, 0, z + 4.4 + i * 1.5], [4.2 - i * .68, 4.2 - i * .68, .95]);
+      for (const [x, y, q] of [[3.5, 1.3, 6.2], [2.3, -1.6, 7.8], [1, .9, 9.6], [-3.6, 0, 13.4]]) put('ball', star, [x, y, z + q], [.55, .55, .55], 0, 0, 0, 0, lit);
+      for (let i = 0; i < 4; i++) put('ball', copper, [3.9 - i * .1, 0, z - 2.6 - i * 1.9], [1.5, 2.6 - i * .5, 1.7]); for (const s of [1, -1]) put('ball', copper, [4.6, s * 1.2, z - 1.7], [.7, 1.4, .6]);
+      put('tube', suit, [0, 0, 7.6 + up], [4.1, 5.2, 4.2]); put('tube', [.85, .5, .2], [0, 0, 3.8 + up], [4.3, 5.4, .5]); put('tube', [.85, .5, .2], [0, 0, 11.6 + up], [4, 5.3, .5]);
+    }
+    if (hat === 'neon') {                       // dark racing suit with light strips, smooth visor helmet
+      const a = [.75, 1, .2], b = [1, .25, .7]; put('ball', top, [0, 0, z + .4], [5, 4.9, 5.1]); put('ball', b, [2.1, 0, z + .8], [3.3, 4.1, 1.7], 0, 0, 0, 0, lit);
+      put('box', a, [-.6, 0, z + 5.2], [3.2, .4, .8], .1, 0, 0, 0, 1); for (const [q, c] of [[16.6, a], [13.8, b], [11, a]]) put('tube', c, [0, 0, q + up], [q > 16 ? 3.45 : 3.85, q > 16 ? 4.85 : 5.35, .3], 0, 0, 0, 0, 1);
+      for (const s of [1, -1]) { put('ball', s > 0 ? a : b, [0, s * 6, 19 + up], [1.5, 1.2, .8], 0, 0, 0, 0, 1); put('ball', a, [0, s * 2.5, 9.5 + up], [2.5, 2.4, .5], swing * s * .85, 0, -5.5, 0, 1); }
+    }
+    if (hat === 'glowcap') {                    // a wide mushroom cap that shines from below
+      const spot = [.8, 1, .55]; put('tube', [.95, .9, .78], [0, 0, z + 4.2], [6.3, 6.3, .5], 0, 0, 0, 0, .5 * lit); put('ball', top, [-.2, 0, z + 5], [7.6, 7.6, 3.9], 0, 0, 0, 0, .15);
+      for (const [a, d, q, s] of [[0, 5, 7.6, 1.4], [1.2, 4.4, 7.9, 1.1], [2.3, 5, 7.6, 1.5], [3.5, 4.2, 8, 1.2], [4.6, 5.1, 7.5, 1.3], [5.5, 3, 8.5, 1], [0, 0, 8.9, 1.5]]) put('ball', spot, [Math.cos(a) * d - .2, Math.sin(a) * d, z + q], [s, s, s * .5], 0, 0, 0, 0, lit);
+      for (let i = 0; i < 9; i++) put('ball', [.95, .9, .78], [Math.cos(i * .698) * 4, Math.sin(i * .698) * 4.9, 18 + up], [1.1, 1.1, 1.3]);
+    }
+    if (hat === 'scarecrow') {                  // sack head, straw sticking out everywhere
+      const straw = [.95, .78, .3]; put('ball', skin, [0, 0, z + .4], [4.5, 4.5, 4.8]); put('tube', top, [0, 0, z + 3.3], [6.6, 6.6, .35]); for (let i = 0; i < 4; i++) put('tube', top, [-i * .5, 0, z + 4.3 + i * 1.4], [3.9 - i * .85, 3.9 - i * .85, .9]);
+      for (const s of [1, -1]) { put('box', [.08, .05, .03], [4.5, s * 1.7, z + 1], [.2, .9, .3], 0); put('box', [.08, .05, .03], [4.5, s * 1.7, z + 1], [.2, .3, .9]); for (let i = 0; i < 4; i++) put('ball', straw, [(i - 1.5) * .9, s * (6 + i % 2 * .7), 19 + up], [.35, 1.7, .35], i * .4); }
+      for (let i = -2; i < 3; i++) put('box', [.08, .05, .03], [4.3, i * .9, z - 1.9 + Math.abs(i) * .3], [.3, .18, .6]); for (let i = 0; i < 10; i++) put('ball', straw, [Math.cos(i * .628) * 3.6, Math.sin(i * .628) * 3.9, 18.3 + up], [.5, .5, 1.5], Math.cos(i * 3) * .5); put('box', [.85, .3, .2], [3.5, 2, 13 + up], [.5, 1.4, 1.5]);
+    }
+    if (hat === 'bull') {                       // horns, snout with a ring, mane
+      const horn = [.96, .92, .8]; put('ball', skin, [4.2, 0, z - 1.3], [2.7, 2.7, 2.1]); put('ring', GOLDEN, [6.7, 0, z - 2.7], [1.2, 1.2, 1.2], Math.PI / 2); for (const s of [1, -1]) { put('ball', [.1, .05, .05], [6.6, s * 1, z - 1], [.4, .5, .5]); put('ball', [1, .3, .15], [4.1, s * 1.8, z + 1.3], [.6, .8, .6], 0, 0, 0, 0, lit); for (let i = 0; i < 6; i++) put('ball', horn.map(v => v * (1 - i * .04)), [i * .25, s * (4.2 + i * .85 - i * i * .09), z + 2.8 + i * i * .22], [1.5 - i * .19, 1.5 - i * .19, 1.5 - i * .17]); put('ball', skin, [-.3, s * 5, z + .9], [.8, 1.8, 1]); }
+      for (let i = 0; i < 5; i++) put('ball', hair, [-3.4 - (i % 2) * .6, 0, z + 2 - i * 2], [2.1, 3.5 - i * .2, 1.8]); put('tube', [.3, .18, .1], [0, 0, 10.4 + up], [3.9, 5.2, .9]); put('ball', GOLDEN, [3.9, 0, 10.4 + up], [.6, 1.4, 1.2]);
+    }
+    if (hat === 'mummy') {                      // wrapped up, one eye glowing, a loose end trailing
+      const cloth = [.93, .88, .74], old = [.74, .67, .52]; for (let i = 0; i < 6; i++) put('tube', i % 2 ? old : cloth, [(i % 2) * .2, 0, z + 3.8 - i * 1.5], [[2.6, 3.9, 4.35, 4.4, 4.1, 3.3][i], [2.6, 3.9, 4.35, 4.4, 4.1, 3.3][i], .8], i === 2 ? -.06 : .05 * (i % 3)); put('ball', cloth, [0, 0, z + 3.7], [3, 3, 1.4]);
+      put('box', [.07, .05, .05], [4.1, 0, z + .9], [.5, 2.9, .8]); put('ball', [.4, 1, .55], [4.5, 1.5, z + .9], [.5, .8, .7], 0, 0, 0, 0, 1); for (let i = 0; i < 4; i++) put('box', i % 2 ? old : cloth, [-4.6 - i * 1.2, 1.5 + Math.sin(i + (calm ? 0 : now * 5)) * .8, z - 2 - i * 1.7], [.8, .9, .9], .6);
+    }
+    if (hat === 'beak') {                       // long-beaked doctor's mask, flat hat, coat
+      const bone = [.9, .85, .72]; put('ball', top, [-.5, 0, z + .2], [4.8, 4.9, 5]); put('ball', bone, [1.4, 0, z], [3.7, 3.7, 3.8]); for (let i = 0; i < 6; i++) put('ball', bone, [4.6 + i * 1.15, 0, z - .6 - i * i * .12], [1.5, 1.9 - i * .28, 1.8 - i * .25]);
+      for (const s of [1, -1]) { put('ball', [.2, .14, .08], [4, s * 2, z + 1.3], [.9, 1.5, 1.5]); put('ball', [.95, .2, .15], [4.6, s * 2.1, z + 1.3], [.7, 1, 1], 0, 0, 0, 0, lit); } put('tube', top, [0, 0, z + 4], [6.4, 6.4, .35]); put('tube', top, [0, 0, z + 5.8], [3.8, 3.8, 1.7]); put('tube', [.6, .1, .12], [0, 0, z + 4.7], [3.95, 3.95, .5]);
+      put('tube', suit, [0, 0, 8 + up], [4, 5, 4.2]); put('ball', suit, [0, 0, 17.6 + up], [4.4, 5.9, 2.1]); put('ball', [.4, 1, .5], [3.6, -3, 11 + up], [.9, .9, 1.4], 0, 0, 0, 0, .9);
+    }
     if (hat === 'knight') { put('ball', hair, [0, 0, z + .3], [4.9, 4.9, 5]); put('box', [.05, .05, .08], [4.3, 0, z + .8], [.9, 3, .6]); for (let i = 0; i < 4; i++) put('ball', top, [1 - i * 1.7, 0, z + 6 - i * i * .35], [1.5, .9, 1.6]); }
   },
   crate(B) { this.put('box', B, [.34, .26, .17], [0, 0, 3.4], [5.4, 11.5, 3.4]); this.put('box', B, [.2, .15, .09], [5.5, 0, 3.4], [.2, 11.6, .5]); },
@@ -2578,6 +2640,13 @@ put('tube', GOLDEN, [-3.6, 0, 15], [.7, .7, 3]); for (let i = 0; i < 8; i++) { c
       const red = [.9, .25, .22], shake = age < .5 && !calm ? Math.sin(now * 60) * .5 : 0;
       put('tube', red, [0, shake, 15], [7.6, 7.6, 2.8], side); put('tube', [1, .98, .92], [3, shake, 15], [6.4, 6.4, .3], side); put('box', [.1, .1, .1], [3.5, shake, 17], [.2, .5, 2.4]); put('box', [.1, .1, .1], [3.5, shake + 1.6, 15], [.2, 1.8, .5]); put('ball', live, [3.5, shake, 15], [.5, .9, .9], 0, 0, 0, 0, 1);
       for (const s of [1, -1]) { put('ball', GOLDEN, [0, s * 5 + shake, 23.2], [3, 3, 2.3]); put('ball', grey(.5), [0, s * 4.6, 7.6], [1.2, 1.2, 1.6]); } put('ball', GOLDEN, [0, shake, 24.4], [.9, 1.3, 1.3]);
+    } else if (kind === 'Cuckoo clock') {
+      const wood = [.5, .28, .13], out = Math.max(0, .9 - age) * 5, swing = calm ? 0 : Math.sin(now * 4) * 2; put('box', wood, [0, 0, 15.5], [3.6, 6.4, 7]); for (const s of [1, -1]) for (let i = 0; i < 5; i++) put('box', [.75, .25, .18], [0, s * (1 + i * 1.7), 26.6 - i * 1.2], [4.6, 1.2, .8]);
+      put('tube', [1, .96, .86], [3.7, 0, 13.6], [4, 4, .35], side); put('box', [.1, .08, .08], [4.2, 0, 15], [.2, .35, 1.7]); put('box', [.1, .08, .08], [4.2, 1, 13.6], [.2, 1.3, .35]); put('box', [.15, .08, .05], [3.6, 0, 21], [.3, 1.9, 1.9]); put('ball', [1, .85, .2], [3.2 + out, 0, 20.8], [1.9, 1.5, 1.6]); put('ball', [1, .45, .1], [5.2 + out, 0, 20.9], [1, .5, .5]);
+      put('tube', GOLDEN, [4, swing * .5, 8.6], [.3, .3, 2]); put('ball', GOLDEN, [4.2, swing, 7], [.7, 1.5, 1.5]); for (const s of [1, -1]) put('ball', [.3, .6, .25], [3.8, s * 5, 20], [.7, 1.1, 2]); put('ball', live, [4.2, 0, 13.6], [.5, .7, .7], 0, 0, 0, 0, 1);
+    } else if (kind === 'Temple bell') {
+      const red = [.72, .16, .14], tip = calm ? 0 : Math.max(0, 1.2 - age) * Math.sin(now * 14) * .18; for (const s of [1, -1]) put('box', red, [0, s * 9, 17], [1, 1, 10.5]); put('box', red, [0, 0, 27.6], [1.3, 11.6, 1]); put('box', red.map(v => v * .7), [0, 0, 29.4], [2.2, 13, .7]);
+      for (let i = 0; i < 6; i++) put('tube', i === 1 ? [.55, .4, .15] : [.3, .62, .5], [0, 0, 11 + i * 2.3], [[6.4, 5.9, 5.5, 5.2, 4.6, 3][i], [6.4, 5.9, 5.5, 5.2, 4.6, 3][i], 1.25], tip); put('ring', GOLDEN, [0, 0, 25], [1.5, 1.5, 1.5]); for (const s of [1, 0, -1]) put('ball', GOLDEN, [5.2, s * 2.8, 17.5], [.7, .8, .8]); put('ball', live, [5.9, 0, 13.3], [.6, .9, .9], 0, 0, 0, 0, 1);
     } else if (kind === 'Jukebox') {
       const hue = k => { const h = calm ? k : now * 1.5 + k; return [0, 2.1, 4.2].map(o => .6 + .4 * Math.sin(h + o)); };
       put('box', [.5, .16, .12], [0, 0, 9.5], [5, 9.5, 9.5]); put('tube', [.5, .16, .12], [0, 0, 19], [9.5, 9.5, 5], side); put('tube', [1, .9, .6], [4.4, 0, 19], [6, 6, .9], side, 0, 0, 0, .7); put('box', [.15, .08, .05], [5, 0, 7.5], [.3, 6, 5]);
@@ -2599,6 +2668,15 @@ put('tube', GOLDEN, [-3.6, 0, 15], [.7, .7, 3]); for (let i = 0; i < 8; i++) { c
     } else if (kind === 'Bat') {
       const fur = [.5, .34, .75], wing = [.38, .24, .6]; put('ball', fur, [0, 0, 0], [5, 3.6, 3.6]); put('ball', fur, [4.6, 0, 1.6], [3, 3, 3]);
       for (const s of [1, -1]) { put('ball', wing, [-.5, s * 6.5, 1 + flap * 1.6], [4.4, 4.6, .6]); put('ball', wing, [-1.5, s * 12.5, 1.5 + flap * 4], [3.6, 4, .5]); put('ball', fur, [4.2, s * 1.9, 4.6], [.7, 1, 1.8]); put('ball', [1, .35, .3], [7, s * 1.2, 2.2], [.7, .7, .8], 0, 0, 0, 0, 1); }
+    } else if (kind === 'Firefly') {
+      const glow = calm ? 1 : .65 + .35 * Math.sin(now * 3); put('ball', [.2, .15, .25], [1, 0, 0], [5, 3.4, 3.2]); put('ball', [.95, .35, .25], [5.4, 0, .6], [2.5, 2.8, 2.5]); put('ball', [.75 * glow + .15, glow, .25], [-5, 0, -.6], [5, 4, 3.9], 0, 0, 0, 0, glow);
+      for (const s of [1, -1]) { put('ball', [.8, .95, .9], [-1.5, s * 6, 4 + flap], [3.8, 5.2, .45]); put('ball', [1, 1, 1], [7.1, s * 1.4, 1.5], [.8, .9, 1]); put('ball', [.2, .15, .25], [7.4, s * 1.5, 4.2], [.4, .4, 2], .7); }
+    } else if (kind === 'Jellyfish') {
+      const q = calm ? 0 : Math.sin(now * 3), c = [.6, .4, 1]; put('ball', c, [0, 0, 2.5], [7.2 - q * .5, 7.2 - q * .5, 5 + q * .5], 0, 0, 0, 0, .4); put('ball', [1, .6, .9], [0, 0, 4], [3.5, 3.5, 2.9], 0, 0, 0, 0, .8); put('tube', [.85, .7, 1], [0, 0, .6], [7 - q * .5, 7 - q * .5, .6], 0, 0, 0, 0, .6);
+      for (let i = 0; i < 8; i++) for (let j = 0; j < 4; j++) { const a = i * .785, w = calm ? 0 : Math.sin(now * 4 + i + j) * .5, d = 5 - j * .3 + w; put('ball', j % 2 ? [1, .6, .9] : c, [Math.cos(a) * d, Math.sin(a) * d, -1.2 - j * 2], [.8, .8, 1.3], 0, 0, 0, 0, .5); }
+    } else if (kind === 'Little dragon') {
+      const skin = [.15, .68, .6], belly = [.98, .8, .4]; put('ball', skin, [0, 0, 0], [6, 4.2, 4]); put('ball', belly, [.8, 0, -1.2], [4.8, 3.4, 3.3]); put('ball', skin, [6, 0, 3.4], [3.3, 3, 2.9]); put('ball', skin, [8.8, 0, 2.5], [2, 1.9, 1.5]); for (let i = 0; i < 5; i++) put('ball', skin, [-5.5 - i * 1.7, 0, -.3 + i * .55], [2.3 - i * .35, 2.2 - i * .35, 2.1 - i * .35]); put('box', belly, [-13.6, 0, 2.6], [1.3, 1.3, .5], .5);
+      for (let i = 0; i < 5; i++) put('ball', [1, .45, .25], [4 - i * 2.4, 0, [6, 4.3, 4.2, 3.5, 2.6][i]], [.9, .5, 1.5]); for (const s of [1, -1]) { put('ball', [1, .45, .25], [0, s * 7, 3 + flap * 2], [3.6, 4.6, .6]); put('ball', [1, .6, .35], [-1.3, s * 12, 3.6 + flap * 4.4], [2.6, 3, .5]); put('ball', belly, [5, s * 1.7, 6.6], [.7, .7, 1.6], -.4); put('ball', [1, .95, .4], [7.9, s * 1.8, 4.4], [.8, .7, .9], 0, 0, 0, 0, .9); put('ball', eye, [8.5, s * 1.9, 4.4], [.3, .3, .7]); }
     } else if (kind === 'Ghost') {
       const w = [.9, .93, 1]; put('ball', w, [0, 0, 2], [6.6, 6.6, 6.6], 0, 0, 0, 0, .3); put('tube', w, [0, 0, -2], [6.5, 6.5, 4], 0, 0, 0, 0, .3); for (let i = 0; i < 7; i++) { const a = i * .898; put('ball', w, [Math.cos(a) * 4.9, Math.sin(a) * 4.9, -6.2 + Math.sin((calm ? 0 : now * 5) + i * 2) * .7], [2, 2, 2.4], 0, 0, 0, 0, .3); }
       for (const s of [1, -1]) { put('ball', eye, [6, s * 2.3, 3.4], [.9, 1.2, 1.7]); put('ball', w, [3, s * 7, 0], [2, 2, 2], 0, 0, 0, 0, .3); } put('ball', eye, [6.4, 0, -.2], [.8, 1.1, 1.4]);
@@ -2614,6 +2692,9 @@ put('tube', GOLDEN, [-3.6, 0, 15], [.7, .7, 3]); for (let i = 0; i < 8; i++) { c
     else if (kind === 'Rubber duck') { const y = [1, .85, .15]; put('ball', y, [-.5, 0, -1], [6.4, 4.9, 4]); put('ball', y, [-6, 0, 1.4], [2, 2, 1.6]); put('ball', y, [3.2, 0, 5], [3.5, 3.4, 3.4]); put('ball', [1, .5, .1], [7, 0, 4.6], [1.7, 1.8, .7]); for (const s of [1, -1]) { put('ball', [.05, .05, .05], [5.6, s * 1.7, 6.2], [.6, .6, .8]); put('ball', [.95, .75, .1], [-1, s * 4.5, -.6], [3.2, .9, 2]); } }
     else if (kind === 'Disco ball') { put('ball', [.8, .86, 1], [0, 0, 0], [5.6, 5.6, 5.6], 0, 0, 0, 3.2); for (let i = 0; i < 10; i++) { const a = i * 2.4, z = (i % 5 - 2) * 2, r = Math.sqrt(32 - z * z); put('box', [[1, .5, .9], [.5, 1, 1], [1, 1, .6]][i % 3], [Math.cos(a) * r, Math.sin(a) * r, z], [.9, .9, .9], 0, 0, 0, 0, 1); } put('tube', steel, [0, 0, 6.4], [1.2, 1.2, 1]); }
     else if (kind === 'Golden egg') { put('ball', GOLDEN, [0, 0, -.6], [5, 5, 5.4], 0, 0, 0, 0, .2); put('ball', GOLDEN, [0, 0, 1.4], [4.2, 4.2, 6], 0, 0, 0, 0, .2); put('ball', [1, .96, .8], [2.6, 1.6, 3.4], [1, 1, 1.5], 0, 0, 0, 0, 1); }
+    else if (kind === 'Cactus') { const c = [.3, .7, .35]; put('tube', [.8, .42, .25], [0, 0, -4], [3.9, 3.9, 2.2]); put('tube', [.9, .5, .3], [0, 0, -2], [4.4, 4.4, .7]); put('ball', c, [0, 0, 2.4], [3.2, 3.2, 5.2]); for (const s of [1, -1]) { put('ball', c, [0, s * 3.9, 2.4 + s * .6], [1.3, 1.9, 1.2]); put('ball', c, [0, s * 5.2, 4.4 + s * .6], [1.2, 1.2, 2.2]); } for (let i = 0; i < 12; i++) put('ball', [1, 1, .85], [Math.cos(i * 2.4) * 3, Math.sin(i * 2.4) * 3, -.2 + i * .45], [.35, .35, .35]); put('ball', [1, .4, .65], [0, 0, 7.8], [1.9, 1.9, 1.1]); put('ball', [1, .9, .3], [0, 0, 8.6], [.8, .8, .6]); }
+    else if (kind === 'Pumpkin') { const o = [1, .5, .1]; for (let i = 0; i < 8; i++) put('ball', i % 2 ? o : [.92, .42, .07], [Math.cos(i * .785) * 2.5, Math.sin(i * .785) * 2.5, 0], [3.2, 3.2, 4.6]); put('tube', [.35, .5, .2], [0, 0, 5.2], [.9, .9, 1.5], .2); for (const s of [1, -1]) put('box', [1, .9, .35], [5.3, s * 1.8, 1.2], [.6, .9, .8], 0, 0, 0, 0, 1); for (const s of [1, 0, -1]) put('box', [1, .9, .35], [5.5, s * 1.3, -1.7 + Math.abs(s) * .5], [.5, .75, .5], 0, 0, 0, 0, 1); }
+    else if (kind === 'Magic potion') { const b = calm ? 0 : now * 2; put('ball', [.65, .25, 1], [0, 0, -1.2], [5, 5, 4.7], 0, 0, 0, 0, .55); put('tube', [.8, .9, 1], [0, 0, 4.4], [1.7, 1.7, 1.9]); put('tube', [.9, .95, 1], [0, 0, 6], [2.3, 2.3, .4]); put('tube', [.6, .4, .22], [0, 0, 7.2], [1.5, 1.5, 1.1]); for (let i = 0; i < 5; i++) put('ball', i % 2 ? [1, .6, .95] : [.5, 1, .9], [Math.cos(i * 1.257 + b) * 4.6, Math.sin(i * 1.257 + b) * 4.6, -2.4 + (i * 1.3 + b) % 4], [.8, .8, .8], 0, 0, 0, 0, 1); put('tube', GOLDEN, [0, 0, 2.7], [2.4, 2.4, .4]); }
     else { put('ball', [.5, .66, .28], [0, 0, 0], [5, 5, 6.2], 0, 0, 0, .95); put('tube', steel, [0, 0, 6.6], [1.9, 1.9, 1.5]); put('box', steel, [3.4, 0, 5.6], [2.8, .9, .45], -.7); put('ring', steel, [-3.4, 0, 8], [2, 2, 2]); }
   },
   model(kind, item, B, more = {}) {
@@ -2737,7 +2818,13 @@ const SHOP = {
     { n: 'King', p: 150, suit: [.5, .2, .75], pants: [.9, .85, .7], hat: 'crown', top: GOLDEN },
     { n: 'Solid gold', p: 215, suit: GOLDEN, pants: [.85, .6, .15], skin: [1, .85, .45], hair: [.9, .62, .15], shoe: [.8, .55, .12], hat: 'crown', top: GOLDEN },
     { n: 'Sand runner', p: 250, suit: [.16, .45, .45], pants: [.75, .7, .6], skin: [.6, .4, .28], hair: [.48, .16, .4], shoe: [.5, .3, .15], hat: 'nomad', top: [.48, .16, .4] },
-    { n: 'Mirage scout', p: 250, suit: [.25, .27, .62], pants: [.9, .84, .7], skin: [.72, .48, .33], hair: [.2, .11, .09], shoe: [.62, .3, .2], glove: [.62, .3, .2], hat: 'curls', top: [.2, .11, .09] }],
+    { n: 'Mirage scout', p: 250, suit: [.25, .27, .62], pants: [.9, .84, .7], skin: [.72, .48, .33], hair: [.2, .11, .09], shoe: [.62, .3, .2], glove: [.62, .3, .2], hat: 'curls', top: [.2, .11, .09] },
+    { n: 'Night owl', p: 75, suit: [.42, .3, .5], pants: [.3, .22, .36], shoe: [1, .6, .2], glove: [.42, .3, .5], hat: 'owl', top: [.42, .3, .5] },
+    { n: 'Deep diver', p: 110, suit: [.75, .42, .25], pants: [.6, .33, .2], shoe: [.3, .3, .34], glove: [.3, .3, .34], skin: [.85, .6, .25], hat: 'diver', top: [.85, .6, .25] },
+    { n: 'Glowcap', p: 135, suit: [.9, .84, .7], pants: [.3, .5, .48], shoe: [.5, .32, .22], hair: [.9, .84, .7], hat: 'glowcap', top: [.12, .55, .6] },
+    { n: 'Lava golem', p: 180, suit: [.3, .26, .28], pants: [.24, .21, .23], skin: [.3, .26, .28], hair: [.3, .26, .28], shoe: [.2, .17, .19], hat: 'golem', top: [.34, .3, .32] },
+    { n: 'Star wizard', p: 200, suit: [.1, .42, .32], pants: [.08, .3, .24], hair: [.75, .36, .14], shoe: [.4, .22, .1], hat: 'wizard', top: [.1, .42, .32] },
+    { n: 'Neon racer', p: 300, suit: [.13, .13, .19], pants: [.1, .1, .15], skin: [.13, .13, .19], hair: [.13, .13, .19], shoe: [.2, .2, .28], hat: 'neon', top: [.13, .13, .19] }],
   guard: [
     { n: 'Prison guard', p: 0, suit: grey(.62), pants: grey(.42), skin: grey(1), hair: grey(.85), shoe: grey(.3), hat: 'cap' },
     { n: 'Police', p: 5, rgb: '110,150,255', suit: [.25, .4, .95], pants: [.18, .24, .5], hair: [.16, .26, .7], hat: 'cap' },
@@ -2745,15 +2832,19 @@ const SHOP = {
     { n: 'Clown', p: 55, rgb: '255,120,190', suit: [1, .85, .2], pants: [.3, .6, 1], skin: [1, .95, .9], hair: [1, .25, .2], shoe: [.9, .2, .2], hat: 'clown', top: [.3, .6, 1], stripes: .9 },
     { n: 'Snowman', p: 75, rgb: '215,235,255', shape: 'snow' },
     { n: 'Skeleton', p: 105, rgb: '240,235,215', suit: [.93, .9, .8], pants: [.93, .9, .8], skin: [.96, .94, .86], hair: [.96, .94, .86], shoe: [.85, .82, .72], shape: 'bones' },
-    { n: 'Knight', p: 150, rgb: '190,205,225', suit: STEEL, pants: [.5, .56, .66], skin: STEEL, hair: STEEL, shoe: [.4, .45, .55], hat: 'knight', top: [.9, .2, .2] }],
+    { n: 'Knight', p: 150, rgb: '190,205,225', suit: STEEL, pants: [.5, .56, .66], skin: STEEL, hair: STEEL, shoe: [.4, .45, .55], hat: 'knight', top: [.9, .2, .2] },
+    { n: 'Scarecrow', p: 45, rgb: '245,200,95', suit: [.62, .24, .2], pants: [.3, .38, .55], skin: [.82, .68, .45], hair: [.95, .78, .3], shoe: [.35, .24, .14], hat: 'scarecrow', top: [.5, .34, .17] },
+    { n: 'Mummy', p: 65, rgb: '225,215,175', suit: [.93, .88, .74], pants: [.82, .76, .62], skin: [.93, .88, .74], hair: [.93, .88, .74], shoe: [.74, .67, .52], stripes: .9, arms: 1.35, hat: 'mummy' },
+    { n: 'Minotaur', p: 130, rgb: '255,150,90', suit: [.55, .33, .2], pants: [.34, .22, .15], skin: [.5, .3, .18], hair: [.24, .13, .08], shoe: [.14, .1, .08], hat: 'bull' },
+    { n: 'Beak doctor', p: 180, rgb: '200,130,150', suit: [.2, .18, .22], pants: [.15, .13, .16], skin: [.3, .2, .13], hair: [.14, .12, .15], shoe: [.1, .09, .1], hat: 'beak', top: [.14, .12, .15] }],
   drone: [
-    { n: 'Drone', p: 0 }, { n: 'Bee', p: 5, rgb: '255,215,60' }, { n: 'UFO', p: 35, rgb: '150,255,170' }, { n: 'Bat', p: 60, rgb: '190,140,255' }, { n: 'Ghost', p: 90, rgb: '235,240,255' }],
+    { n: 'Drone', p: 0 }, { n: 'Bee', p: 5, rgb: '255,215,60' }, { n: 'UFO', p: 35, rgb: '150,255,170' }, { n: 'Bat', p: 60, rgb: '190,140,255' }, { n: 'Ghost', p: 90, rgb: '235,240,255' }, { n: 'Firefly', p: 45, rgb: '215,255,110' }, { n: 'Jellyfish', p: 110, rgb: '200,150,255' }, { n: 'Little dragon', p: 160, rgb: '90,230,205' }],
   radio: [
-    { n: 'Old radio', p: 0 }, { n: 'Television', p: 5, rgb: '150,200,255' }, { n: 'Gramophone', p: 35, rgb: '255,205,110' }, { n: 'Alarm clock', p: 60, rgb: '255,130,120' }, { n: 'Jukebox', p: 85, rgb: '255,120,220' }],
+    { n: 'Old radio', p: 0 }, { n: 'Television', p: 5, rgb: '150,200,255' }, { n: 'Gramophone', p: 35, rgb: '255,205,110' }, { n: 'Alarm clock', p: 60, rgb: '255,130,120' }, { n: 'Jukebox', p: 85, rgb: '255,120,220' }, { n: 'Cuckoo clock', p: 70, rgb: '235,165,95' }, { n: 'Temple bell', p: 120, rgb: '120,225,185' }],
   grenade: [
-    { n: 'Grenade', p: 0, c: '#86a552' }, { n: 'Snowball', p: 4, c: '#e8f4ff' }, { n: 'Pineapple', p: 25, c: '#f0b52e' }, { n: 'Rubber duck', p: 40, c: '#ffd92e' }, { n: 'Disco ball', p: 60, c: '#c6d2f2' }, { n: 'Golden egg', p: 85, c: '#ffc940' }],
+    { n: 'Grenade', p: 0, c: '#86a552' }, { n: 'Snowball', p: 4, c: '#e8f4ff' }, { n: 'Pineapple', p: 25, c: '#f0b52e' }, { n: 'Rubber duck', p: 40, c: '#ffd92e' }, { n: 'Disco ball', p: 60, c: '#c6d2f2' }, { n: 'Golden egg', p: 85, c: '#ffc940' }, { n: 'Cactus', p: 30, c: '#4db359' }, { n: 'Pumpkin', p: 50, c: '#ff8019' }, { n: 'Magic potion', p: 110, c: '#a640ff' }],
   floor: [
-    { n: 'Bare floor', p: 0 }, { n: 'Wooden boards', p: 4 }, { n: 'Chessboard', p: 25 }, { n: 'Cobblestones', p: 35 }, { n: 'Meadow', p: 55 }, { n: 'Frozen lake', p: 70 }, { n: 'Royal carpet', p: 95 }, { n: 'Outer space', p: 135 }]
+    { n: 'Bare floor', p: 0 }, { n: 'Wooden boards', p: 4 }, { n: 'Chessboard', p: 25 }, { n: 'Cobblestones', p: 35 }, { n: 'Meadow', p: 55 }, { n: 'Frozen lake', p: 70 }, { n: 'Royal carpet', p: 95 }, { n: 'Outer space', p: 135 }, { n: 'Desert dunes', p: 45 }, { n: 'Autumn leaves', p: 65 }, { n: 'Circuit board', p: 115 }, { n: 'Flowing lava', p: 170 }]
 };
 const SHELVES = [['hero', 'You'], ['guard', 'Guards'], ['drone', 'Drones'], ['radio', 'Radios'], ['grenade', 'Grenades'], ['floor', 'Maps']];
 let closet = null;                               // { own: { hero: [0, 2] }, on: { hero: 2 } }
@@ -2792,6 +2883,10 @@ function paper(i) {
   if (i === 5) { fill('#7fb4d6'); for (let k = 0; k < 14; k++) { g.fillStyle = `rgba(225,245,255,${.1 + rnd() * .16})`; const r = 20 + rnd() * 40; wrap(rnd() * N, rnd() * N, r, (a, b) => { g.beginPath(); g.ellipse(a, b, r, r * .5, .5, 0, 7); g.fill(); }); } g.strokeStyle = 'rgba(245,252,255,.85)'; g.lineWidth = 2; for (let k = 0; k < 9; k++) { const x = rnd() * N, y = rnd() * N, turns = Array.from({ length: 5 }, () => [rnd() * 44 - 16, rnd() * 44 - 22]); wrap(x, y, 160, (a, b) => { g.beginPath(); g.moveTo(a, b); for (const [u, v] of turns) g.lineTo(a += u, b += v); g.stroke(); }); } }
   if (i === 6) { fill('#5d1f6e'); g.lineWidth = 4; for (let y = 0; y < 4; y++) for (let x = 0; x < 4; x++) { const a = x * 80 + 40, b = y * 80 + 40; g.strokeStyle = '#d9a93f'; g.beginPath(); g.moveTo(a, b - 38); g.lineTo(a + 38, b); g.lineTo(a, b + 38); g.lineTo(a - 38, b); g.closePath(); g.stroke(); g.fillStyle = '#8a3aa0'; g.beginPath(); g.moveTo(a, b - 24); g.lineTo(a + 24, b); g.lineTo(a, b + 24); g.lineTo(a - 24, b); g.fill(); g.fillStyle = '#f0c75e'; g.beginPath(); g.arc(a, b, 6, 0, 7); g.fill(); } }
   if (i === 7) { fill('#1b2050'); for (let k = 0; k < 9; k++) { const r = 50 + rnd() * 50, hue = [285, 215, 190][k % 3]; wrap(rnd() * N, rnd() * N, r, (a, b) => { const q = g.createRadialGradient(a, b, 0, a, b, r); q.addColorStop(0, `hsl(${hue} 70% 55% / .5)`); q.addColorStop(1, `hsl(${hue} 70% 55% / 0)`); g.fillStyle = q; g.fillRect(a - r, b - r, r * 2, r * 2); }); } for (let k = 0; k < 130; k++) { const r = rnd() < .12 ? 3 : 1.3; wrap(rnd() * N, rnd() * N, 4, (a, b) => { g.fillStyle = '#fff'; g.beginPath(); g.arc(a, b, r, 0, 7); g.fill(); }); } }
+  if (i === 8) { fill('#d9ab66'); for (let y = 0; y < 16; y++) { const at = rnd() * 7, k = 1 + y % 2; for (const [o, s] of [[0, '#b98545'], [3, '#f0cb8c']]) { g.strokeStyle = s; g.lineWidth = 3; g.beginPath(); for (let x = -8; x <= N + 8; x += 8) g.lineTo(x, y * 20 + 8 + o + Math.sin(x / N * Math.PI * 2 * k + at) * 6); g.stroke(); } } }
+  if (i === 9) { fill('#4a3320'); for (let k = 0; k < 190; k++) { const x = rnd() * N, y = rnd() * N, a = rnd() * 6.3, s = 9 + rnd() * 8, col = `hsl(${8 + rnd() * 40} 80% ${38 + rnd() * 20}%)`; wrap(x, y, 20, (u, v) => { g.save(); g.translate(u, v); g.rotate(a); g.fillStyle = col; g.beginPath(); g.moveTo(-s, 0); g.quadraticCurveTo(0, -s * .8, s, 0); g.quadraticCurveTo(0, s * .8, -s, 0); g.fill(); g.strokeStyle = 'rgba(50,20,5,.55)'; g.lineWidth = 1.2; g.beginPath(); g.moveTo(-s * 1.25, 0); g.lineTo(s * .8, 0); g.stroke(); g.restore(); }); } }
+  if (i === 10) { fill('#0c3a2c'); for (let k = 0; k < 34; k++) { const x = Math.floor(rnd() * 16) * 20 + 10, y = Math.floor(rnd() * 16) * 20 + 10, a = (1 + Math.floor(rnd() * 4)) * 20 * (rnd() < .5 ? -1 : 1), b = (1 + Math.floor(rnd() * 4)) * 20 * (rnd() < .5 ? -1 : 1), col = k % 5 ? '#2fae78' : '#e8c25a'; wrap(x, y, 110, (u, v) => { g.strokeStyle = g.fillStyle = col; g.lineWidth = 3; g.beginPath(); g.moveTo(u, v); g.lineTo(u + a, v); g.lineTo(u + a, v + b); g.stroke(); for (const [p, q] of [[u, v], [u + a, v + b]]) { g.beginPath(); g.arc(p, q, 5, 0, 7); g.fill(); } }); } for (const [x, y] of [[60, 80], [200, 220]]) { fill('#15181f', x, y, 60, 60); fill('#3a4150', x + 6, y + 6, 48, 48); g.fillStyle = '#e8c25a'; for (let q = 0; q < 5; q++) { g.fillRect(x + 6 + q * 11, y - 7, 5, 7); g.fillRect(x + 6 + q * 11, y + 60, 5, 7); } } }
+  if (i === 11) { fill('#ff7a1a'); for (let k = 0; k < 12; k++) { const r = 25 + rnd() * 35; wrap(rnd() * N, rnd() * N, r, (a, b) => { const q = g.createRadialGradient(a, b, 0, a, b, r); q.addColorStop(0, 'rgba(255,235,110,.9)'); q.addColorStop(1, 'rgba(255,200,60,0)'); g.fillStyle = q; g.fillRect(a - r, b - r, r * 2, r * 2); }); } const P = Array.from({ length: 36 }, () => [rnd() * 26 - 13, rnd() * 26 - 13]), M = N / 6, at = (x, y) => { const [u, v] = P[(y + 6) % 6 * 6 + (x + 6) % 6]; return [x * M + u, y * M + v]; }; for (let y = -1; y < 7; y++) for (let x = -1; x < 7; x++) { const q = [at(x, y), at(x + 1, y), at(x + 1, y + 1), at(x, y + 1)], mx = q.reduce((a, p) => a + p[0], 0) / 4, my = q.reduce((a, p) => a + p[1], 0) / 4; for (const [s, col] of [[.86, '#5a1c0c'], [.76, '#2a1614']]) { g.fillStyle = col; g.beginPath(); for (const [u, v] of q) g.lineTo(mx + (u - mx) * s, my + (v - my) * s); g.fill(); } } }
   papers.set(i, c); return c;
 }
 function drawPaper(s, x, y) {
@@ -2813,7 +2908,7 @@ function drawShop() {
   const was = document.activeElement?.dataset?.i;
   $('shelf').innerHTML = SHOP[shelf].map(({ n, p }, i) => {
     const own = closet.own[shelf].includes(i), on = closet.on[shelf] === i;
-    return `<button data-i="${i}" class="${on ? 'on' : own ? 'own' : p > purse() ? 'far' : ''}"><canvas width="220" height="180"></canvas><b>${tl(n)}</b><span>${on ? tl('In use') : own ? tl('Use this') : asked === i ? tl('Buy for ★ {0}?', p) : '\u2605 ' + p}</span></button>`;
+    return `<button data-i="${i}" class="${on ? 'on' : own ? 'own' : p > purse() ? 'far' : ''}"><canvas width="220" height="180"></canvas><b>${tl(n)}</b>${gifted() && p ? `<span class="price">★ ${p}</span>` : ''}<span>${on ? tl('In use') : own ? tl('Use this') : asked === i ? tl('Buy for ★ {0}?', p) : '\u2605 ' + p}</span></button>`;
   }).join('');
   if (was) $('shelf').children[was]?.focus({ preventScroll: true });
   shelfT = 0; drawShelf();
