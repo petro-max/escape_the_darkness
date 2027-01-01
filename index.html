@@ -148,7 +148,11 @@ h2{margin:0 0 8px;font-size:clamp(34px,6vw,48px);line-height:1.05;font-weight:60
 #duohud.two{right:max(18px,env(safe-area-inset-right));display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 20px}
 #duohud.net{left:auto;right:max(14px,env(safe-area-inset-right))}#duohud.net p{gap:6px}#duohud.net b+b{margin-left:8px}#duohud.net b{min-width:0}.touch #duohud .nm{display:none}
 #langs{justify-content:safe center;background:#000c;overflow-y:auto;touch-action:pan-y}#langs h2{font-size:clamp(22px,3.6vw,34px);line-height:1.35}#langs h2 span{display:block}#langp{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-top:clamp(14px,4vh,36px)}#langp button{font:inherit;font-size:22px;font-weight:600;min-height:60px;min-width:170px;padding:0 26px;border-radius:30px;border:1.5px solid #8a6200;background:#000c;color:#ffc34a;cursor:pointer}#langp button:hover,#langp .now{border-color:#ffb000;background:#1c1300}
-#langb{align-self:center;flex:none;font:inherit;min-height:40px;padding:0 20px;margin-top:clamp(8px,2.4vh,22px);border-radius:20px;border:1.5px solid #3f6d7d;background:#000b;color:#a9dcef;cursor:pointer}#langb:hover{border-color:#a9dcef}
+.toset{align-self:center;flex:none;font:inherit;min-height:40px;padding:0 20px;margin-top:clamp(8px,2.4vh,22px);border-radius:20px;border:1.5px solid #3f6d7d;background:#000b;color:#a9dcef;cursor:pointer}.toset:hover{border-color:#a9dcef}.toset[hidden]{display:none}#shop .side>*{margin-top:0;min-height:48px;border-radius:24px}
+#prefs{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:12px 20px;width:min(100%,520px);text-align:left;color:#c9c2b5;padding-bottom:6px}#prefs>div{display:flex;flex-wrap:wrap;gap:8px;align-items:center}#prefs .view3{margin:0;min-height:44px;border-radius:22px}
+#turn{flex:1 1 120px;min-width:0;height:44px;margin:0;accent-color:#ffb000;cursor:pointer}#turnn{min-width:3.2em;text-align:right;color:#f4efe6;font-variant-numeric:tabular-nums}
+#langset button{font:inherit;min-height:44px;padding:0 14px;border-radius:22px;border:1.5px solid #6b4b00;background:#000b;color:#ffc34a;cursor:pointer}#langset [aria-pressed=true]{background:#ffb000;border-color:#ffb000;color:#140d00}
+@media(max-width:600px){#prefs{grid-template-columns:minmax(0,1fr);gap:4px}#prefs>div{margin-bottom:8px}}
 #home{text-shadow:0 0 4px #000,0 0 10px #000;overflow-y:auto;touch-action:pan-y;scrollbar-width:none}#home>*{flex:none}
 #modes{display:flex;flex-wrap:wrap;justify-content:center;gap:16px;margin-top:clamp(18px,7vh,64px);width:min(100%,600px)}#modes button{flex:1 1 240px;font:inherit;padding:clamp(14px,3.4vh,30px) 16px;border-radius:18px;border:1.5px solid #8a6200;background:#000c;color:#c9c2b5;cursor:pointer}#modes b{display:block;font-size:clamp(22px,3.4vw,28px);line-height:1.3;color:#ffc34a}#modes button:hover,#modes button:focus-visible{border-color:#ffb000;background:#1c1300}
 #tohome{align-self:center;flex:none;font:inherit;min-height:40px;padding:0 20px;margin-top:clamp(4px,.8vh,12px);border-radius:20px;border:1.5px solid #8a6200;background:#000b;color:#ffc34a;cursor:pointer}#tohome:hover{border-color:#ffc34a}
@@ -253,16 +257,21 @@ body.lesson.touch #hint{top:calc(max(8px,env(safe-area-inset-top)) + 86px)}
 <section class="screen" id="home" hidden>
   <p class="tag">PRISON BREAKOUT — MOVE IN THE SHADOWS</p>
   <div id="modes"><button id="tosingle"><b>Single player</b>Escape on your own</button><button id="tomulti"><b>Multiplayer</b>Race or team up with friends</button></div>
-  <div class="side"><button class="toshop">★ Shop</button><button class="view3">View: 3D</button><button id="langb">Language: English</button></div>
+  <div class="side"><button class="toshop">★ Shop</button><button class="toset">Settings</button></div>
 </section>
 
 <section class="screen" id="shop" hidden>
-  <h2>Shop</h2>
+  <h2 id="shoph"></h2>
+  <div id="prefs" hidden>
+    <label for="turn">Sensitivity</label><div><input id="turn" type="range" min="20" max="300" step="5"><b id="turnn"></b></div>
+    <span id="langt">Language</span><div id="langset" role="group" aria-labelledby="langt"><button data-l="en" lang="en">English</button><button data-l="de" lang="de">Deutsch</button><button data-l="fr" lang="fr">Français</button></div>
+    <span>Camera</span><div><button class="view3">View: 3D</button></div>
+  </div>
   <p id="purse"></p>
   <div id="stabs"></div>
   <div id="shelf"></div>
   <p id="shopn" role="status"></p>
-  <button id="shopback" class="act">Back</button>
+  <div class="side"><button id="shopback" class="act">Back</button><button id="swap" class="toset"></button></div>
 </section>
 
 <main class="screen" id="title">
@@ -294,7 +303,7 @@ body.lesson.touch #hint{top:calc(max(8px,env(safe-area-inset-top)) + 86px)}
 <section class="screen" id="pause" hidden>
   <h2>Paused</h2>
   <div class="row"><button id="resume">Resume</button><button id="again">Restart level</button><button id="quit">All levels</button></div>
-  <button class="view3">View: 3D</button>
+  <div class="side"><button class="view3">View: 3D</button><button class="toset">Settings</button></div>
   <p class="how keys" data-t><b>Esc</b> pause, <b>R</b> restart, <b>M</b> sound, <b>V</b> change view, <b>mouse wheel</b> zoom</p>
 </section>
 
@@ -341,7 +350,6 @@ const WORDS = { de: {}, fr: {} };
 for (const [en, de, fr] of [
   // menus
   ['PRISON BREAKOUT — MOVE IN THE SHADOWS', 'GEFÄNGNISAUSBRUCH — BLEIB IM SCHATTEN', 'ÉVASION DE PRISON — RESTE DANS L’OMBRE'],
-  ['Language: {0}', 'Sprache: {0}', 'Langue : {0}'],
   ['Single player', 'Einzelspieler', 'Un joueur'],
   ['Escape on your own', 'Entkomme allein', 'Évade-toi en solo'],
   ['Multiplayer', 'Mehrspieler', 'Multijoueur'],
@@ -510,11 +518,12 @@ for (const [en, de, fr] of [
   ['Gasped or cracked a floor', 'Gekeucht oder einen Boden geknackt', 'Halètement ou sol craqué'],
   // shop
   ['to spend', 'zum Ausgeben', 'à dépenser'],
-  ['In use', 'In Benutzung', 'Utilisé'],
+  ['In use', 'In Benutzung', 'Utilisé'], ['Owned', 'Gekauft', 'Acheté'], ['Settings', 'Einstellungen', 'Réglages'], ['Sensitivity', 'Empfindlichkeit', 'Sensibilité'], ['Language', 'Sprache', 'Langue'], ['Camera', 'Kamera', 'Caméra'], ['Your cosmetics', 'Deine Kosmetik', 'Tes cosmétiques'],
+  ['{0} is already yours. Put it on in Settings.', '{0} gehört dir schon. Du kannst es in den Einstellungen benutzen.', '{0} est déjà à toi. Équipe-le dans les réglages.'],
   ['Use this', 'Benutzen', 'Utiliser'],
   ['Buy for ★ {0}?', 'Für ★ {0} kaufen?', 'Acheter pour ★ {0} ?'],
   ['{0} costs {1} stars. You need {2} more.', '{0} kostet {1} Sterne. Dir fehlen noch {2}.', '{0} coûte {1} étoiles. Il t’en manque {2}.'],
-  ['{0} is yours.', '{0} gehört jetzt dir.', '{0} est à toi.'],
+  ['{0} is yours. Put it on in Settings.', '{0} gehört jetzt dir. Du kannst es in den Einstellungen benutzen.', '{0} est à toi. Équipe-le dans les réglages.'],
   ['You', 'Du', 'Toi'], ['Guards', 'Wachen', 'Gardes'], ['Drones', 'Drohnen', 'Drones'], ['Radios', 'Radios', 'Radios'], ['Grenades', 'Granaten', 'Grenades'], ['Maps', 'Karten', 'Cartes'],
   ['Striped suit', 'Streifenanzug', 'Tenue rayée'], ['Orange overall', 'Oranger Overall', 'Combinaison orange'], ['Burglar', 'Einbrecher', 'Cambrioleur'], ['Cook', 'Koch', 'Cuisinier'], ['Ninja', 'Ninja', 'Ninja'], ['Santa', 'Weihnachtsmann', 'Père Noël'],
   ['Robot', 'Roboter', 'Robot'], ['Astronaut', 'Astronaut', 'Astronaute'], ['King', 'König', 'Roi'], ['Solid gold', 'Pures Gold', 'Or massif'], ['Sand runner', 'Sandläufer', 'Coureur des sables'], ['Mirage scout', 'Mirage-Späher', 'Éclaireur du mirage'],
@@ -611,7 +620,7 @@ function readPage() {
 function writePage() {
   document.documentElement.lang = lang || 'en';
   for (const [put, en] of written) put(tl(en));
-  useKeys(arrows); setView(); $('langb').textContent = tl('Language: {0}', LANGS[lang || 'en']);
+  useKeys(arrows); setView();
 }
 function setLang(to) { lang = to; store.set('lang', to); writePage(); }
 let afterLang = null;
@@ -1350,10 +1359,13 @@ function loadLevel(n) {
   fit();
   if (demo) return;
   if (duo) return duoLoaded(n);
-  $('lv').textContent = n < 0 ? tl('Tutorial {0}', -n) : tl('Level {0}', n); $('nm').textContent = tl(n < 0 ? LESSONS[-n - 1].name : CHAPTERS[Math.floor((n - 1) / 5)]);
-  $('hint').textContent = spoken(L.steps ? L.steps[0][0] : TIPS[n] || '');
+  nameLevel();
   $('hint').style.opacity = 1;
   show('hud'); kit();
+}
+function nameLevel(n = li) {
+  $('lv').textContent = n < 0 ? tl('Tutorial {0}', -n) : tl('Level {0}', n); $('nm').textContent = tl(n < 0 ? LESSONS[-n - 1].name : CHAPTERS[Math.floor((n - 1) / 5)]);
+  $('hint').textContent = spoken(L.steps ? L.steps[L.step || 0][0] : TIPS[n] || '');
 }
 function turnLevel() {
   const o = L, p = player, foes = enemies, b = bottle, was = [time, sparkT, beatT, paused, $('hint').textContent, $('hint').style.opacity, eye.yaw];
@@ -1899,10 +1911,13 @@ function toHome() {                             // one player or two? The levels
 function begin(n) {
   duo = null;
   Object.assign(coach, { caught: [], wrong: 0, stuck: 0 }); Snd.unlock(); keys.clear(); setSneak(false); loadLevel(n); }
+function pauseWords() {
+  const stuck = !!duo && (!duo.host || !!net?.random); $('again').hidden = stuck; $('quit').textContent = tl(stuck ? 'Leave' : 'All levels'); $('resume').nextElementSibling.textContent = tl(duo?.net ? 'Restart race' : 'Restart level');
+}
 function pause(on) {
   if (phase !== 'play' || paused === on) return;
   paused = on; keys.clear(); stick.id = null; dropAim();
-  const stuck = !!duo && (!duo.host || !!net?.random); $('again').hidden = stuck; $('quit').textContent = tl(stuck ? 'Leave' : 'All levels'); $('resume').nextElementSibling.textContent = tl(duo?.net ? 'Restart race' : 'Restart level');
+  pauseWords();
   show(on ? 'pause' : 'hud');
   if (!on) Snd.unlock();
 }
@@ -2490,8 +2505,9 @@ const chase = () => view.mode === 'chase' && view.ok && !demo && !shared() && ph
 const held = () => document.pointerLockElement === cv;
 function grab() { if (chase() && !isTouch() && !held() && cv.requestPointerLock) try { cv.requestPointerLock()?.catch?.(() => {}); } catch {} }      // refused without a click: then the next click does it
 function letGo() { if (held()) document.exitPointerLock(); }
+let turnSpeed = Math.max(20, Math.min(300, +store.get('turn') || 100));      // percent, from the settings; each device keeps its own
 function turnEye(dx, dy, k = .0026) {
-  dx = Math.max(-250, Math.min(250, dx)); dy = Math.max(-250, Math.min(250, dy)); eye.yaw += dx * k; eye.looked = now;
+  k *= turnSpeed / 100; dx = Math.max(-250, Math.min(250, dx)); dy = Math.max(-250, Math.min(250, dy)); eye.yaw += dx * k; eye.looked = now;
   if (mouse.on && held()) eye.reach = Math.max(45, Math.min(THROW, eye.reach - dy * .7)); else eye.tilt = Math.max(.2, Math.min(1.1, eye.tilt + dy * k * .8));
 }
 function faceOpen() {                           // a level starts looking down the longest way
@@ -3071,17 +3087,23 @@ function drawPaper(s, x, y) {
 
 // the shop itself
 let shelf = 'hero', shopFrom = 'home', asked = -1, shelfT = 0;
-function openShop() { shopFrom = $('title').hidden ? 'home' : 'title'; asked = -1; $('shopn').textContent = ''; show('shop'); drawShop(); }
-function closeShop() { if (shopFrom === 'title') toTitle(); else toHome(); }
+let locker = false;                              // false: the shop, true: the settings
+function openShop(mine = false) {
+  if ($('shop').hidden) shopFrom = !$('pause').hidden ? 'pause' : $('title').hidden ? 'home' : 'title';
+  locker = mine; asked = -1; $('shopn').textContent = ''; show('shop'); $('shop').scrollTop = 0; drawShop();
+}
+function closeShop() { if (shopFrom === 'pause') { pauseWords(); show('pause'); } else if (shopFrom === 'title') toTitle(); else toHome(); }
 function drawShop() {
-  $('purse').innerHTML = `<b>\u2605 ${purse()}</b> ${tl('to spend')}`;
+  $('shoph').textContent = tl(locker ? 'Settings' : 'Shop'); $('prefs').hidden = !locker; $('swap').hidden = shopFrom === 'pause'; $('swap').textContent = tl(locker ? '★ Shop' : 'Settings');
+  $('turn').value = turnSpeed; $('turnn').textContent = turnSpeed + '%'; for (const b of $('langset').children) b.setAttribute('aria-pressed', b.dataset.l === (lang || 'en'));
+  if (locker) $('purse').textContent = tl('Your cosmetics'); else $('purse').innerHTML = `<b>\u2605 ${purse()}</b> ${tl('to spend')}`;
   $('stabs').innerHTML = SHELVES.map(([k, n]) => `<button data-k="${k}" aria-pressed="${k === shelf}">${tl(n)}</button>`).join('');
   const was = document.activeElement?.dataset?.i;
   $('shelf').innerHTML = SHOP[shelf].map(({ n, p }, i) => {
-    const own = closet.own[shelf].includes(i), on = closet.on[shelf] === i;
-    return `<button data-i="${i}" class="${on ? 'on' : own ? 'own' : p > purse() ? 'far' : ''}"><canvas width="220" height="180"></canvas><b>${tl(n)}</b>${gifted() && p ? `<span class="price">★ ${p}</span>` : ''}<span>${on ? tl('In use') : own ? tl('Use this') : asked === i ? tl('Buy for ★ {0}?', p) : '\u2605 ' + p}</span></button>`;
+    const own = closet.own[shelf].includes(i), on = closet.on[shelf] === i; if (locker && !own) return '';
+    return `<button data-i="${i}" class="${on && locker ? 'on' : own ? 'own' : p > purse() ? 'far' : ''}"><canvas width="220" height="180"></canvas><b>${tl(n)}</b>${gifted() && p && !locker ? `<span class="price">★ ${p}</span>` : ''}<span>${own ? tl(!locker ? 'Owned' : on ? 'In use' : 'Use this') : asked === i ? tl('Buy for ★ {0}?', p) : '\u2605 ' + p}</span></button>`;
   }).join('');
-  if (was) $('shelf').children[was]?.focus({ preventScroll: true });
+  if (was) $('shelf').querySelector(`[data-i="${was}"]`)?.focus({ preventScroll: true });
   shelfT = 0; drawShelf();
 }
 function tapItem(i) {
@@ -3089,9 +3111,9 @@ function tapItem(i) {
   if (!closet.own[shelf].includes(i)) {
     if (short > 0) { asked = -1; say(tl('{0} costs {1} stars. You need {2} more.', tl(n), p, short)); return drawShop(); }
     if (asked !== i) { asked = i; say(''); return drawShop(); }                  // a second tap buys, so nothing is bought by accident
-    closet.own[shelf].push(i); Snd.pickup(); say(tl('{0} is yours.', tl(n)));
-  } else say('');
-  asked = -1; closet.on[shelf] = i; keepCloset(); drawShop();
+    closet.own[shelf].push(i); Snd.pickup(); say(tl('{0} is yours. Put it on in Settings.', tl(n))); keepCloset();
+  } else if (locker) { closet.on[shelf] = i; keepCloset(); } else say(tl('{0} is already yours. Put it on in Settings.', tl(n)));
+  asked = -1; drawShop();
 }
 let shelfNext = 0, shelfRest = 0; const shown = new WeakSet();
 for (const [k, ms] of [['touchstart', 1e9], ['touchend', 500], ['touchcancel', 500], ['scroll', 250]]) $('shop').addEventListener(k, () => { if (k !== 'scroll' || shelfRest < 1e8) shelfRest = k === 'touchstart' ? ms : performance.now() + ms; }, { passive: true });
@@ -3101,11 +3123,12 @@ function drawShelf() {                          // the goods turn slowly: only t
   if (calm || shelf === 'floor' || t0 < shelfRest || !seen.length) return;
   for (let n = 0; n < seen.length && performance.now() - t0 < 5; n++) { const i = seen[shelfNext++ % seen.length]; paintGoods(all[i], i); }
 }
-function paintGoods(b, i) {
+function paintGoods(b) {
+    const i = +b.dataset.i;
     const c = b.firstChild; shown.add(c); const g = c.getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0);
     if (shelf === 'floor') { g.fillStyle = '#16130d'; g.fillRect(0, 0, 220, 180); if (i) { g.globalAlpha = .75; g.fillStyle = g.createPattern(paper(i), 'repeat'); g.fillRect(0, 0, 220, 180); g.globalAlpha = 1; } return; }
     g.clearRect(0, 0, 220, 180);
-    if (view.ok) try { Solid.portrait(shelf, SHOP[shelf][i], g, calm ? .5 : now + i * .4); return; } catch (e) { noSolid(e); }
+    if (view.ok) try { Solid.portrait(shelf, SHOP[shelf][i], g, calm ? .5 : performance.now() / 1000 + i * .4); return; } catch (e) { noSolid(e); }
     g.translate(110, 90);                       // without 3D: the flat figures, larger
     if (shelf === 'hero') drawHero(g, { x: 0, y: 0, a: Math.PI / 2, k: 5, look: SHOP.hero[i], suit: SHOP.hero[i].suit || [1, 1, 1] });
     else if (shelf === 'grenade') drawGrenade(g, 0, 0, 0, 8, SHOP.grenade[i].c);
@@ -3114,7 +3137,10 @@ function paintGoods(b, i) {
 openCloset();
 $('shelf').onclick = e => { const b = e.target.closest('button'); if (b) tapItem(+b.dataset.i); };
 $('stabs').onclick = e => { const b = e.target.closest('button'); if (b) { shelf = b.dataset.k; asked = -1; $('shopn').textContent = ''; drawShop(); $('stabs').querySelector('[aria-pressed=true]').focus(); } };
-for (const b of document.querySelectorAll('.toshop')) b.onclick = openShop;
+for (const b of document.querySelectorAll('.toshop')) b.onclick = () => openShop();
+for (const b of document.querySelectorAll('.toset')) b.onclick = () => openShop(b.id !== 'swap' || !locker);
+$('turn').oninput = e => { turnSpeed = +e.target.value; store.set('turn', turnSpeed); $('turnn').textContent = turnSpeed + '%'; };
+$('langset').onclick = e => { const b = e.target.closest('button'); if (b) { setLang(b.dataset.l); $('shopn').textContent = ''; drawShop(); if (phase === 'play' && !duo) { nameLevel(); kit(); } } };
 $('shopback').onclick = closeShop;
 
 /* ───────── Title: the name is a wall, lit by a passing guard ───────── */
@@ -3694,7 +3720,10 @@ function frame(ms) {
   const dt = Math.min(.05, Math.max(.001, (ms - last) / 1000)); last = ms;
   netTick();
   if (!paused || duo?.net) now += dt;
-  if (phase === 'title' && !$('shop').hidden) return drawShelf();       // the shop covers everything, so nothing else is drawn
+  if (!$('shop').hidden) {                      // shop and settings cover everything, so nothing else is drawn; online the world does not wait
+    if (phase !== 'title' && duo?.net) update(dt);
+    if (!$('shop').hidden) drawShelf(); return;
+  }
   ctx.setTransform(1, 0, 0, 1, 0, 0);
   if (in3d()) ctx.clearRect(0, 0, cv.width, cv.height); else { ctx.fillStyle = '#000'; ctx.fillRect(0, 0, cv.width, cv.height); }
   if (phase === 'title') { playDemo(dt); return drawTitle(); }
@@ -3708,7 +3737,6 @@ document.body.classList.toggle('muted', Snd.muted);
 readPage(); if (store.get('arrows')) arrows = true; writePage();
 navigator.keyboard?.getLayoutMap?.().then(m => { caps = m; writePage(); if (!$('home').hidden) drawGrid(); }).catch(() => {});      // not in every browser
 $('langp').onclick = e => { const b = e.target.closest('button'); if (b) { setLang(b.dataset.l); afterLang(); } };
-$('langb').onclick = () => askLang(toHome);
 resize(); toHome();
 // a new player starts in the tutorial: nothing saved here, not logged in, and never finished or skipped it
 const newcomer = !store.get('tutored') && !store.get('reached') && !totalStars() && !token;
