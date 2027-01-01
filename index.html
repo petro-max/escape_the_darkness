@@ -138,7 +138,7 @@ h2{margin:0 0 8px;font-size:clamp(34px,6vw,48px);line-height:1.05;font-weight:60
 #duohud{position:absolute;top:calc(max(8px,env(safe-area-inset-top)) + 58px);left:max(18px,env(safe-area-inset-left));font-size:14px;color:#a39c8f;pointer-events:none}
 #duohud p{margin:0;display:flex;gap:14px;align-items:center;line-height:1.5}#duohud b{min-width:3em}#duohud .bar2{width:80px;height:6px;border-radius:3px;background:#2a2721;overflow:hidden}#duohud i{display:block;height:100%;transform-origin:0 50%;transform:scaleX(0);background:#e9e4da}
 #duohud.two{right:max(18px,env(safe-area-inset-right));display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 20px}
-#duohud.net{left:auto;right:max(14px,env(safe-area-inset-right))}#duohud.net p{gap:6px}
+#duohud.net{left:auto;right:max(14px,env(safe-area-inset-right))}#duohud.net p{gap:6px}#duohud.net b+b{margin-left:8px}#duohud.net b{min-width:0}.touch #duohud .nm{display:none}
 #home{text-shadow:0 0 4px #000,0 0 10px #000;overflow-y:auto;scrollbar-width:none}#home>*{flex:none}
 #modes{display:flex;flex-wrap:wrap;justify-content:center;gap:16px;margin-top:clamp(18px,7vh,64px);width:min(100%,600px)}#modes button{flex:1 1 240px;font:inherit;padding:clamp(14px,3.4vh,30px) 16px;border-radius:18px;border:1.5px solid #8a6200;background:#000c;color:#c9c2b5;cursor:pointer}#modes b{display:block;font-size:clamp(22px,3.4vw,28px);line-height:1.3;color:#ffc34a}#modes button:hover,#modes button:focus-visible{border-color:#ffb000;background:#1c1300}
 #tohome{align-self:center;flex:none;font:inherit;min-height:40px;padding:0 20px;margin-top:clamp(4px,.8vh,12px);border-radius:20px;border:1.5px solid #8a6200;background:#000b;color:#ffc34a;cursor:pointer}#tohome:hover{border-color:#ffc34a}
@@ -230,7 +230,7 @@ body.lesson.touch #hint{top:calc(max(8px,env(safe-area-inset-top)) + 86px)}
 
 <section class="screen" id="home" hidden>
   <p class="tag">PRISON BREAKOUT — MOVE IN THE SHADOWS</p>
-  <div id="modes"><button id="tosingle"><b>Single player</b>Escape on your own</button><button id="tomulti"><b>Multiplayer</b>Race or team up with a friend</button></div>
+  <div id="modes"><button id="tosingle"><b>Single player</b>Escape on your own</button><button id="tomulti"><b>Multiplayer</b>Race or team up with friends</button></div>
 </section>
 
 <main class="screen" id="title">
@@ -250,7 +250,7 @@ body.lesson.touch #hint{top:calc(max(8px,env(safe-area-inset-top)) + 86px)}
   <p id="mwhat"></p>
   <div class="pair" id="mhow"><button id="msame">Same device</button><button id="monline">Online</button></div>
   <div id="mkeys"><span><b>White</b>: <b>WASD</b> to move, left <b>Shift</b> to sneak, <b>E</b> to throw ahead</span><span><b class="pink">Pink</b>: <b>arrows</b> to move, right <b>Shift</b> to sneak, <b>Enter</b> to throw ahead</span></div>
-  <div id="mroom"><button id="mrandom" class="act main">Play a random opponent</button><div id="mstart"><span>or with a friend</span><button id="mcreate" class="act">Create a private room</button></div>
+  <div id="mroom"><button id="mrandom" class="act main">Play a random opponent</button><div id="mstart"><span>or with up to three friends</span><button id="mcreate" class="act">Create a private room</button></div>
     <form id="mcode"><label class="sr" for="mcodein">Room code</label><input id="mcodein" maxlength="8" placeholder="CODE" autocomplete="off" autocapitalize="characters" spellcheck="false"><button class="act" type="submit">Join</button></form>
     <div id="mopen"><span id="mroomcode"></span><button id="mlink" class="act">Copy link</button><button id="mleave" class="act">Leave room</button></div>
     <p id="mnote" role="status"></p></div>
@@ -808,7 +808,7 @@ const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 let W = 0, H = 0, dpr = 1, now = 0;
 let phase = 'title', paused = false, phaseT = 0;
 let L = null, li = 1, time = 0;
-let duo = null, mate = null, tally = [0, 0];     // a game for two: { mode, k, net, host }, the other player, races won
+let duo = null, mate = null, mates = [], tally = [0, 0, 0, 0];     // a game for more: { mode, k, net, host }, the first other player, all others, races won by slot
 let player, enemies, waves, ripples, ghosts, light, cold, sparkT, beatT, catcher, bottle;
 const keys = new Set();
 const stick = { id: null, x0: 0, y0: 0, x: 0, y: 0 };
@@ -2024,7 +2024,7 @@ function drawWorld() {
 
   if (duo) drawMate(thick);
   // player
-  const { x, y } = player, beat = player.beat || 0, gone = duo && phase === 'won' && L.who === 1 ? 1 : player.safe ? blink(player) : phase === 'won' ? Math.max(0, 1 - phaseT * 2.5) : 1;
+  const { x, y } = player, beat = player.beat || 0, gone = duo && phase === 'won' && L.who >= 0 && L.who !== player.slot ? 1 : player.safe ? blink(player) : phase === 'won' ? Math.max(0, 1 - phaseT * 2.5) : 1;
   if (gone) {
     const gr = ctx.createRadialGradient(x, y, 1, x, y, 20 + beat * 8);
     gr.addColorStop(0, `rgba(${WHITE},${.32 * gone})`); gr.addColorStop(1, `rgba(${WHITE},0)`);
@@ -2036,11 +2036,11 @@ function drawWorld() {
 
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   // pointers to goals that are off screen: missing keys, then the door
-  for (const q of [...(L.doorKeys.length ? L.doorKeys : [L.exit]), ...(duo?.net ? [mate] : [])]) {
+  for (const q of [...(L.doorKeys.length ? L.doorKeys : [L.exit]), ...(duo?.net ? mates : [])]) {
     const ex = (q.x - cam.x) * cam.s, ey = (q.y - cam.y) * cam.s;
     if (phase !== 'play' || (ex > 0 && ey > 0 && ex < W && ey < H)) continue;
     ctx.save(); ctx.translate(Math.max(20, Math.min(W - 20, ex)), Math.max(108, Math.min(H - 110, ey))); ctx.rotate(Math.atan2(ey - H / 2, ex - W / 2));
-    ctx.strokeStyle = `rgb(${q === mate ? PINK : L.doorKeys.length ? KEY : GOLD})`; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.moveTo(-5, -8); ctx.lineTo(4, 0); ctx.lineTo(-5, 8); ctx.stroke(); ctx.restore();
+    ctx.strokeStyle = `rgb(${q.rgb ? q.rgb : L.doorKeys.length ? KEY : GOLD})`; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.moveTo(-5, -8); ctx.lineTo(4, 0); ctx.lineTo(-5, 8); ctx.stroke(); ctx.restore();
   }
   if (phase === 'caught') {
     const k = Math.max(0, 1 - phaseT / .8), gr = ctx.createRadialGradient(W / 2, H / 2, Math.min(W, H) * .2, W / 2, H / 2, Math.hypot(W, H) * .55);
@@ -2180,8 +2180,10 @@ function duoRecipe(mode, k) {                   // wings of five, small to big, 
 }
 for (const mode of ['race', 'team']) DUO_MORE[mode].split(/\s+/).filter(Boolean).forEach((v, j) => { const k = j + 11; DUO[mode].push({ seed: (mode === 'race' ? 31000 : 41000) + k * 100 + +v, ...duoRecipe(mode, k) }); });
 const duoSpec = n => DUO[n > TEAM ? 'team' : 'race'][n % 1000 - 1];
+const COLOURS = [['Yellow', '250,235,110'], ['Pink', PINK], ['Green', '120,240,140'], ['Purple', '175,145,255']];     // online, by slot: everyone sees themselves in white
+const crew = () => [player, ...mates];
 const shared = () => !!duo && !duo.net;          // both players at this keyboard
-const nameOf = p => duo.net ? p.id ? net?.random ? 'Opponent' : 'Friend' : 'You' : p.id ? 'Pink' : 'White';
+const nameOf = p => duo.net ? !p.id ? 'You' : mates.length > 1 || p.many ? COLOURS[p.slot][0] : net?.random ? 'Opponent' : 'Friend' : p.id ? 'Pink' : 'White';
 const bits = m => { let n = 0; for (; m; m >>= 1) n += m & 1; return n; };
 
 function duoLoaded(n) {                         // the rest of loadLevel for two
@@ -2197,17 +2199,22 @@ function duoLoaded(n) {                         // the rest of loadLevel for two
     for (const a of q) for (const b of [a - 1, a + 1, a - L.cols, a + L.cols]) if (!L.wall[b] && !gate.has(b) && !L.area[b]) { L.area[b] = id; q.push(b); }
   }
   L.back = first;
-  mate = { ...player };
-  [player, mate].forEach((p, i) => Object.assign(p, { id: i, rgb: i ? PINK : WHITE, x: p.x + (i ? 11 : -11), need: (1 << L.all.length) - 1, downs: 0, safe: 0, beatT: 0, net: !!i && duo.net }));
+  const others = duo.net ? net.racers.filter(q => q.slot !== net.slot) : [{ slot: 1 }], many = others.length > 1;
+  mates = others.map(q => ({ ...player, key: q.id })); mate = mates[0];
+  crew().forEach((p, i) => {
+    const slot = duo.net ? i ? others[i - 1].slot : net.slot : i, [x, y] = many ? [[-11, -11], [11, 11], [11, -11], [-11, 11]][slot] : [i ? 11 : -11, 0];
+    Object.assign(p, { id: i, slot, many, rgb: !i ? WHITE : many ? COLOURS[slot][1] : PINK, x: p.x + x, y: p.y + y, need: (1 << L.all.length) - 1, downs: 0, safe: 0, beatT: 0, net: !!i && duo.net });
+  });
   $('lv').textContent = (duo.mode === 'race' ? 'Race ' : 'Team ') + duo.k; $('nm').textContent = DUO_NAMES[duo.mode][duo.k - 1] || CHAPTERS[Math.floor((duo.k - 1) / 5)];
   $('hint').textContent = duo.mode === 'team' ? duo.k === 1 ? 'Stand on a green plate to hold the gate open for your partner.' : 'Get both of you out. Plates open the gate of the same colour.'
-    : duo.net ? 'First one out of the door wins. Pink is your ' + pal() + '.' : 'White: WASD. Pink: arrows. First one out of the door wins.';
+    : duo.net ? many ? 'First one out of the door wins. You are white.' : 'First one out of the door wins. Pink is your ' + pal() + '.' : 'White: WASD. Pink: arrows. First one out of the door wins.';
   $('hint').style.opacity = 1;
   show('hud'); kit();
 }
 function duoKit() {                             // who still needs what
   const all = L.all.length, have = p => (all > 1 ? 'Keys ' : 'Key ') + (all - bits(p.need)) + ' of ' + all;
   $('doorKeys').textContent = have(player); $('left').textContent = player.bottles; $('throw').disabled = !player.bottles;
+  if (duo.net && (mates.length > 1 || mate?.many)) { $('duohud').innerHTML = '<p>' + mates.map(p => `<b style="color:rgb(${p.rgb})"><span class="nm">${nameOf(p)} </span>${all - bits(p.need)}/${all}</b>`).join('') + '</p>'; return; }
   $('duohud').innerHTML = (duo.net ? [mate] : [player, mate]).map(p => `<p><b style="color:rgb(${p.rgb})">${nameOf(p)}</b>${duo.net ? '' : '<span class="bar2"><i></i></span>'}<span>${have(p)}</span>${duo.net ? '' : `<span>Bottles ${p.bottles}</span>`}</p>`).join('');
 }
 function syncKeys() {                           // the keys still lying there, as this screen should show them
@@ -2266,7 +2273,7 @@ function duoStep(p, dt) {
 }
 function follow(p, dt) {                        // the friend's dot glides to where they last said they were
   if (p.tx === undefined) return;
-  const dx = p.tx - p.x, dy = p.ty - p.y, d = Math.hypot(dx, dy), k = d > 90 ? 1 : 1 - Math.exp(-dt * 14);
+  const dx = p.tx - p.x, dy = p.ty - p.y, d = Math.hypot(dx, dy), k = d > 90 ? 1 : 1 - Math.exp(-dt * (mates.length > 2 ? 8 : 14));
   p.x += dx * k; p.y += dy * k;
   if (p.loud && d < 90) { p.stride += d * k; if (p.stride >= STRIDE) { p.stride = 0; noise(p); } }
 }
@@ -2298,18 +2305,18 @@ function updateDuo(dt) {
   if (time > L.told + 6) $('hint').style.opacity = 0;
   if (L.flash && time > L.flash) { $('alert').hidden = true; L.flash = 0; }
   for (const g of L.gates) {
-    const held = g.plates.some(q => within(player, q) || within(mate, q));
+    const held = g.plates.some(q => crew().some(p => within(p, q)));
     if (held !== g.held) { g.held = held; if (held && Snd.ready()) Snd.hiss('bandpass', 1900, 4, .3, .05, { attack: .001 }); }
     g.open = Math.max(0, Math.min(1, g.open + (held ? dt : -dt) * 6));
   }
-  const speeds = [player, mate].map(p => p.net ? follow(p, dt) : duoStep(p, dt));
+  const speeds = crew().map(p => p.net ? follow(p, dt) : duoStep(p, dt));
   L.flying = L.flying.filter(b => {
     if ((b.t += dt) < b.len) return true;
     emit(b.x, b.y, LURE, 420, { lure: true, ice: true, rings: 3 }); Snd.smash(b.x, b.y);
   });
   stir(dt);
   for (const w of ripples) for (const e of enemies) if (e.kind === 'drone' && w.told !== e && fieldAt(w.field, e.x, e.y) <= w.age * w.speed) { w.told = e; alertTo(e, w.x, w.y); }
-  for (const p of [player, mate]) {
+  for (const p of crew()) {
     if (p.net) continue;
     duoNerves(p, speeds[p.id], dt);
     const hit = !p.safe && danger(p); if (hit) { down(p, ...hit); continue; }
@@ -2322,15 +2329,16 @@ function updateDuo(dt) {
   if (L.beam) L.swing = Math.min(1, L.swing + dt * 2.5);
   const at = p => L.area[Math.floor(p.y / T) * L.cols + Math.floor(p.x / T)], a = at(player);
   if (duo.mode === 'team') { if (a && a === at(mate)) L.back = L.spots[a - 1]; if (player.out && mate.out) finish(-1); }
-  else if (!duo.net || duo.host) { const first = player.out ? 0 : mate.out ? 1 : -1; if (first >= 0) finish(first); }      // online the host decides, so both screens agree
+  else if (!duo.net || duo.host) { const first = crew().find(p => p.out); if (first) finish(first.slot); }      // online the host decides, so both screens agree
 }
-function finish(who) {                          // -1 both, 0 the player here, 1 the other
+function finish(who) {                          // the winner's slot, or -1 for both
   if (phase !== 'play') return;
   if (paused) { paused = false; show('hud'); }
   phase = 'won'; phaseT = 0; L.who = who; dropAim();
-  if (who >= 0) tally[who]++;
+  if (who >= 0 && duo.host) tally[who]++;       // guests are told the score
   emit(L.exit.x, L.exit.y, 1800, 1100, { rings: 4 }); Snd.chime();
-  say(who < 0 ? 'You both escaped' : duo.net ? who ? 'Your ' + pal() + ' wins' : 'You win' : nameOf(who ? mate : player) + ' wins', true);
+  const won = crew().find(p => p.slot === who);
+  say(who < 0 ? 'You both escaped' : !won ? 'The race is over' : duo.net && !won.id ? 'You win' : duo.net && !won.many ? 'Your ' + pal() + ' wins' : nameOf(won) + ' wins', true);
 }
 function duoResults() {
   phase = 'end';
@@ -2338,10 +2346,10 @@ function duoResults() {
   if (team && !(old <= time)) store.set('team', { ...best, [duo.k]: time });
   $('endh').textContent = $('alert').textContent;
   $('goals').innerHTML = (team ? ['Time ' + clock(time) + (old ? ', best ' + clock(Math.min(old, time)) : ''), player.downs + mate.downs ? 'Caught ' + (player.downs + mate.downs) + (player.downs + mate.downs > 1 ? ' times' : ' time') : 'Nobody was caught']
-    : ['Time ' + clock(time), nameOf(player) + ' ' + tally[0] + ', ' + nameOf(mate).toLowerCase() + ' ' + tally[1] + (tally[0] + tally[1] > 1 ? ' after ' + (tally[0] + tally[1]) + ' races' : '')]).map(t => `<li class="got">${t}</li>`).join('');
+    : ['Time ' + clock(time), crew().map((p, i) => (i ? nameOf(p).toLowerCase() : nameOf(p)) + ' ' + tally[p.slot]).join(', ') + (tally.reduce((a, b) => a + b) > 1 ? ' after ' + tally.reduce((a, b) => a + b) + ' races' : '')]).map(t => `<li class="got">${t}</li>`).join('');
   $('ends').hidden = $('rank').hidden = true; $('goals').hidden = false;
   if (net?.random) net.nextAt = performance.now() + 8000;
-  $('saved').textContent = net?.random ? 'The next race starts in a few seconds.' : guest ? 'Your friend picks what comes next.' : '';
+  $('saved').textContent = net?.random ? 'The next race starts in a few seconds.' : guest ? 'The host picks what comes next.' : '';
   $('next').hidden = guest || duo.k === DUO[duo.mode].length; $('next').textContent = team ? 'Next level' : 'Next race';
   $('replay').hidden = guest; $('menu').textContent = guest ? 'Leave' : 'All levels';
   show('end'); document.activeElement.blur();    // Enter also throws, so it must not press a button here
@@ -2353,7 +2361,7 @@ function startDuo(mode, k) {
 }
 function pick(mode, k) {
   if (!DUO[mode][k - 1]) return;
-  if (net) { if (!net.host || !net.peer) return; net.game++; net.k = k; }
+  if (net) { if (!net.host || !net.peer) return; net.game++; net.k = k; net.racers = [{ id: net.id, slot: 0 }, ...[...net.peers].map(([id, q]) => ({ id, slot: q.slot }))]; }
   startDuo(mode, k); netSend();
 }
 
@@ -2380,19 +2388,21 @@ function drawMate(thick) {
   for (const b of L.flying) {
     const k = b.t / b.len; ctx.fillStyle = `rgb(${ICE})`; ctx.beginPath(); ctx.arc(b.x0 + (b.x - b.x0) * k, b.y0 + (b.y - b.y0) * k - Math.sin(k * Math.PI) * 14, 3 * thick, 0, 7); ctx.fill();
   }
-  const { x, y } = mate, beat = mate.beat || 0, a = blink(mate) * (phase === 'won' && L.who ? Math.max(0, 1 - phaseT * 2.5) : 1); if (!a) return;
-  const gr = ctx.createRadialGradient(x, y, 1, x, y, 20 + beat * 8);
-  gr.addColorStop(0, `rgba(${PINK},${.4 * a})`); gr.addColorStop(1, `rgba(${PINK},0)`); ctx.fillStyle = gr; ctx.fillRect(x - 30, y - 30, 60, 60);
-  ctx.fillStyle = `rgba(${PINK},${a})`; ctx.beginPath(); ctx.arc(x, y, (5.2 + beat * 1.3) * thick, 0, 7); ctx.fill();
+  for (const p of mates) {
+    const { x, y } = p, beat = p.beat || 0, a = blink(p) * (phase === 'won' && (L.who < 0 || L.who === p.slot) ? Math.max(0, 1 - phaseT * 2.5) : 1); if (!a) continue;
+    const gr = ctx.createRadialGradient(x, y, 1, x, y, 20 + beat * 8);
+    gr.addColorStop(0, `rgba(${p.rgb},${.4 * a})`); gr.addColorStop(1, `rgba(${p.rgb},0)`); ctx.fillStyle = gr; ctx.fillRect(x - 30, y - 30, 60, 60);
+    ctx.fillStyle = `rgba(${p.rgb},${a})`; ctx.beginPath(); ctx.arc(x, y, (5.2 + beat * 1.3) * thick, 0, 7); ctx.fill();
+  }
 }
 const blink = p => p.safe ? .45 + .35 * Math.sin(now * 14) : 1;             // just sent back: cannot be caught for a moment
 function duoBars() { const list = duo.net ? [] : [player, mate]; document.querySelectorAll('#duohud i').forEach((b, i) => { b.style.transform = 'scaleX(' + Math.min(1, list[i].panic) + ')'; b.style.background = list[i].panic > .65 ? '#ff4a4a' : ''; }); }
 
-/* Online races. Both play in a private room on Supabase Realtime, found by its code, or given to two strangers. Each device moves its own player
+/* Online races for two to four. All play in a private room on Supabase Realtime, found by its code, or given to two strangers. Each device moves its own player
    and says where it is about ten times a second; the host also moves the guards and decides who was first. Only numbers
    are sent: there is no chat and no name. Everything received is checked before use. */
 let net = null, note = '';
-const LETTERS = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', VERSION = 2;       // raise it when two versions could not race each other
+const LETTERS = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', VERSION = 3, SEATS = 4;       // raise it when two versions could not race each other
 const num = (v, lo, hi) => Number.isFinite(v) ? Math.max(lo, Math.min(hi, v)) : lo;
 const randomText = n => [...crypto.getRandomValues(new Uint8Array(n))].map(v => LETTERS[v % 32]).join('');
 function channel(name, on) {                    // on: { ready, got, lost }
@@ -2414,9 +2424,13 @@ function channel(name, on) {                    // on: { ready, got, lost }
 function openRoom(code, random = null) {        // with a code: join it. Without: make one. random: 'host' or 'guest' of a match with a stranger
   if (net) return;
   stopHunt();
-  const me = net = { host: !code || random === 'host', random: !!random, code: code || randomText(5), id: randomText(10), peer: null, game: 0, k: 0, seq: 0, seen: 0, heard: performance.now(), sent: 0, sentEnemies: 0, out: [], ready: false, nextAt: 0 };
-  tally = [0, 0]; note = '';
+  const me = net = { host: !code || random === 'host', random: !!random, code: code || randomText(5), id: randomText(10), peer: null, peers: new Map(), slot: 0, racers: [], late: false, game: 0,      // peer: the host for a guest, any guest for the host
+     k: 0, seq: 0, seen: 0, heard: performance.now(), sent: 0, sentEnemies: 0, out: [], ready: false, nextAt: 0 };
+  tally = [0, 0, 0, 0]; note = '';
   const mine = f => a => { if (net === me) f(a); };
+  if (random === 'host') {                      // stays in the waiting line, so more strangers can join
+    me.line = channel(lobby, { ready() {}, lost() {}, got: mine(d => { if (d && typeof d.f === 'string' && d.f.length <= 20 && d.seek && d.v === VERSION && me.peers.size < SEATS - 1) me.line.send({ f: me.id, v: VERSION, to: d.f, offer: me.code }); }) });
+  }
   me.ch = channel(me.code, { ready: mine(() => { me.ready = true; me.heard = performance.now(); netSend(); drawMulti(); }), got: mine(heard), lost: mine(closeRoom) });
   drawMulti();
 }
@@ -2450,72 +2464,111 @@ const pal = () => net?.random ? 'opponent' : 'friend';
 function post(data) { if (net?.ready) net.ch.send({ f: net.id, v: VERSION, ...data }); }
 function closeRoom(text = '') {
   if (!net) return;
-  const old = net; post({ to: old.peer, bye: 1 }); net = null; note = text; old.ch.close();
+  const old = net; post({ bye: 1 }); net = null; note = text; old.ch.close(); old.line?.close();
   if (duo?.net) openMulti(); else if (!$('multi').hidden) drawMulti();
 }
 function netSend() {
   if (!net?.ready) return;
   net.sent = performance.now();
   if (!net.peer) { if (!net.host) post({ hi: 1 }); return; }
-  const d = { to: net.peer, q: ++net.seq, g: net.game, away: document.hidden ? 1 : 0 };
-  if (net.host) d.k = net.k;
+  const d = { q: ++net.seq, g: net.game, away: document.hidden ? 1 : 0 };
+  if (net.host) Object.assign(d, { host: 1, k: net.k, m: [...net.peers].map(([id, q]) => [id, q.slot]), r: net.racers.map(q => q.slot) });
   if (duo?.net && phase !== 'title') {
     const p = player, r = Math.round, [x, y] = flipXY(p.x, p.y);
     d.p = [r(x), r(y), p.loud ? 1 : 0, p.need, p.out ? 1 : 0, p.safe ? 1 : 0]; d.ev = net.out.splice(0, 8);
     if (net.host) {
-      d.t = Math.round(time * 100) / 100; if (phase !== 'play') d.won = L.who;
+      d.t = Math.round(time * 100) / 100; if (phase !== 'play') { d.won = L.who; d.w = tally; }
       if (net.sent - net.sentEnemies > 180) { net.sentEnemies = net.sent; d.en = enemies.filter(e => e.kind !== 'radio').map(e => { const [a, b] = flipXY(e.x, e.y); return [r(a), r(b), r((L.flipped ? Math.PI / 2 - e.a : e.a) * 100), e.mode === 'hunt' ? 1 : 0]; }); }
     }
   }
   post(d);
 }
+function dropPeer(id) {                         // host: a guest is gone, the others play on
+  const gone = mates.find(p => p.key === id), name = gone && nameOf(gone), text = 'Your ' + pal() + ' left.';
+  net.peers.delete(id); net.peer = net.peers.keys().next().value || null;
+  if (!net.peer) {
+    if (net.random) return closeRoom(text);
+    if (duo?.net) openMulti(); note = text; drawMulti(); return;
+  }
+  leftRace(id, name); netSend(); drawMulti();
+}
+function leftRace(id, name) {
+  if (!duo?.net || !mates.some(p => p.key === id)) return;
+  mates = mates.filter(p => p.key !== id); mate = mates[0]; kit();
+  if (phase === 'play') { $('hint').textContent = name + ' left the race.'; $('hint').style.opacity = 1; L.told = time - 3; }
+}
 function netTick() {                            // from every frame, and from a timer while the page is in the background
   huntTick();
   if (!net) return;
-  const t = performance.now(), quiet = t - net.heard, live = duo?.net && phase === 'play';
+  const t = performance.now(), quiet = t - net.heard, live = duo?.net && phase === 'play', n = net.peers.size + 1;
   if (net.random && !net.peer && quiet > 9000) { closeRoom(); return findRandom(); }        // they never came: look for someone else
   if (net.random && net.host && net.peer && (phase === 'title' || phase === 'end') && t > net.nextAt) return pick('race', 1 + Math.floor(Math.random() * 50));
   if (net.ready && !net.peer && !net.host && quiet > 8000) return closeRoom('There is no open room with that code.');
-  if (net.peer && quiet > 25000) return closeRoom('Your ' + pal() + ' lost the connection.');
-  if (live && (quiet > 4000 || net.away)) { $('hint').textContent = net.away ? 'Your ' + pal() + ' looked away from the game.' : 'Waiting for your ' + pal() + '…'; $('hint').style.opacity = 1; L.told = time - 5; }
-  if (t - net.sent > (live ? net.out.length || Math.hypot(player.vx, player.vy) > 5 ? 100 : net.host ? 200 : 350 : 1000)) netSend();
+  if (net.host) { for (const [id, q] of net.peers) if (t - q.heard > 25000) return dropPeer(id); }
+  else if (net.peer && quiet > 25000) return closeRoom('Your ' + pal() + ' lost the connection.');
+  const slow = live && mates.find(p => { const q = net.peers.get(p.key); return q && (q.away || t - q.heard > 4000); });
+  if (slow) { const who = slow.many ? nameOf(slow) : 'your ' + pal(); $('hint').textContent = net.peers.get(slow.key).away ? who[0].toUpperCase() + who.slice(1) + ' looked away from the game.' : 'Waiting for ' + who + '…'; $('hint').style.opacity = 1; L.told = time - 5; }
+  const pace = Math.max(100, n * n * 12.5);     // every message reaches everyone, so a full room speaks less often
+  if (t - net.sent > (live ? net.out.length || Math.hypot(player.vx, player.vy) > 5 ? pace : net.host ? Math.max(200, pace) : 350 : 1000)) netSend();
 }
 function heard(d) {
   if (!d || typeof d !== 'object' || typeof d.f !== 'string' || d.f.length > 20 || d.f === net.id) return;
+  const t = performance.now();
   if (net.host) {
     if (d.hi) {
-      if (!net.peer && d.v === VERSION) { net.peer = d.f; net.heard = performance.now(); net.nextAt = net.heard + 2500; drawMulti(); }
-      if (net.peer === d.f) netSend(); else post({ to: d.f, no: d.v === VERSION ? 1 : 2 });
-      return;
+      if (!net.peers.has(d.f)) {
+        if (d.v !== VERSION || net.peers.size >= SEATS - 1) return post({ to: d.f, no: d.v === VERSION ? 1 : 2 });
+        const used = [...net.peers.values()].map(q => q.slot), slot = [1, 2, 3].find(v => !used.includes(v));
+        net.peers.set(d.f, { slot, seen: 0, heard: t, away: false }); net.peer = net.peer || d.f; tally[slot] = 0; note = '';
+        if (phase === 'title') net.nextAt = t + 4000;
+        drawMulti();
+      }
+      return netSend();
     }
-  } else if (!net.peer && d.to === net.id && !d.hi) {
-    if (d.no) return closeRoom(d.no === 2 ? 'One of you has an older version of the game. Reload the page on both devices.' : 'That room already has two players.');
-    if (!d.bye) { net.peer = d.f; drawMulti(); }
+  } else if (!net.peer) {
+    if (d.to === net.id && d.no) { if (net.random) { closeRoom(); return findRandom(); } return closeRoom(d.no === 2 ? 'One of you has an older version of the game. Reload the page on both devices.' : 'That room is full.'); }
+    if (!d.host || !Array.isArray(d.m) || !d.m.some(q => Array.isArray(q) && q[0] === net.id)) return;
+    net.peer = d.f; net.peers.set(d.f, { slot: 0, seen: 0, heard: t, away: false });
   }
-  if (d.f !== net.peer || d.to !== net.id) return;
-  if (d.bye) return closeRoom('Your ' + pal() + ' left.');
-  if (!(d.q > net.seen)) return;
-  net.seen = d.q; net.heard = performance.now(); net.away = !!d.away;
-  if (!net.host && Number.isInteger(d.g) && d.g !== net.game) {              // the host started a race, or went back to the list
-    net.game = d.g; net.out = [];
-    if (DUO.race[d.k - 1]) startDuo('race', d.k); else if (duo?.net) openMulti();
+  const boss = !net.host && d.f === net.peer, from = net.peers.get(d.f);
+  if (!from) return;
+  if (d.bye) { if (net.host) dropPeer(d.f); else if (boss) closeRoom(net.peers.size > 1 ? 'The host left, so the room closed.' : 'Your ' + pal() + ' left.'); return; }
+  if (!(d.q > from.seen)) return;
+  from.seen = d.q; from.heard = t; from.away = !!d.away;
+  if (boss) {
+    net.heard = t;
+    if (Array.isArray(d.m)) {                   // who is in the room
+      const list = d.m.slice(0, SEATS - 1).filter(q => Array.isArray(q) && typeof q[0] === 'string' && q[0].length <= 20 && [1, 2, 3].includes(q[1])), me = list.find(q => q[0] === net.id);
+      if (!me) return closeRoom('The connection was lost.');
+      const before = net.peers.size; net.slot = me[1];
+      for (const [id, slot] of list) if (id !== net.id && !net.peers.has(id)) net.peers.set(id, { slot, seen: 0, heard: t, away: false });
+      for (const id of net.peers.keys()) if (id !== net.peer && !list.some(q => q[0] === id)) { const p = mates.find(q => q.key === id); net.peers.delete(id); leftRace(id, p && nameOf(p)); }
+      if (before !== net.peers.size || !net.met) { net.met = true; drawMulti(); }
+    }
+    if (Number.isInteger(d.g) && d.g !== net.game) {                         // the host started a race, or went back to the list
+      net.game = d.g; net.out = []; const on = !!DUO.race[d.k - 1], slots = Array.isArray(d.r) ? d.r : [];
+      net.late = on && !slots.includes(net.slot);
+      net.racers = [{ id: net.id, slot: net.slot }, ...[...net.peers].map(([id, q]) => ({ id, slot: q.slot }))].filter(q => slots.includes(q.slot));
+      if (on && !net.late && net.racers.length > 1) startDuo('race', d.k); else if (duo?.net) openMulti(); else drawMulti();
+    }
   }
-  if (!duo?.net || d.g !== net.game || !Array.isArray(d.p)) return;
+  const p = duo?.net && d.g === net.game && Array.isArray(d.p) && mates.find(q => q.key === d.f);
+  if (!p) return;
   const spot = (x, y) => flipXY(...(L.flipped ? [num(x, 0, L.h), num(y, 0, L.w)] : [num(x, 0, L.w), num(y, 0, L.h)]));
-  [mate.tx, mate.ty] = spot(d.p[0], d.p[1]); mate.loud = !!d.p[2]; mate.out = !!d.p[4]; mate.safe = d.p[5] ? 1 : 0;
-  const need = num(d.p[3], 0, (1 << L.all.length) - 1) | 0; if (need !== mate.need) { mate.need = need; kit(); }
+  [p.tx, p.ty] = spot(d.p[0], d.p[1]); p.loud = !!d.p[2]; p.out = !!d.p[4]; p.safe = d.p[5] ? 1 : 0;
+  const need = num(d.p[3], 0, (1 << L.all.length) - 1) | 0; if (need !== p.need) { p.need = need; kit(); }
   if (Array.isArray(d.ev) && phase === 'play') for (const e of d.ev.slice(0, 8)) {
     if (!Array.isArray(e)) continue;
     const [x, y] = spot(e[1], e[2]);
-    if (e[0] === 'throw') fly(mate, x, y, ...spot(e[3], e[4])); else if (e[0] === 'gasp' || e[0] === 'crack') loud(e[0], x, y);
+    if (e[0] === 'throw') fly(p, x, y, ...spot(e[3], e[4])); else if (e[0] === 'gasp' || e[0] === 'crack') loud(e[0], x, y);
   }
-  if (net.host) return;
+  if (!boss) return;
   if (phase === 'play' && Math.abs(num(d.t, 0, 1e5) - time) > .15) { const by = num(d.t, 0, 1e5) - time; time += by; L.told += by; if (L.flash) L.flash += by; }
   if (Array.isArray(d.en)) enemies.filter(e => e.kind !== 'radio').forEach((e, i) => {
     const q = d.en[i]; if (!Array.isArray(q)) return;
     [e.tx, e.ty] = spot(q[0], q[1]); const a = num(q[2], -1e5, 1e5) / 100; e.a = L.flipped ? Math.PI / 2 - a : a; e.mode = q[3] ? 'hunt' : null;
   });
-  if (phase === 'play' && (d.won === 0 || d.won === 1)) finish(1 - d.won);
+  if (phase === 'play' && [0, 1, 2, 3].includes(d.won)) { if (Array.isArray(d.w)) tally = [0, 1, 2, 3].map(i => num(d.w[i], 0, 9999) | 0); finish(d.won); }
 }
 function glide(e, dt) {                         // a guest's guards go where the host says they are
   if (e.tx === undefined) return;
@@ -2538,10 +2591,10 @@ function drawMulti() {
   const race = multi.mode === 'race', online = race && multi.where === 'online', joined = net?.peer, best = store.get('team') || {};
   $('mrace').className = race ? 'on' : ''; $('mteam').className = race ? '' : 'on'; $('mteam').disabled = isTouch() || busy;
   $('mhow').hidden = !race; $('msame').className = online ? '' : 'on'; $('monline').className = online ? 'on' : ''; $('msame').disabled = isTouch() || busy;
-  $('mwhat').textContent = (race ? 'Find every key yourself. The first one out of the door wins.' : 'Share the keys, hold gates open for each other, and get out together. On one device.') + (isTouch() ? ' Playing on one device, and team levels, need a computer with a keyboard.' : '');
+  $('mwhat').textContent = (race ? 'Find every key yourself. The first one out of the door wins.' + (online ? ' For 2 to 4 players.' : '') : 'Share the keys, hold gates open for each other, and get out together. On one device.') + (isTouch() ? ' Playing on one device, and team levels, need a computer with a keyboard.' : '');
   $('mkeys').hidden = online; $('mroom').hidden = !online; $('mrandom').hidden = $('mstart').hidden = $('mcode').hidden = busy; $('mopen').hidden = !busy; $('mleave').textContent = hunt ? 'Cancel' : net?.random ? 'Leave' : 'Leave room';
-  $('mnote').textContent = note || (hunt ? !hunt.ready ? 'Connecting…' : hunt.slow ? 'Nobody else is looking right now. Keep this open and the race starts when someone comes.' : 'Looking for an opponent…' : !net ? '' : net.random ? joined ? 'Opponent found. The race starts in a moment.' : 'Opponent found. Connecting…' : !net.ready ? 'Connecting…' : joined ? net.host ? 'Your friend is here. Pick a race.' : 'Connected. Your friend picks the race.' : net.host ? 'Send your friend this code or the link.' : 'Looking for the room…');
-  $('mroomcode').textContent = net && !net.random ? net.code : ''; $('mpager').hidden = $('mgrid').hidden = online && (!net || net.random); $('mlink').hidden = !net?.host || net.random || !!joined;
+  $('mnote').textContent = note || (hunt ? !hunt.ready ? 'Connecting…' : hunt.slow ? 'Nobody else is looking right now. Keep this open and the race starts when someone comes.' : 'Looking for an opponent…' : !net ? '' : net.random ? net.late ? 'A race is running. You join the next one.' : joined ? 'Opponent found. The race starts in a moment.' : 'Opponent found. Connecting…' : !net.ready ? 'Connecting…' : joined ? net.late ? 'A race is running. You join the next one.' : net.peers.size + 1 + ' of ' + SEATS + ' players are here. ' + (net.host ? 'Pick a race.' : 'The host picks the race.') : net.host ? 'Send up to three friends this code or the link.' : 'Looking for the room…');
+  $('mroomcode').textContent = net && !net.random ? net.code : ''; $('mpager').hidden = $('mgrid').hidden = online && (!net || net.random); $('mlink').hidden = !net?.host || net.random || net.peers.size >= SEATS - 1;
   const ready = !online || net?.host && joined && !net.random;
   const count = DUO[multi.mode].length, pages = Math.ceil(count / PAGE), first = (multi.page = Math.max(0, Math.min(pages - 1, multi.page))) * PAGE;
   $('mrange').textContent = (race ? 'Races ' : 'Levels ') + (first + 1) + '\u2013' + Math.min(count, first + PAGE); $('mprev').disabled = !multi.page; $('mnext').disabled = multi.page === pages - 1;
@@ -2550,7 +2603,7 @@ function drawMulti() {
 $('tomulti').onclick = openMulti; $('mback').onclick = leaveMulti;
 $('mrace').onclick = () => { multi.mode = 'race'; note = ''; drawMulti(); }; $('mteam').onclick = () => { multi.mode = 'team'; note = ''; drawMulti(); };
 $('msame').onclick = () => { multi.where = 'same'; note = ''; drawMulti(); }; $('monline').onclick = () => { multi.where = 'online'; note = ''; drawMulti(); };
-$('mgrid').onclick = e => { const b = e.target.closest('button'); if (b) { if (!net) tally = [0, 0]; pick(multi.mode, +b.dataset.k); } };
+$('mgrid').onclick = e => { const b = e.target.closest('button'); if (b) { if (!net) tally = [0, 0, 0, 0]; pick(multi.mode, +b.dataset.k); } };
 $('mprev').onclick = () => { multi.page--; drawMulti(); }; $('mnext').onclick = () => { multi.page++; drawMulti(); };
 $('mcreate').onclick = () => openRoom();
 $('mrandom').onclick = findRandom;
