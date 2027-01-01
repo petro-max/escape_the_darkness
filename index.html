@@ -151,6 +151,7 @@ h2{margin:0 0 8px;font-size:clamp(34px,6vw,48px);line-height:1.05;font-weight:60
 #duohud.net{left:auto;right:max(14px,env(safe-area-inset-right))}#duohud.net p{gap:6px}#duohud.net b+b{margin-left:8px}#duohud.net b{min-width:0}.touch #duohud .nm{display:none}
 #langs{justify-content:safe center;background:#000c;overflow-y:auto;touch-action:pan-y}#langs h2{font-size:clamp(22px,3.6vw,34px);line-height:1.35}#langs h2 span{display:block}#langp{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-top:clamp(14px,4vh,36px)}#langp button{font:inherit;font-size:22px;font-weight:600;min-height:60px;min-width:170px;padding:0 26px;border-radius:30px;border:1.5px solid #8a6200;background:#000c;color:#ffc34a;cursor:pointer}#langp button:hover,#langp .now{border-color:#ffb000;background:#1c1300}
 .toset{align-self:center;flex:none;font:inherit;min-height:40px;padding:0 20px;margin-top:clamp(8px,2.4vh,22px);border-radius:20px;border:1.5px solid #3f6d7d;background:#000b;color:#a9dcef;cursor:pointer}.toset:hover{border-color:#a9dcef}.toset[hidden]{display:none}#shop .side>*{margin-top:0;min-height:48px;border-radius:24px}
+.looking #c{cursor:none!important}
 #prefs{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:12px 20px;width:min(100%,520px);text-align:left;color:#c9c2b5;padding-bottom:6px}#prefs>div{display:flex;flex-wrap:wrap;gap:8px;align-items:center}#prefs .view3{margin:0;min-height:44px;border-radius:22px}
 #turn{flex:1 1 120px;min-width:0;height:44px;margin:0;accent-color:#ffb000;cursor:pointer}#turnn{min-width:3.2em;text-align:right;color:#f4efe6;font-variant-numeric:tabular-nums}
 #langset button{font:inherit;min-height:44px;padding:0 14px;border-radius:22px;border:1.5px solid #6b4b00;background:#000b;color:#ffc34a;cursor:pointer}#langset [aria-pressed=true]{background:#ffb000;border-color:#ffb000;color:#140d00}
@@ -2035,8 +2036,9 @@ cv.addEventListener('pointerdown', e => {
   stick.id = e.pointerId; stick.fixed = false; stick.x0 = stick.x = e.clientX; stick.y0 = stick.y = e.clientY;
   try { cv.setPointerCapture(e.pointerId); } catch {}
 });
-addEventListener('mousemove', e => { if (chase() && phase === 'play' && !paused && (held() || e.buttons & 1 && !mouse.on && !isTouch())) turnEye(e.movementX, e.movementY); });
-document.addEventListener('pointerlockchange', () => { if (!held() && chase() && phase === 'play' && !paused && (!duo?.net || document.hasFocus())) pause(true); });      // Esc gives the pointer back
+addEventListener('mousemove', e => { if (chase() && phase === 'play' && !paused && (held() || e.target === cv && !mouse.on && !isTouch())) turnEye(e.movementX, e.movementY); });
+document.addEventListener('pointerlockchange', () => { if (held() && !wantsLock()) return letGo();      // it came too late: a menu is open by now
+  if (!held() && chase() && phase === 'play' && !paused && (!duo?.net || document.hasFocus())) pause(true); });      // Esc gives the pointer back
 cv.addEventListener('pointermove', e => {
   if (e.pointerId === eye.id) { turnEye(e.clientX - eye.px, e.clientY - eye.py, .0065); eye.px = e.clientX; eye.py = e.clientY; return; }
   const f = fingers.get(e.pointerId);
@@ -2516,7 +2518,14 @@ const in3d = () => view.mode !== '2d' && view.ok;
 const eye = { yaw: 0, tilt: .5, lean: .5, far: 118, reach: 150, x: 0, y: 0, t: 0, looked: -9, id: null, px: 0, py: 0, e: [0, 0, 0], R: [0, 1, 0], U: [0, 0, 1], F: [1, 0, 0], sx: 0, sy: 0 };
 const chase = () => view.mode === 'chase' && view.ok && !demo && !shared() && phase !== 'title';
 const held = () => document.pointerLockElement === cv;
-function grab() { if (chase() && !isTouch() && !held() && cv.requestPointerLock) try { cv.requestPointerLock()?.catch?.(() => {}); } catch {} }      // refused without a click: then the next click does it
+/* The mouse is locked while playing in this view, and free in every menu. Browsers refuse the lock for about a second after Esc,
+   and without a key or click before it, so it is asked for again: by itself a few times, and at every key and click. */
+const wantsLock = () => chase() && !isTouch() && !paused && !$('hud').hidden;
+let lockTries = 0, lockTimer = 0;
+function askLock() { if (wantsLock() && !held() && cv.requestPointerLock) try { cv.requestPointerLock()?.catch?.(() => {}); } catch {} }
+function grab() { lockTries = 6; clearTimeout(lockTimer); askLock(); }
+document.addEventListener('pointerlockerror', () => { clearTimeout(lockTimer); if (lockTries-- > 0) lockTimer = setTimeout(askLock, 350); });
+addEventListener('keydown', e => { if (!e.repeat && !['Escape', 'KeyP', 'KeyV'].includes(e.code) && wantsLock() && !held()) grab(); });
 function letGo() { if (held()) document.exitPointerLock(); }
 let turnSpeed = Math.max(20, Math.min(300, +store.get('turn') || 100));      // percent, from the settings; each device keeps its own
 function turnEye(dx, dy, k = .0026) {
@@ -3733,6 +3742,7 @@ function frame(ms) {
   const dt = Math.min(.05, Math.max(.001, (ms - last) / 1000)); last = ms;
   netTick();
   if (!paused || duo?.net) now += dt;
+  document.body.classList.toggle('looking', wantsLock());      // no pointer over the game
   if (!$('shop').hidden) {                      // shop and settings cover everything, so nothing else is drawn; online the world does not wait
     if (phase !== 'title' && duo?.net) update(dt);
     if (!$('shop').hidden) drawShelf(); return;
