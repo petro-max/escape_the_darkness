@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Escape the Darkness</title>
-<meta name="claude:search" content="Escape the Darkness is a top-down prison breakout stealth game played in total darkness, with 250 levels in fifty prison wings, the last ten close to impossible. Walls appear only when something makes sound: guards, radios, drones and, faintly, the player's own steps. The player creeps past patrols, lasers and creaky floors, throws bottles as lures and finds keys; the hidden exit door then swings open and pours golden light into the dark. Black minimalist look with amber ripples, like an echolocation maze.">
+<meta name="claude:search" content="Escape the Darkness is a top-down prison breakout stealth game played in total darkness, with 250 levels in fifty prison wings, the last ten close to impossible. Walls appear only when something makes sound: guards, radios, drones and, faintly, the player's own steps. The player sneaks past patrols, lasers and creaky floors, throws bottles as lures and finds keys; the hidden exit door then swings open and pours golden light into the dark. Black minimalist look with amber ripples, like an echolocation maze.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -213,8 +213,8 @@ body.lesson.touch #hint{top:calc(max(8px,env(safe-area-inset-top)) + 86px)}
   <div class="bar"><div id="pager"><button id="back" aria-label="Earlier levels">‹</button><h2><span class="wide">Levels </span><b id="range"></b></h2><button id="fore" aria-label="Later levels">›</button></div><span id="total"></span><button id="who" hidden></button><button class="full" aria-label="Full screen"><svg viewBox="0 0 24 24"><path class="grow" d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/><path class="shrink" d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5"/></svg></button></div>
   <div id="grid"></div>
   <div id="extras"><div id="lessons"><span>Tutorial</span><button data-n="-1">1 Sneak</button><button data-n="-2">2 Listen</button><button data-n="-3">3 Throw</button></div><button id="boardb" hidden>Leaderboard</button></div>
-  <p class="how keys" style="max-width:none"><b>WASD</b> or <b>arrows</b> to move, <b>Shift</b> to creep, <b>E</b> or <b>right Ctrl</b> then <b>click</b> to throw a bottle.</p>
-  <p class="how drag" id="howto"><b>Stick</b> to move, <b>a little</b> to creep. Drag the <b>bottle</b> to throw. <b>Pinch</b> to zoom.</p>
+  <p class="how keys" style="max-width:none"><b>WASD</b> or <b>arrows</b> to move, <b>Shift</b> to sneak, <b>E</b> or <b>right Ctrl</b> then <b>click</b> to throw a bottle.</p>
+  <p class="how drag" id="howto"><b>Stick</b> to move, <b>a little</b> to sneak. Drag the <b>bottle</b> to throw. <b>Pinch</b> to zoom.</p>
 </main>
 
 <section class="screen" id="pause" hidden>
@@ -348,12 +348,12 @@ function recipe(n) {
 }
 LATER.trim().split(/\s+/).forEach((q, i) => { const [seed, par] = q.split(':').map(Number); SECTORS.push({ seed, par, ...recipe(i + 26) }); });
 const TIPS = {
-  1: 'Find the blue key: it opens a hidden door out. Guards hear normal steps. {Creep}.',
-  2: 'The radio lights everything every 4 seconds. {Creep} when you are near it.',
+  1: 'Find the blue key: it opens a hidden door out. Guards hear normal steps. {Sneak}.',
+  2: 'The radio lights everything every 4 seconds. {Sneak} when you are near it.',
   3: 'Laser gates are invisible until a sound crosses them. Cross in the gap between two zaps.',
   4: 'One guard blocks the short way. {Throw} to draw them off, or find the long way round.',
   5: 'Running and guards fill your panic bar. When it is full, you gasp out loud. Stand still to calm down.',
-  6: 'Orange dashed floor cracks under a normal step. {Creep} across it.',
+  6: 'Orange dashed floor cracks under a normal step. {Sneak} across it.',
   7: 'Hunter drones chase any noise you make, at double speed. {Throw} to send one away.',
   11: 'Two locks on the way out. Find both blue keys.',
   16: 'No radios up here. Your footsteps are your only light, and everyone can hear them.',
@@ -361,8 +361,8 @@ const TIPS = {
   26: 'You thought the wall was the end. The guards get faster from here.',
   31: 'Laser country. The gaps get shorter the deeper you go.',
   36: 'More drones. They only hunt what they hear.',
-  41: 'No radios in this wing. {Creep}, and listen.',
-  46: 'Half of this floor is rotten. {Creep} over the orange dashes.',
+  41: 'No radios in this wing. {Sneak}, and listen.',
+  46: 'Half of this floor is rotten. {Sneak} over the orange dashes.',
   141: 'Deep below the prison. More guards, more drones, shorter gaps, and a hundred levels to go.',
   [NIGHTMARE + 1]: 'Ten levels almost nobody should finish. No bottles, no radios, half a second between laser zaps. It can be done.'
 };
@@ -382,8 +382,8 @@ const LESSONS = [
 #############D.........#
 ########################`, steps: [
     ['{Walk}. Your steps light up the walls.', () => L.walked > 170, 'walk', 'walk'],
-    ['{Creep}. No sound, but no light either.', () => L.crept > 1, 'creep', 'creep'],
-    ['A guard is ahead, and hears normal steps. Creep past them.', at => at > 14.5, 'creep', 'guard'],
+    ['{Sneak}. No sound, but no light either.', () => L.sneaked > 1, 'sneak', 'sneak'],
+    ['A guard is ahead, and hears normal steps. Sneak past them.', at => at > 14.5, 'sneak', 'guard'],
     ['Well done! Now take the blue key.', () => !L.doorKeys.length, 'walk', 'key'],
     ['The door is open. Follow the light out!', () => false, 'walk', 'exit']] },
   { name: 'LISTEN', bottles: 0, map: `
@@ -400,8 +400,8 @@ const LESSONS = [
 ##############################`, steps: [
     ['A radio crackles every 4 seconds and lights up the map. Wait and look.', at => time > 6 || at > 5.5, 'look', 'radio'],
     ['A red laser blocks the way. Cross as soon as it switches off.', at => at > 9, 'laser', 'laser'],
-    ['The radio can hear you too. Creep past it.', at => at > 17, 'creep', 'hush'],
-    ['Orange dashes are rotten floor. It cracks loudly, so creep across.', at => at > 21.5, 'creep', 'floor'],
+    ['The radio can hear you too. Sneak past it.', at => at > 17, 'sneak', 'hush'],
+    ['Orange dashes are rotten floor. It cracks loudly, so sneak across.', at => at > 21.5, 'sneak', 'floor'],
     ['Running fills your panic bar, standing still calms you. Now take the key.', () => !L.doorKeys.length, 'walk', 'key'],
     ['Follow the light out!', () => false, 'walk', 'exit']] },
   { name: 'THROW', bottles: 5, map: `
@@ -417,12 +417,12 @@ const LESSONS = [
 ##############################`, steps: [
     ['A guard blocks the next room. Go to the end of this corridor.', at => at > 13.7, 'walk', 'walk'],
     ['{Throw}. Aim at the blue circle: guards walk to noise.', () => enemies.some(e => e.mode === 'hunt' || e.mode === 'look'), 'throw', 'throw'],
-    ['Wait until they reach the noise, then creep past behind them.', at => at > 21.5, 'creep', 'behind'],
+    ['Wait until they reach the noise, then sneak past behind them.', at => at > 21.5, 'sneak', 'behind'],
     ['You got past! Take the key.', () => !L.doorKeys.length, 'walk', 'key'],
     ['Follow the light out. You are ready!', () => false, 'walk', 'exit']] }
 ];
 /* Level 0 plays itself behind the start screen, over and over. The bot obeys the same rules as a player.
-   Its route: [column, row] runs there, [column, row, 1] creeps; a number waits that many seconds; a function
+   Its route: [column, row] runs there, [column, row, 1] sneaks; a number waits that many seconds; a function
    waits until it returns true. */
 const DEMO = {
   bottles: 1, patrols: [[{ c: 10, r: 17 }, { c: 22, r: 17 }]], drones: [[{ c: 27, r: 2 }, { c: 31, r: 2 }, { c: 31, r: 3 }, { c: 27, r: 3 }]], map: `
@@ -481,7 +481,7 @@ function lesson(n) {
     cols, rows, wall: Uint8Array.from(grid.join(''), ch => ch === '#' ? 1 : 0), start: all('S')[0], exit: all('D').map(q => ({ ...q, dx: grid[q.r][q.c + 1] === '#' ? 1 : -1, dy: 0 }))[0], doorKeys: all('K'), posts: all('G'), radios: all('R'), creaks: all('c'),
     lasers: all('|').map(({ c, r }) => ({ x0: (c + .5) * T, x1: (c + .5) * T, y0: r * T, y1: (r + 1) * T, per: 4, on: .45, off: 0 }))
       .concat(all('-').map(({ c, r }, i) => ({ x0: c * T, x1: (c + 1) * T, y0: (r + .5) * T, y1: (r + .5) * T, per: 4, on: .45, off: i * 2 }))),
-    cables: [], patrols, drones, route, leg: 0, bottles, keys: 1, par: 60, pace: 52, steps, step: 0, walked: 0, crept: 0
+    cables: [], patrols, drones, route, leg: 0, bottles, keys: 1, par: 60, pace: 52, steps, step: 0, walked: 0, sneaked: 0
   };
 }
 let arrows = false;                             // the pictures and texts follow the keys the player really uses
@@ -490,7 +490,7 @@ function useKeys(on) {
 }
 const spoken = text => {
   const touch = isTouch();
-  return text.replace('{Walk}', touch ? 'Push the stick all the way to walk' : arrows ? 'Walk with the arrow keys' : 'Walk with WASD or the arrow keys').replace('{Creep}', touch ? 'Push the stick only a little to creep silently' : 'Hold Shift to creep silently').replace('{Throw}', touch ? 'Drag the bottle to aim and let go to throw it' : 'Press ' + (arrows ? 'right Ctrl' : 'E') + ', aim with the mouse and click to throw a bottle');
+  return text.replace('{Walk}', touch ? 'Push the stick all the way to walk' : arrows ? 'Walk with the arrow keys' : 'Walk with WASD or the arrow keys').replace('{Sneak}', touch ? 'Push the stick only a little to sneak silently' : 'Hold Shift to sneak silently').replace('{Throw}', touch ? 'Drag the bottle to aim and let go to throw it' : 'Press ' + (arrows ? 'right Ctrl' : 'E') + ', aim with the mouse and click to throw a bottle');
 };
 /* The coach steps in when a player gets stuck on a step: caught twice, three wrong moves, or a long wait.
    It works out the next move and shows it on a picture of the keyboard, or as a finger on the real stick and bottle. */
@@ -498,8 +498,8 @@ const CORNER = [15.5, 1.5], coach = { li: 0, step: 0, caught: [], wrong: 0, stuc
 const oops = () => { if (L.steps && phase === 'play' && !paused) coach.wrong++; };
 function teach(moved, speed, dt) {
   const mode = L.steps[L.step][2];
-  if (speed > NOISY) L.walked += moved; else if (speed > 30) L.crept += moved / SLOW;
-  if (mode === 'creep' && speed > NOISY && (L.noisy = (L.noisy || 0) + dt) > .5) { L.noisy = 0; oops(); }      // walking loudly when told to creep
+  if (speed > NOISY) L.walked += moved; else if (speed > 30) L.sneaked += moved / SLOW;
+  if (mode === 'sneak' && speed > NOISY && (L.noisy = (L.noisy || 0) + dt) > .5) { L.noisy = 0; oops(); }      // walking loudly when told to sneak
   const at = (L.flipped ? player.y : player.x) / T, from = L.step;
   while (L.step < L.steps.length - 1 && L.steps[L.step][1](at)) L.step++;
   if (L.step !== from) { coach.wrong = coach.stuck = 0; coach.caught[from] = 0; } else if (mode !== 'look') coach.stuck += dt;
@@ -519,7 +519,7 @@ function nextMove() {                           // which way, how, or why to wai
   const g = L.doorKeys[0] || L.exit, way = trailTo(player, g.x, g.y), p = way && (way[1] || way[0]); if (!p) return { wait: '' };
   let dx = p.x - player.x, dy = p.y - player.y;
   if (Math.abs(dx) > Math.abs(dy) ? Math.abs(dy) > 9 : Math.abs(dx) > 9) { if (Math.abs(dx) > Math.abs(dy)) dx = 0; else dy = 0; }   // line up with the opening first
-  return { x: Math.abs(dx) > Math.abs(dy) ? Math.sign(dx) : 0, y: Math.abs(dx) > Math.abs(dy) ? 0 : Math.sign(dy), creep: mode === 'creep' };
+  return { x: Math.abs(dx) > Math.abs(dy) ? Math.sign(dx) : 0, y: Math.abs(dx) > Math.abs(dy) ? 0 : Math.sign(dy), sneak: mode === 'sneak' };
 }
 function throwTarget() { const [x, y] = L.flipped ? [CORNER[1], CORNER[0]] : CORNER; return { x: x * T, y: y * T }; }
 function drawCoach(on) {
@@ -534,15 +534,15 @@ function drawCoach(on) {
     else { say = arrows ? 'Press right Ctrl' : 'Press E'; hit.add(arrows ? 'ControlRight' : 'KeyE'); }
   } else if (m.wait === undefined) {
     const way = m.x ? m.x > 0 ? 3 : 1 : m.y > 0 ? 2 : 0, key = (arrows ? '↑←↓→' : 'WASD')[way];
-    hit.add(arrows ? ['ArrowUp', 'ArrowLeft', 'ArrowDown', 'ArrowRight'][way] : 'Key' + key); if (m.creep) hit.add('ShiftLeft');
-    say = touch ? m.creep ? 'Push only a little, and hold' : 'Push all the way, and hold' : m.creep ? 'Hold Shift and ' + key + ' together' : 'Hold ' + key;
+    hit.add(arrows ? ['ArrowUp', 'ArrowLeft', 'ArrowDown', 'ArrowRight'][way] : 'Key' + key); if (m.sneak) hit.add('ShiftLeft');
+    say = touch ? m.sneak ? 'Push only a little, and hold' : 'Push all the way, and hold' : m.sneak ? 'Hold Shift and ' + key + ' together' : 'Hold ' + key;
   }
   if ($('coachp').textContent !== say) $('coachp').textContent = say;
   for (const k of $('board3').querySelectorAll('[data-k]')) { const c = k.dataset.k, down = keys.has(c) || (c === 'ShiftLeft' && keys.has('ShiftRight')); k.className = (hit.has(c) ? 'hit' : '') + (down ? ' down' : ''); }
   $('mousepic').style.display = m.throw ? '' : 'none'; $('mousepic').firstChild.setAttribute('class', 'lmb' + (m.throw && mouse.on ? ' hit' : ''));
   if (!touch || m.wait !== undefined) return;
   // a finger that presses, slides and lets go, again and again
-  let x = m.x, y = m.y, far = m.creep ? 26 : 56, el = pad;
+  let x = m.x, y = m.y, far = m.sneak ? 26 : 56, el = pad;
   if (m.throw) { const q = throwTarget(), dx = q.x - player.x, dy = q.y - player.y, d = Math.hypot(dx, dy); x = dx / d; y = dy / d; far = AIM_MAX * Math.min(1, d / THROW); el = but; }
   const t = now % 1.8 / 1.8, go = Math.min(1, Math.max(0, (t - .15) / .35)), ease = go * go * (3 - 2 * go);
   el.classList.add('help'); el.lastChild.style.opacity = t < .1 ? t * 10 : t > .85 ? (1 - t) / .15 : 1;
@@ -555,16 +555,16 @@ const NOOK = ['####.....#####', '####.....#####', '#............#', '###########
 const ROOM = ['####......####', '####......####', '#............#', '####......####', '####......####'];
 const FILMS = {
   walk: { len: 3.4, map: HALL, path: [[.4, 1.5, 2], [2.9, 11.5, 2]] },
-  creep: { len: 4.6, map: HALL, creep: 1, path: [[.4, 1.5, 2], [4.1, 11.5, 2]] },
-  guard: { len: 4.8, map: NOOK, creep: 1, path: [[.4, 1.5, 2], [4.3, 11.5, 2]], foe: () => [6, .4, Math.PI / 2] },
+  sneak: { len: 4.6, map: HALL, sneak: 1, path: [[.4, 1.5, 2], [4.1, 11.5, 2]] },
+  guard: { len: 4.8, map: NOOK, sneak: 1, path: [[.4, 1.5, 2], [4.3, 11.5, 2]], foe: () => [6, .4, Math.PI / 2] },
   key: { len: 3.2, map: HALL, path: [[.4, 1.5, 2], [2.5, 10.5, 2]], key: [10.5, 2, 2.4] },
   exit: { len: 3.2, map: HALL, path: [[.4, 1.5, 2], [2.8, 12.4, 2]], door: 1 },
   radio: { len: 4, map: ROOM, path: [[0, 2, 2]], radio: [6.5, .6], every: 2 },
   laser: { len: 4.4, map: HALL, path: [[.3, 1.5, 2], [1.3, 5, 2], [2.3, 5, 2], [3.9, 11.5, 2]], laser: [6.5, 2.2] },
-  hush: { len: 4.8, map: ROOM, creep: 1, path: [[.4, 1.5, 2], [4.3, 11.5, 2]], radio: [6.5, .6], every: 2.4 },
-  floor: { len: 4.8, map: HALL, creep: 1, path: [[.4, 1.5, 2], [4.3, 11.5, 2]], floor: [5, 6, 7] },
+  hush: { len: 4.8, map: ROOM, sneak: 1, path: [[.4, 1.5, 2], [4.3, 11.5, 2]], radio: [6.5, .6], every: 2.4 },
+  floor: { len: 4.8, map: HALL, sneak: 1, path: [[.4, 1.5, 2], [4.3, 11.5, 2]], floor: [5, 6, 7] },
   throw: { len: 5.4, map: ROOM, path: [[0, 2, 2]], mark: [4.6, .2], throwAt: 2.4, foe: t => goes(t, [[3.1, 8.5, 2], [4.6, 5.3, .6]]) },
-  behind: { len: 6, map: ROOM, creep: 1, path: [[1.9, 2, 2], [5.6, 11.5, 2]], mark: [4.6, .2], throwAt: -1, foe: t => goes(t, [[.2, 8.5, 2], [1.7, 5.3, .6]]) }
+  behind: { len: 6, map: ROOM, sneak: 1, path: [[1.9, 2, 2], [5.6, 11.5, 2]], mark: [4.6, .2], throwAt: -1, foe: t => goes(t, [[.2, 8.5, 2], [1.7, 5.3, .6]]) }
 };
 function goes(t, path) {                        // where something on a path is at time t, and which way it faces
   let i = 0; while (i < path.length - 2 && t > path[i + 1][0]) i++;
@@ -602,7 +602,7 @@ function drawFilm() {
   g.fillStyle = '#1d3059'; g.fill(); g.clip();
   const [px, py, , moving] = goes(t, S.path);
   // sounds stay inside the rooms
-  if (!S.creep) for (let k = 0; k * .4 <= t; k++) { const age = t - k * .4, [x, y, , m] = goes(k * .4, S.path); if (m && age < .7) ring(x, y, 4 + age * 34, WHITE, .75 * (1 - age / .7)); }
+  if (!S.sneak) for (let k = 0; k * .4 <= t; k++) { const age = t - k * .4, [x, y, , m] = goes(k * .4, S.path); if (m && age < .7) ring(x, y, 4 + age * 34, WHITE, .75 * (1 - age / .7)); }
   if (S.radio) for (const s of [.4, .4 + S.every]) { const age = t - s; if (age > 0 && age < 1.5) for (const lag of [0, 7]) ring(...S.radio, Math.max(0, age * 58 - lag), AMBER, .9 * (1 - age / 1.5)); }
   const land = S.throwAt + .6;
   if (S.mark && t > land) { const age = t - land; if (age < 1.1) for (const lag of [0, 7]) ring(...S.mark, Math.max(0, age * 70 - lag), ICE, 1 - age / 1.1); }
@@ -630,7 +630,7 @@ function drawFilm() {
   }
   g.fillStyle = '#fff'; dot(...P(px, py), 3); g.fill();
   // hands
-  const dir = goes(t, S.path)[2], down = moving, slow = !!S.creep, seg = Math.abs(Math.cos(dir)) > .7 ? Math.cos(dir) > 0 ? 3 : 1 : Math.sin(dir) > 0 ? 2 : 0;
+  const dir = goes(t, S.path)[2], down = moving, slow = !!S.sneak, seg = Math.abs(Math.cos(dir)) > .7 ? Math.cos(dir) > 0 ? 3 : 1 : Math.sin(dir) > 0 ? 2 : 0;
   if (touch) {
     const cx = tall ? 69 : 84, cy = tall ? 70 : 82, bottle = S.throwAt > 0, r = 15;
     let x = 0, y = 0, held = down;
@@ -982,7 +982,7 @@ function turnLevel() {
   });
   if (b) bottle = { ...swap(b), x0: b.y0, y0: b.x0 };
   if (o.beam) openDoor(true);
-  for (const k of ['swing', 'told', 'tried', 'step', 'walked', 'crept']) L[k] = o[k];
+  for (const k of ['swing', 'told', 'tried', 'step', 'walked', 'sneaked']) L[k] = o[k];
   [time, sparkT, beatT] = was; $('hint').textContent = was[4]; $('hint').style.opacity = was[5];
   kit(); cam.x = null;
   if (was[3]) pause(true);
@@ -1163,7 +1163,7 @@ function update(dt) {
   ghosts = ghosts.filter(g => g.age < 1.5);
 
   if (phase === 'caught') {
-    if (phaseT > .8) { const { walked, crept } = L; loadLevel(li); if (L.steps) { L.walked = walked; L.crept = crept; } }      // no need to repeat the first exercises
+    if (phaseT > .8) { const { walked, sneaked } = L; loadLevel(li); if (L.steps) { L.walked = walked; L.sneaked = sneaked; } }      // no need to repeat the first exercises
     return;
   }
   if (phase === 'won') { if (phaseT > 1.4) results(); return; }
