@@ -82,7 +82,7 @@ h2{margin:0 0 8px;font-size:clamp(34px,6vw,48px);line-height:1.05;font-weight:60
 #peek svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}#peek[aria-pressed=true] .lid{display:none}
 #account .tick{display:flex;gap:10px;align-items:center;min-height:44px}
 #account .tick input{width:20px;height:20px;accent-color:#ffb000;flex:none}
-#oops{color:#ff7a7a;min-height:1.5em}#oops.tip{color:#a39c8f}
+#badname{color:#ff7a7a}#badname:empty{display:none}#account #user[aria-invalid=true]{border-color:#ff7a7a}#oops{color:#ff7a7a;min-height:1.5em}#oops.tip{color:#a39c8f}
 #account .row{margin:4px 0}#account .row button{padding:0 22px}#accf[hidden]+.row{margin-top:18px}#accf:not([hidden])+.row button{background:none;color:#c9c2b5;border-color:transparent;text-decoration:underline;text-underline-offset:4px}
 #pager{flex:none;display:flex;align-items:center;margin:-12px 0 -12px -12px}
 #pager h2{white-space:nowrap}#pager h2 span,#pager h2 b{color:inherit;font-weight:inherit;margin:0}
@@ -314,7 +314,8 @@ body.lesson.touch #hint{top:calc(max(8px,env(safe-area-inset-top)) + 86px)}
   <p class="how" id="accp"></p>
   <form id="accf">
     <label for="user">Username</label>
-    <input id="user" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="20" required>
+    <input id="user" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="20" aria-describedby="badname" required>
+    <p id="badname" role="alert"></p>
     <label for="pass">Password</label>
     <div id="secret"><input id="pass" name="password" type="password" autocapitalize="none" autocorrect="off" spellcheck="false" required><button id="peek" type="button" aria-pressed="false" aria-label="Show password"><svg viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/><path class="lid" d="M4 4l16 16"/></svg></button></div>
     <label class="tick" id="bringl"><input id="bring" type="checkbox" checked><span id="bringt"></span></label>
@@ -1838,9 +1839,12 @@ async function showRank() {                     // under the results of a finish
   } catch {}
 }
 let joining = false, busy = false, toBoard = null;
+const NAME_RULE = 'Use 3 to 20 letters, numbers, - or _ for the username.', NAME_TAKEN = 'That username is taken.';
+function badName(text = '') { $('badname').textContent = text && tl(text); $('user').setAttribute('aria-invalid', !!text); }      // right under the username
+const nameFits = () => /^[A-Za-z0-9_-]{3,20}$/.test($('user').value.trim());
 function peek(on) { $('pass').type = on ? 'text' : 'password'; $('peek').setAttribute('aria-pressed', on); }      // the eye in the password box
 function openAccount(join = false, board = null) {
-  peek(false);
+  peek(false); badName();
   joining = join; toBoard = board;              // the level list to show after signing up, 0 for the overall one, null for the menu
   const n = earned(guestSave().stars);
   $('acch').textContent = account ? account : tl(join ? 'Sign up' : 'Log in');
@@ -1854,13 +1858,14 @@ function openAccount(join = false, board = null) {
 }
 async function submitAccount() {
   if (busy) return;
+  badName(); if (joining && !nameFits()) { badName(NAME_RULE); return $('user').focus(); }
   peek(false); busy = true; $('accgo').disabled = true; $('oops').textContent = ''; $('oops').className = '';
   const bring = !$('bringl').hidden && $('bring').checked;
   try {
     useAccount(await ask('POST', joining ? 'signup' : 'login', { name: $('user').value.trim(), password: $('pass').value, ...(bring && { progress: guestSave() }) }));
     if (bring) for (const k of ['campaign', 'reached']) localStorage.removeItem('noiseblind.' + k);
     $('pass').value = ''; await resume(); if (toBoard === null) toTitle(); else openBoard(toBoard);
-  } catch (e) { $('oops').textContent = tl(e.message); $('pass').focus(); }
+  } catch (e) { if ([NAME_RULE, NAME_TAKEN].includes(e.message)) { badName(e.message); $('user').focus(); } else { $('oops').textContent = tl(e.message); $('pass').focus(); } }
   busy = false; $('accgo').disabled = false;
 }
 async function logOut() {
@@ -2066,6 +2071,8 @@ $('accf').onsubmit = e => { e.preventDefault(); submitAccount(); };
 $('accswap').onclick = () => openAccount(!joining, toBoard);
 $('peek').onpointerdown = e => e.preventDefault();      // the keyboard of a phone stays open
 $('peek').onclick = () => peek($('pass').type === 'password');
+$('user').oninput = () => badName();
+$('user').onchange = () => { if (joining && $('user').value.trim() && !nameFits()) badName(NAME_RULE); };      // on leaving the field
 $('accout').onclick = logOut;
 $('accback').onclick = goBack;
 $('boardb').onclick = () => openBoard();
