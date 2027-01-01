@@ -15,6 +15,7 @@ create table if not exists game.players (
   created_at timestamptz not null default now(),
   last_login timestamptz not null default now()
 );
+alter table game.players add column if not exists closet jsonb;      -- shop: what is owned and worn, by place in the game's lists
 create unique index if not exists players_name on game.players (lower(name));
 
 create table if not exists game.results (               -- one row per player and level: most stars, fastest time
@@ -63,11 +64,18 @@ create or replace function game.store(p_id bigint, p jsonb) returns void languag
     from generate_series(1, 250) as n) as v
   where s is not null or t is not null
   on conflict (player_id, level) do update set
-    stars = greatest(r.stars, excluded.stars), seconds = least(r.seconds, excluded.seconds)
+    stars = greatest(r.stars, excluded.stars), seconds = least(r.seconds, excluded.seconds);
+  -- the shop: whatever was ever bought stays, and what was put on last is worn. Only known shelves and numbers get in.
+  update game.players as g set closet = jsonb_build_object(
+    'own', (select jsonb_object_agg(k, (select coalesce(jsonb_agg(n), '[]') from generate_series(0, 199) as n
+      where g.closet->'own'->k @> to_jsonb(n) or p->'closet'->'own'->k @> to_jsonb(n))) from unnest(array['hero', 'guard', 'drone', 'radio', 'grenade', 'floor']) as k),
+    'on', coalesce(g.closet->'on', '{}') || coalesce((select jsonb_object_agg(k, n) from unnest(array['hero', 'guard', 'drone', 'radio', 'grenade', 'floor']) as k, generate_series(0, 199) as n
+      where p->'closet'->'on'->k = to_jsonb(n)), '{}'))
+  where g.id = p_id and jsonb_typeof(p->'closet') = 'object'
 $$;
 
 create or replace function game.account(p_id bigint) returns jsonb language sql stable set search_path = '' as $$
-  select jsonb_build_object('user', p.name, 'progress', jsonb_build_object(
+  select jsonb_build_object('user', p.name, 'progress', jsonb_build_object('closet', p.closet,
     'stars', coalesce((select jsonb_object_agg(level, stars) from game.results where player_id = p_id and stars is not null), '{}'),
     'best', coalesce((select jsonb_object_agg(level, seconds) from game.results where player_id = p_id and seconds is not null), '{}')))
   from game.players p where p.id = p_id

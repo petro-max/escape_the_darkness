@@ -1,5 +1,5 @@
 // The player database: one SQLite file, data/players.db. SQLite is built into Node, nothing to install.
-//   players   one row per account. Passwords are never stored, only a salted scrypt hash.
+//   players   one row per account, with what it owns and wears from the shop. Passwords are never stored, only a salted scrypt hash.
 //   results   one row per player and level: most stars and fastest time.
 //   sessions  who is logged in. Only a hash of the browser's cookie is kept.
 import { DatabaseSync } from 'node:sqlite';
@@ -32,11 +32,14 @@ export function openDatabase(dir, levels) {
       player_id INTEGER NOT NULL REFERENCES players(id) ON DELETE CASCADE,
       expires INTEGER NOT NULL
     ) STRICT, WITHOUT ROWID;`);
+  if (!db.prepare('PRAGMA table_info(players)').all().some(c => c.name === 'closet')) db.exec('ALTER TABLE players ADD COLUMN closet TEXT');
 
   const q = {
     find: db.prepare('SELECT id, name, salt, password_hash AS secret FROM players WHERE name = ?'),
     add: db.prepare('INSERT INTO players (name, salt, password_hash) VALUES (?, ?, ?) ON CONFLICT DO NOTHING'),
     seen: db.prepare("UPDATE players SET last_login = datetime('now') WHERE id = ?"),
+    closet: db.prepare('SELECT closet FROM players WHERE id = ?'),
+    wear: db.prepare('UPDATE players SET closet = ? WHERE id = ?'),
     results: db.prepare('SELECT level, stars, seconds FROM results WHERE player_id = ? ORDER BY level'),
     // keep the best of both: most stars, fastest time
     save: db.prepare(`INSERT INTO results (player_id, level, stars, seconds) VALUES (?, ?, ?, ?) ON CONFLICT DO UPDATE SET
@@ -60,17 +63,27 @@ export function openDatabase(dir, levels) {
     db.exec('BEGIN IMMEDIATE');
     try { const v = work(); db.exec('COMMIT'); return v; } catch (e) { db.exec('ROLLBACK'); throw e; }
   };
+  const closetOf = id => JSON.parse(q.closet.get(id)?.closet || 'null');
   const store = (id, p) => {                    // anything malformed is dropped
     for (let n = 1; n <= levels; n++) {
       const s = p?.stars?.[n], t = p?.best?.[n];
       const stars = Number.isInteger(s) && s >= 1 && s <= 3 ? s : null, time = Number.isFinite(t) && t > 0 && t < 1e6 ? t : null;
       if (stars || time) q.save.run(id, n, stars, time);
     }
+    const now = p?.closet;                      // the shop: whatever was ever bought stays, and what was put on last is worn
+    if (now && typeof now === 'object') {
+      const was = closetOf(id), fine = i => Number.isInteger(i) && i >= 0 && i < 200, list = v => Array.isArray(v) ? v.filter(fine) : [], out = { own: {}, on: {} };
+      for (const k of ['hero', 'guard', 'drone', 'radio', 'grenade', 'floor']) {
+        out.own[k] = [...new Set([...list(was?.own?.[k]), ...list(now.own?.[k])])];
+        const on = fine(now.on?.[k]) ? now.on[k] : was?.on?.[k]; if (fine(on)) out.on[k] = on;
+      }
+      q.wear.run(JSON.stringify(out), id);
+    }
   };
   const self = {
     find: name => q.find.get(name),
     progress(id) {
-      const out = { stars: {}, best: {} };
+      const out = { stars: {}, best: {}, closet: closetOf(id) };
       for (const r of q.results.all(id)) { if (r.stars) out.stars[r.level] = r.stars; if (r.seconds) out.best[r.level] = r.seconds; }
       return out;
     },

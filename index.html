@@ -1771,7 +1771,7 @@ async function ask(method, path, data) {
   return v;
 }
 function useAccount({ user, progress }) {
-  account = user; save = user ? progress : guestSave(); unsent = false; openCloset();
+  const { closet: worn, ...rest } = progress || {}; account = user; save = user ? rest : guestSave(); unsent = false; openCloset(worn); if (!$('shop').hidden) drawShop();
 }
 async function keepSave() {
   if (!account) return store.set('campaign', save);
@@ -3008,11 +3008,31 @@ function readCloset(from) {                      // whatever was saved, made sou
 const FREE = ['aura-pxtro'], gifted = () => !!account && FREE.includes(account.toLowerCase());      // the whole shop is free for these accounts
 const spent = c => SHELVES.reduce((sum, [k]) => sum + c.own[k].reduce((a, i) => a + (gifted() ? 0 : SHOP[k][i].p), 0), 0);
 const purse = () => Math.max(0, totalStars() - spent(closet));
-function openCloset() {                          // at the start, and whenever someone logs in or out
-  let c = store.get(closetName());
+/* The account remembers what is owned and worn, so every device shows the same. Everything ever bought is kept; what was put on
+   last is worn. worn: what the account says, null if it knows nothing yet, undefined if nobody answered or the database is older. */
+let sending = false, sendAgain = false;
+async function keepCloset() {
+  store.set(closetName(), closet); if (!account) return;
+  const name = account, mark = 'unsentshop.' + name.toLowerCase(); store.set(mark, true); sendAgain = true;      // a mark until the server confirms
+  if (sending) return; sending = true;
+  try { while (sendAgain && account === name) { sendAgain = false; await ask('PUT', 'progress', { progress: { closet } }); } if (account === name) localStorage.removeItem('noiseblind.' + mark); } catch {}      // tried again at the next start
+  sending = false; if (sendAgain && account && account !== name) keepCloset();
+}
+document.addEventListener('visibilitychange', async () => {      // back from another device: wear what was chosen there
+  if (document.hidden || !account || phase !== 'title' || sending) return;
+  const name = account; try { const v = await ask('GET', 'me'); if (v.user === name && account === name && phase === 'title' && !sending && v.progress.closet) { openCloset(v.progress.closet); if (!$('shop').hidden) drawShop(); } } catch {}
+});
+function openCloset(worn) {                      // at the start, and whenever someone logs in or out
+  let c = store.get(closetName()), send = false;
+  if (account && worn) {
+    const here = readCloset(c), there = readCloset(worn), late = !!c && !!store.get('unsentshop.' + account.toLowerCase());
+    for (const [k] of SHELVES) { const own = here.own[k].filter(i => !there.own[k].includes(i)); if (own.length) { send = true; there.own[k].push(...own); } if (late) there.on[k] = here.on[k]; }
+    c = there; send ||= late;
+  }
   if (!c && account) { const guest = readCloset(store.get('shop')); if (spent(guest) <= totalStars()) c = guest; }      // a new account keeps what the guest bought
   closet = readCloset(c);
   for (const [k] of SHELVES) SHOP[k].forEach((_, i) => { if (gifted() && !closet.own[k].includes(i)) closet.own[k].push(i); });
+  if (account && worn !== undefined) { if (send || worn === null && c) keepCloset(); else store.set(closetName(), closet); }
 }
 const look = k => SHOP[k][closet.on[k]];
 const lookOf = p => p === player ? look('hero') : SHOP.hero[duo?.net && net?.peers.get(p.key)?.skin || 0];
@@ -3071,7 +3091,7 @@ function tapItem(i) {
     if (asked !== i) { asked = i; say(''); return drawShop(); }                  // a second tap buys, so nothing is bought by accident
     closet.own[shelf].push(i); Snd.pickup(); say(tl('{0} is yours.', tl(n)));
   } else say('');
-  asked = -1; closet.on[shelf] = i; store.set(closetName(), closet); drawShop();
+  asked = -1; closet.on[shelf] = i; keepCloset(); drawShop();
 }
 let shelfNext = 0, shelfRest = 0; const shown = new WeakSet();
 for (const [k, ms] of [['touchstart', 1e9], ['touchend', 500], ['touchcancel', 500], ['scroll', 250]]) $('shop').addEventListener(k, () => { if (k !== 'scroll' || shelfRest < 1e8) shelfRest = k === 'touchstart' ? ms : performance.now() + ms; }, { passive: true });
