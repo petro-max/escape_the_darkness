@@ -147,8 +147,9 @@ h2{margin:0 0 8px;font-size:clamp(34px,6vw,48px);line-height:1.05;font-weight:60
 #mwhat{margin-top:12px!important;color:#c9c2b5}#mkeys{margin-top:12px;display:grid;gap:4px;color:#c9c2b5}#mkeys b{color:#f4efe6}#mkeys .pink{color:#ff8ce6}
 #mroom{margin-top:12px;display:grid;justify-items:center;gap:10px}#mcode{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:center}#mcode input{font:inherit;font-size:18px;letter-spacing:3px;text-transform:uppercase;text-align:center;width:8em;height:44px;border-radius:10px;border:1.5px solid #6b4b00;background:#0d0900;color:#f4efe6;user-select:text;-webkit-user-select:text;touch-action:auto}
 #mroom .act{font:inherit;font-weight:600;min-height:44px;padding:0 20px;border-radius:22px;border:1.5px solid #ffb000;background:none;color:#ffc34a;cursor:pointer}#mopen{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center}#mroomcode{font-size:34px;letter-spacing:6px;font-weight:600;color:#f4efe6;user-select:text;-webkit-user-select:text;margin-right:8px}
-#mnote{min-height:1.5em;color:#ffe8b2}#mgrid{width:min(100%,460px);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:10px}
-#mgrid button{font:inherit;font-size:20px;font-weight:600;line-height:1.1;height:54px;padding:0;border-radius:10px;border:1.5px solid #6b4b00;background:#0d0900;color:#ffc34a;cursor:pointer;font-variant-numeric:tabular-nums}#mgrid button:hover:enabled{border-color:#ffb000}#mgrid button:disabled{border-color:#25211a;color:#5c564b;cursor:default}#mgrid .st{letter-spacing:0}
+#mnote{min-height:1.5em;color:#ffe8b2}#mgrid{width:min(100%,460px);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:4px}
+#mpager{display:flex;align-items:center;justify-content:center;margin-top:6px;font-size:18px;color:#f4efe6;font-variant-numeric:tabular-nums}#mpager b{min-width:9em}#mpager button{width:44px;height:44px;padding:0 0 4px;border:0;background:none;color:#ffc34a;font:inherit;font-size:32px;line-height:1;cursor:pointer}#mpager button:disabled{color:#4a453b;cursor:default}
+#mgrid button{font:inherit;font-size:20px;font-weight:600;line-height:1.1;height:clamp(44px,5.4vh,54px);padding:0;border-radius:10px;border:1.5px solid #6b4b00;background:#0d0900;color:#ffc34a;cursor:pointer;font-variant-numeric:tabular-nums}#mgrid button:hover:enabled{border-color:#ffb000}#mgrid button:disabled{border-color:#25211a;color:#5c564b;cursor:default}#mgrid .st{letter-spacing:0}
 #multi .row{margin:14px 0}#multi .row button:first-child{background:none;color:#ffc34a}
 #pad{position:absolute;left:max(16px,env(safe-area-inset-left));bottom:max(16px,env(safe-area-inset-bottom));width:124px;height:124px;border-radius:50%;border:1.5px solid #6e6a62;background:#0008;pointer-events:none;visibility:hidden;display:none}
 .touch #pad{display:block}
@@ -228,7 +229,7 @@ body.lesson.touch #hint{top:calc(max(8px,env(safe-area-inset-top)) + 86px)}
 
 <section class="screen" id="home" hidden>
   <p class="tag">PRISON BREAKOUT — MOVE IN THE SHADOWS</p>
-  <div id="modes"><button id="tosingle"><b>Single player</b>250 levels on your own</button><button id="tomulti"><b>Multiplayer</b>Races and team levels for two</button></div>
+  <div id="modes"><button id="tosingle"><b>Single player</b>250 levels on your own</button><button id="tomulti"><b>Multiplayer</b>150 races and 150 team levels</button></div>
 </section>
 
 <main class="screen" id="title">
@@ -252,6 +253,7 @@ body.lesson.touch #hint{top:calc(max(8px,env(safe-area-inset-top)) + 86px)}
     <form id="mcode"><label class="sr" for="mcodein">Room code</label><input id="mcodein" maxlength="8" placeholder="CODE" autocomplete="off" autocapitalize="characters" spellcheck="false"><button class="act" type="submit">Join</button></form>
     <div id="mopen"><span id="mroomcode"></span><button id="mlink" class="act">Copy link</button><button id="mleave" class="act">Leave room</button></div>
     <p id="mnote" role="status"></p></div>
+  <div id="mpager"><button id="mprev" aria-label="Earlier levels">‹</button><b id="mrange"></b><button id="mnext" aria-label="Later levels">›</button></div>
   <div id="mgrid"></div>
   <div class="row"><button id="mback">Back</button></div>
 </section>
@@ -2126,7 +2128,7 @@ function drawTitle() {
    Team: the keys are shared and both must get out. Gates stay open only while someone stands on one of their plates.
    `player` is the one on this device (WASD on a shared one), `mate` is the other. Being caught costs the way back,
    never the level. Levels are numbered RACE + 1... and TEAM + 1..., every seed checked by a solver. */
-const RACE = 1000, TEAM = 2000, PINK = '255,140,230', GATE = ['110,235,150', '240,225,110', '160,150,255'];
+const RACE = 1000, TEAM = 2000, PINK = '255,140,230', GATE = ['110,235,150', '240,225,110', '160,150,255', '255,150,110'];
 const DUO = {
   race: [
     { seed: 31100, w: 4, h: 2, guard: 1, post: 0, radio: 1, laser: 0, drone: 0, creak: 0, cable: 0, bottles: 2, keys: 1, pace: 50 },
@@ -2155,6 +2157,27 @@ const DUO_NAMES = {
   race: ['FIRST STEPS', 'RED LIGHT', 'THIN ICE', 'TWO WATCHMEN', 'THE HUNTER', 'LONG HALL', 'LIVE WIRES', 'CROSSFIRE', 'FULL HOUSE', 'LAST ONE OUT'],
   team: ['HOLD THE GATE', 'YOUR TURN', 'THROUGH THE RED', 'TWO GATES', 'SPLIT KEYS', 'SOMETHING HUNTS', 'ROTTEN LUCK', 'THREE GATES', 'NO ONE ALONE', 'TOGETHER']
 };
+/* Levels 11 to 150: a recipe sets the hazards. Each number picks the first layout for that level which the solver could win. */
+const DUO_MORE = {
+  race: `0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 1 1 0
+    0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 1 1
+    0 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1`,
+  team: `0 0 1 0 1 2 1 0 1 1 0 1 1 0 3 1 2 1 1 1 0 1 0 0 0 0 1 0 2 0 0 0 0 3 2 0 0 3 2 1 1 1 1 2 0 0 0 1 3 2 1 1 0 14 0 0 1 0 1
+    2 0 0 0 1 1 1 2 0 2 1 0 0 0 1 4 1 0 1 3 16 0 0 1 0 2 2 3 1 1 3 0 1 1 0 4 0 0 2 1 0 0 1 2 1 3 2 0 1 2 2 0 0 0 8 2 0 0 1
+    2 0 0 0 5 4 0 0 2 1 2 1 0 1 0 0 13 0 4 0 0 1`
+};
+function duoRecipe(mode, k) {                   // wings of five, small to big, each wing with its own theme
+  const i = (k - 1) % 5, p = (k - 11) / 139, up = (a, b) => Math.round(a + (b - a) * p), theme = Math.floor((k - 1) / 5) % 5, late = p > .5 ? 1 : 0;
+  const S = { w: [4, 5, 6, 6, 7][i] + (i < 4 ? late : 0), h: [3, 3, 3, 4, 4][i], guard: up(2, 4) + (i > 2), post: k % 2, radio: 1 + (i > 2), laser: up(2, 5), drone: up(0, 2) + (i > 3), creak: up(2, 5), cable: up(1, 3), bottles: up(3, 4), keys: [1, 1, 2, 2, 3][i], pace: up(56, 78), duty: Math.round((.56 + .16 * p) * 100) / 100 };
+  if (theme === 0) { S.guard++; S.laser--; }
+  if (theme === 1) { S.laser += 2; S.guard--; }
+  if (theme === 2) { S.drone++; S.guard--; }
+  if (theme === 3) { S.radio = 1; S.bottles++; }
+  if (theme === 4) { S.creak += 2; S.laser--; }
+  if (mode === 'team') { S.gates = [1, 2, 2, 3, 3][i] + (late && i > 3 ? 1 : 0); S.post = 0; }
+  return S;
+}
+for (const mode of ['race', 'team']) DUO_MORE[mode].split(/\s+/).filter(Boolean).forEach((v, j) => { const k = j + 11; DUO[mode].push({ seed: (mode === 'race' ? 31000 : 41000) + k * 100 + +v, ...duoRecipe(mode, k) }); });
 const duoSpec = n => DUO[n > TEAM ? 'team' : 'race'][n % 1000 - 1];
 const shared = () => !!duo && !duo.net;          // both players at this keyboard
 const nameOf = p => duo.net ? p.id ? 'Friend' : 'You' : p.id ? 'Pink' : 'White';
@@ -2175,7 +2198,7 @@ function duoLoaded(n) {                         // the rest of loadLevel for two
   L.back = first;
   mate = { ...player };
   [player, mate].forEach((p, i) => Object.assign(p, { id: i, rgb: i ? PINK : WHITE, x: p.x + (i ? 11 : -11), need: (1 << L.all.length) - 1, downs: 0, safe: 0, beatT: 0, net: !!i && duo.net }));
-  $('lv').textContent = (duo.mode === 'race' ? 'Race ' : 'Team ') + duo.k; $('nm').textContent = DUO_NAMES[duo.mode][duo.k - 1];
+  $('lv').textContent = (duo.mode === 'race' ? 'Race ' : 'Team ') + duo.k; $('nm').textContent = DUO_NAMES[duo.mode][duo.k - 1] || CHAPTERS[Math.floor((duo.k - 1) / 5)];
   $('hint').textContent = duo.mode === 'team' ? duo.k === 1 ? 'Stand on a green plate to hold the gate open for your partner.' : 'Get both of you out. Plates open the gate of the same colour.'
     : duo.net ? 'First one out of the door wins. Pink is your friend.' : 'White: WASD. Pink: arrows. First one out of the door wins.';
   $('hint').style.opacity = 1;
@@ -2322,6 +2345,7 @@ function duoResults() {
   show('end'); document.activeElement.blur();    // Enter also throws, so it must not press a button here
 }
 function startDuo(mode, k) {
+  multi.page = Math.floor((k - 1) / PAGE);      // the list opens where you were playing
   duo = { mode, k, net: !!net, host: !net || net.host };
   Snd.unlock(); keys.clear(); setSneak(false); loadLevel((mode === 'team' ? TEAM : RACE) + k);
 }
@@ -2366,7 +2390,7 @@ function duoBars() { const list = duo.net ? [] : [player, mate]; document.queryS
    and says where it is about ten times a second; the host also moves the guards and decides who was first. Only numbers
    are sent: there is no chat and no name. Everything received is checked before use. */
 let net = null, note = '';
-const LETTERS = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', VERSION = 1;
+const LETTERS = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', VERSION = 2;       // raise it when two versions could not race each other
 const num = (v, lo, hi) => Number.isFinite(v) ? Math.max(lo, Math.min(hi, v)) : lo;
 const randomText = n => [...crypto.getRandomValues(new Uint8Array(n))].map(v => LETTERS[v % 32]).join('');
 function openRoom(code) {                       // with a code: join it. Without: make one
@@ -2462,7 +2486,7 @@ function glide(e, dt) {                         // a guest's guards go where the
 }
 
 // the menu
-const multi = { mode: 'race', where: 'same' };
+const multi = { mode: 'race', where: 'same', page: 0 };
 function openMulti() {
   phase = 'title'; paused = false; keys.clear(); duo = null;
   if (net?.host) { net.game++; net.k = 0; netSend(); }
@@ -2481,12 +2505,15 @@ function drawMulti() {
   $('mnote').textContent = note || (!net ? '' : !net.ready ? 'Connecting…' : joined ? net.host ? 'Your friend is here. Pick a race.' : 'Connected. Your friend picks the race.' : net.host ? 'Send your friend this code or the link.' : 'Looking for the room…');
   $('mroomcode').textContent = net ? net.code : ''; $('mlink').hidden = !net?.host || !!joined;
   const ready = !online || net?.host && joined;
-  $('mgrid').innerHTML = DUO[multi.mode].map((q, i) => `<button data-k="${i + 1}" ${ready ? '' : 'disabled'} aria-label="${race ? 'Race' : 'Team level'} ${i + 1}">${i + 1}${!race && best[i + 1] ? `<span class="st">${clock(best[i + 1])}</span>` : ''}</button>`).join('');
+  const count = DUO[multi.mode].length, pages = Math.ceil(count / PAGE), first = (multi.page = Math.max(0, Math.min(pages - 1, multi.page))) * PAGE;
+  $('mrange').textContent = (race ? 'Races ' : 'Levels ') + (first + 1) + '\u2013' + Math.min(count, first + PAGE); $('mprev').disabled = !multi.page; $('mnext').disabled = multi.page === pages - 1;
+  $('mgrid').innerHTML = DUO[multi.mode].slice(first, first + PAGE).map((q, j) => j + first).map(i => `<button data-k="${i + 1}" ${ready ? '' : 'disabled'} aria-label="${race ? 'Race' : 'Team level'} ${i + 1}">${i + 1}${!race && best[i + 1] ? `<span class="st">${clock(best[i + 1])}</span>` : ''}</button>`).join('');
 }
 $('tomulti').onclick = openMulti; $('mback').onclick = leaveMulti;
 $('mrace').onclick = () => { multi.mode = 'race'; note = ''; drawMulti(); }; $('mteam').onclick = () => { multi.mode = 'team'; note = ''; drawMulti(); };
 $('msame').onclick = () => { multi.where = 'same'; note = ''; drawMulti(); }; $('monline').onclick = () => { multi.where = 'online'; note = ''; drawMulti(); };
 $('mgrid').onclick = e => { const b = e.target.closest('button'); if (b) { if (!net) tally = [0, 0]; pick(multi.mode, +b.dataset.k); } };
+$('mprev').onclick = () => { multi.page--; drawMulti(); }; $('mnext').onclick = () => { multi.page++; drawMulti(); };
 $('mcreate').onclick = () => openRoom();
 $('mleave').onclick = () => closeRoom();
 $('mcode').onsubmit = e => {
