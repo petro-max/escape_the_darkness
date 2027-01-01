@@ -508,6 +508,12 @@ for (const [en, de, fr] of [
   ['Locked. {0} keys still to find.', 'Abgeschlossen. Es fehlen noch {0} Schlüssel.', 'Verrouillé. Encore {0} clés à trouver.'],
   ['Locked. Find the key.', 'Abgeschlossen. Finde den Schlüssel.', 'Verrouillé. Trouve la clé.'],
   ['The door is open. Run for the light.', 'Die Tür ist offen. Lauf zum Licht.', 'La porte est ouverte. Cours vers la lumière.'],
+  ['Green hatches in the floor hide you. {Sneak} on one, stand still, and guards walk over you.', 'Grüne Luken im Boden verstecken dich. {Sneak}, wenn du auf einer stehst, bleib still, und Wachen laufen über dich hinweg.', 'Les trappes vertes te cachent. {Sneak} sur une trappe, reste immobile, et les gardes passent au-dessus de toi.'],
+  ['A hatch. {Sneak} on it and stand still to hide below the floor.', 'Eine Luke. {Sneak} und steh darauf still, um dich unter dem Boden zu verstecken.', 'Une trappe. {Sneak} et reste immobile dessus pour te cacher sous le sol.'],
+  ['A blind hunter sleeps here. It follows the sound of steps. Stand still and it cannot find you.', 'Hier schläft ein blinder Jäger. Er folgt dem Klang von Schritten. Steh still, dann findet er dich nicht.', 'Un chasseur aveugle dort ici. Il suit le bruit des pas. Reste immobile et il ne te trouvera pas.'],
+  ['Hidden', 'Versteckt', 'Caché'], [', used a checkpoint', ', mit Speicherpunkt', ', avec point de contrôle'],
+  ['Checkpoint. If you get caught, you go on from here.', 'Speicherpunkt. Wirst du erwischt, geht es hier weiter.', 'Point de contrôle. Si tu te fais attraper, tu repars d’ici.'],
+  ['Back at the checkpoint. Restart in the pause menu to try for all stars.', 'Zurück am Speicherpunkt. Für alle Sterne im Pausenmenü neu starten.', 'Retour au point de contrôle. Recommence depuis le menu pause pour viser toutes les étoiles.'],
   ['Caught', 'Erwischt', 'Attrapé'], ['Fell', 'Abgestürzt', 'Tombé'],
   ['Heard', 'Gehört', 'Entendu'],
   ['Shocked', 'Stromschlag', 'Électrocuté'],
@@ -731,7 +737,9 @@ const TIPS = {
   5: 'Running and guards fill your panic bar. When it is full, you gasp out loud. Stand still to calm down.',
   6: 'Floor with orange cracks breaks under a normal step, and you fall. {Sneak} across it.',
   7: 'Hunter drones chase any noise you make, at double speed. {Throw} to send one away.',
+  8: 'Green hatches in the floor hide you. {Sneak} on one, stand still, and guards walk over you.',
   11: 'Two locks on the way out. Find both blue keys.',
+  18: 'A blind hunter sleeps here. It follows the sound of steps. Stand still and it cannot find you.',
   16: 'No radios up here. Your footsteps are your only light, and everyone can hear them.',
   21: 'Three keys now. Everything you have met is out here.',
   26: 'You thought the wall was the end. The guards get faster from here.',
@@ -1136,7 +1144,20 @@ function generate(n) {
   // the exit door goes in a solid wall of the last room, mid-wall if it can
   const doors = [0, -1, 1].flatMap(o => [[1, 0], [0, -1], [0, 1], [-1, 0]].map(([dx, dy]) => ({ c: cx(exit) + dx + (dy ? o : 0), r: cy(exit) + dy + (dx ? o : 0), dx, dy })));
   const door = doors.find(q => !open(q.c + q.dx, q.r + q.dy));
-  return { ...S, cols, rows, wall, start: spot(start), exit: door, doorKeys: stops.slice(1, -1).map(spot), posts, lasers, creaks, cables, radios, patrols, drones, gates };
+  const own = rng(S.seed * 31 + n), paths = patrols.flatMap(p => p.slice(1).map((q, i) => [q, p[i]]));
+  const walked = l => paths.some(([a, b]) => { const m = mid(l); return (a.c + b.c) / 2 === m.c && (a.r + b.r) / 2 === m.r; });
+  const bare = q => !cables.some(k => k.c === q.c && k.r === q.r) && !radios.some(k => k.c === q.c && k.r === q.r) && !creaks.some(k => k.c === q.c && k.r === q.r);
+  const places = [...pool.filter(walked).map(mid), ...inner.filter(id => !stops.includes(id) && !gated.some(l => l.includes(id)) && patrols.some(p => p.some(q => q.c === cx(id) && q.r === cy(id)))).map(spot), ...pool.filter(l => !walked(l)).map(mid)].filter(bare), hatches = [];
+  while (places.length && hatches.length < Math.min(5, 1 + Math.floor(count / 7))) {      // spread out, guard routes first
+    const score = (q, i) => Math.min(9, ...hatches.map(k => Math.hypot(k.c - q.c, k.r - q.r))) - i * .15, best = places.reduce((m, q, i) => score(q, i) > score(places[m], m) ? i : m, 0), [q] = places.splice(best, 1);
+    if (!hatches.some(k => Math.hypot(k.c - q.c, k.r - q.r) < 5)) hatches.push({ c: q.c, r: q.r });
+  }
+  const hunters = [];                           // asleep in a corner nobody has to pass
+  if (n >= 18 && n <= NIGHTMARE && n % 3 === 0) for (const id of order.filter(id => size[id] && !stops.includes(id))) {
+    const q = [[-1, -1], [1, 1], [-1, 1], [1, -1]].map(([x, y]) => ({ c: cx(id) + x * size[id], r: cy(id) + y * size[id] })).filter(bare)[Math.floor(own() * 3)];
+    if (q && hunters.length < (n > 120 ? 2 : 1)) hunters.push(q);
+  }
+  return { ...S, hatches, hunters, cols, rows, wall, start: spot(start), exit: door, doorKeys: stops.slice(1, -1).map(spot), posts, lasers, creaks, cables, radios, patrols, drones, gates };
 }
 
 /* ───────── State ───────── */
@@ -1220,16 +1241,21 @@ const Snd = {
   },
   // loudness and pan of a world position relative to the player
   at(x, y, range) {
-    const dx = x - player.x, d = Math.hypot(dx, y - player.y);
-    return { v: Math.max(.05, 1 - d / range) ** 1.5, pan: (chase() ? (y - player.y) * Math.cos(eye.yaw) - dx * Math.sin(eye.yaw) : dx) / 420 };
+    const dx = x - player.x, dy = y - player.y, d = Math.hypot(dx, dy), wide = Math.min(1, d / 70) / (d || 1), c = Math.cos(eye.yaw), s = Math.sin(eye.yaw);
+    // side: which ear; clear: 1 in front with nothing between, less behind you or behind a wall
+    return { v: Math.max(.05, 1 - d / range) ** 1.5, pan: (chase() ? dy * c - dx * s : dx) * wide * .9, clear: (chase() && dx * c + dy * s < 0 ? .6 : 1) * (clearLine(player.x, player.y, x, y) ? 1 : .6) };
   },
   guardStep(x, y) {
     if (!this.ready()) return;
-    const { v, pan } = this.at(x, y, 620);
-    this.tone('sine', 105, 48, .5 * v, .16, { pan });
-    this.hiss('lowpass', 620, .8, .32 * v, .09, { pan });
-    this.hiss('bandpass', 1500, 1.5, .1 * v, .05, { pan, at: .05 });
+    const { v, pan, clear } = this.at(x, y, 620), loud = .35 + .95 * v;
+    this.tone('sine', 105, 48, .55 * v * loud, .16, { pan });
+    this.hiss('lowpass', 260 + 800 * v * clear, .8, .42 * v * loud, .09, { pan });
+    this.hiss('bandpass', 1500, 1.5, .2 * v * v * clear, .05, { pan, at: .05 });
   },
+  hatch() { if (!this.ready()) return; this.hiss('bandpass', 900, 3, .25, .07, { attack: .002 }); this.tone('sine', 140, 70, .25, .14, { at: .05 }); },
+  claws(x, y) { if (!this.ready()) return; const { v, pan, clear } = this.at(x, y, 480); for (const at of [0, .07]) this.hiss('bandpass', 2600 * clear, 5, .35 * v, .03, { pan, at, attack: .001 }); },
+  breath(x, y) { if (!this.ready()) return; const { v, pan } = this.at(x, y, 330); if (v > .08) this.hiss('bandpass', 420, 1.6, .3 * v, .9, { pan, attack: .4 }); },
+  growl(x, y) { if (!this.ready()) return; const { v, pan } = this.at(x, y, 600); this.tone('sawtooth', 92, 58, .3 * v + .04, .6, { pan, attack: .06 }); this.hiss('lowpass', 380, 2, .3 * v, .5, { pan, attack: .08 }); },
   ownStep() {
     if (!this.ready()) return;
     this.hiss('bandpass', 850 + Math.random() * 250, 1.2, .07, .06);
@@ -1315,7 +1341,7 @@ function turned(G) {
   const flip = q => ({ ...q, c: q.r, r: q.c }), wall = new Uint8Array(G.wall.length);
   for (let r = 0; r < G.rows; r++) for (let c = 0; c < G.cols; c++) wall[c * G.rows + r] = G.wall[r * G.cols + c];
   const out = { ...G, flipped: true, cols: G.rows, rows: G.cols, wall, start: flip(G.start), exit: { ...flip(G.exit), dx: G.exit.dy, dy: G.exit.dx } };
-  for (const k of ['doorKeys', 'posts', 'creaks', 'cables', 'radios']) out[k] = G[k].map(flip);
+  for (const k of ['doorKeys', 'posts', 'creaks', 'cables', 'radios', 'hatches', 'hunters']) out[k] = (G[k] || []).map(flip);
   for (const k of ['patrols', 'drones']) out[k] = G[k].map(p => p.map(flip));
   if (G.gates) out.gates = G.gates.map(g => ({ tiles: g.tiles.map(flip), plates: g.plates.map(flip) }));
   out.lasers = G.lasers.map(l => ({ ...l, x0: l.y0, y0: l.x0, x1: l.y1, y1: l.x1 }));
@@ -1327,7 +1353,7 @@ function loadLevel(n) {
   li = n; demo = n === 0;
   const before = L, same = before?.seen && before.of === n && before.flipped === G.flipped;      // another try keeps what was seen
   L = { ...G, of: n, w: cols * T, h: rows * T, gw: cols * SUB, gh: rows * SUB, exit: at(G.exit), swing: 0, beam: null, doorKeys: G.doorKeys.map(at),
-    cables: G.cables.map(q => ({ ...at(q), seed: (q.c * 7 + q.r * 13) % 10 })), holes: [], fall: null, creaks: G.creaks.map(q => ({ ...at(q), lines: crackLines(q.c * 31 + q.r * 17) })), creakSet: new Set(G.creaks.map(q => q.r * cols + q.c)) };
+    cables: G.cables.map(q => ({ ...at(q), seed: (q.c * 7 + q.r * 13) % 10 })), holes: [], fall: null, hatches: (G.hatches || []).map(at), check: null, helped: false, creaks: G.creaks.map(q => ({ ...at(q), lines: crackLines(q.c * 31 + q.r * 17) })), creakSet: new Set(G.creaks.map(q => q.r * cols + q.c)) };
   waves = []; ripples = []; ghosts = []; catcher = null; bottle = null; booms = []; dropAim();
   for (const l of L.lasers) { l.x = (l.x0 + l.x1) / 2; l.y = (l.y0 + l.y1) / 2; l.was = true; }
   const walker = (kind, v, path) => { const p = path.map(at); return { kind, x: p[0].x, y: p[0].y, path: p, next: p.length > 1 ? 1 : 0, v, a: Math.PI / 2, foot: 1 }; };
@@ -1335,7 +1361,8 @@ function loadLevel(n) {
     ...L.radios.map((q, i) => ({ kind: 'radio', ...at(q), a: Math.PI / 2, t: BURST_EVERY - .5 - i * 1.9 })),
     ...L.patrols.map((p, i) => ({ ...walker('guard', L.pace || 52 + Math.min(n, 18), p), t: STEP_EVERY - .4 - i * .3 })),
     ...L.posts.map((q, i) => ({ ...walker('guard', 60, [q]), t: .3 + i * .5 })),
-    ...L.drones.map((p, i) => ({ ...walker('drone', 78, p), t: i * .2 }))];
+    ...L.drones.map((p, i) => ({ ...walker('drone', 78, p), t: i * .2 })),
+    ...(L.hunters || []).map(q => ({ ...walker('hunter', 74, [q]), t: 0 }))];
   L.outline = new Path2D();                     // every side where floor meets wall
   const side = (a, b, c, d) => { L.outline.moveTo(a, b); L.outline.lineTo(c, d); };
   for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
@@ -1383,8 +1410,9 @@ function turnLevel() {
     Object.assign(e, { x: f.y, y: f.x, a: angle(f.a), t: f.t, foot: f.foot, next: f.next, mode: f.mode, wait: f.wait, trail: f.trail && f.trail.map(swap) });
   });
   if (b) bottle = { ...swap(b), x0: b.y0, y0: b.x0 };
+  if (o.check) L.check = { ...swap(o.check), keys: o.check.keys.map(q => ({ ...swap(q), c: q.r, r: q.c })) };
   eye.yaw = Math.PI / 2 - was[6]; if (o.beam) openDoor(true);
-  for (const k of ['swing', 'told', 'tried', 'step', 'walked', 'sneaked']) L[k] = o[k];
+  for (const k of ['swing', 'told', 'tried', 'step', 'walked', 'sneaked', 'helped']) L[k] = o[k];
   [time, sparkT, beatT] = was; $('hint').textContent = was[4]; $('hint').style.opacity = was[5];
   kit(); cam.x = null;
   if (was[3]) pause(true);
@@ -1531,6 +1559,24 @@ function moveEnemy(e, dt) {
     }
   }
 }
+/* Hatches: crouch on one and stand still to slip under the floor. Guards then walk right over you. */
+const HIDE = .28;                               // seconds to get in
+const ducks = p => p.net ? false : shared() ? keys.has(p.id ? 'ShiftRight' : 'ShiftLeft') : crouched();
+function hatchUnder(p) { return L.hatches.find(q => Math.abs(q.x - p.x) < 15 && Math.abs(q.y - p.y) < 15); }
+function hide(p, going, dt) {
+  const q = !going && !demo && hatchUnder(p), on = q && ducks(p), was = p.in || 0;
+  p.in = on ? Math.min(1, was + dt / HIDE) : Math.max(0, was - dt / .16);
+  if (on) { const k = 1 - Math.exp(-dt * 14); p.x += (q.x - p.x) * k; p.y += (q.y - p.y) * k; }
+  if (on && was < .5 && p.in >= .5) { Snd.hatch(); if (p === player && !store.get('hatched')) store.set('hatched', 1); }
+  if (q && !on && p === player && !store.get('hatched') && !L.steps && !(time - L.told < 3)) { $('hint').textContent = spoken('A hatch. {Sneak} on it and stand still to hide below the floor.'); $('hint').style.opacity = 1; L.told = time; }
+}
+const hidden = p => (p.in || 0) >= .5, sunk = p => p.net ? +L.hatches.some(q => Math.hypot(q.x - p.x, q.y - p.y) < 2.5) : p.in || 0;
+/* The blind hunter sleeps until it hears steps, then follows them. It cannot find someone who stands still. */
+const KEEN = 250;
+function stalk(x, y, field) {
+  for (const e of enemies) if (e.kind === 'hunter') { const f = field || (field = soundField(x, y, KEEN)); if (fieldAt(f, e.x, e.y) < KEEN) { if (e.mode !== 'hunt') Snd.growl(e.x, e.y); alertTo(e, x, y); } }
+}
+const grabs = (e, p) => e.kind !== 'radio' ? !hidden(p) && (e.kind !== 'hunter' || Math.hypot(p.vx, p.vy) > 8) : true;
 const laserOn = (l, t) => (t + l.off) % l.per < l.per * l.on;
 // panic per second: running and nearby enemies raise it, stillness lowers it
 const panicRate = (near, speed) => (speed > NOISY ? .1 : speed > 8 ? -.12 : -.28) + (near < 150 ? .5 * (1 - near / 150) : 0);
@@ -1566,6 +1612,7 @@ function ownRipple() {
   const field = soundField(player.x, player.y, HEAR);
   ripples.push({ x: player.x, y: player.y, max: HEAR, speed: 330, age: 0, field });
   emit(player.x, player.y, HEAR, 330, { field, own: true, ice: true, rings: 0, gain: STEP_LIGHT, fade: STEP_FADE });
+  if (enemies.some(e => e.kind === 'hunter')) stalk(player.x, player.y);
 }
 
 function stir(dt) {                             // everything that is not a player; returns how near the nearest guard is
@@ -1582,7 +1629,12 @@ function stir(dt) {                             // everything that is not a play
       continue;
     }
     if (duo && !duo.host) glide(e, dt); else moveEnemy(e, dt);
-    near = Math.min(near, Math.hypot(e.x - player.x, e.y - player.y));
+    if (e.kind === 'hunter') {
+      const up = !!e.mode, every = e.mode === 'hunt' ? .34 : up ? .6 : 2.6; if (up && !hidden(player)) near = Math.min(near, Math.hypot(e.x - player.x, e.y - player.y));
+      if (e.t >= every) { e.t = 0; e.foot = -e.foot; emit(e.x, e.y, up ? 120 : 75, 300, { from: e, gain: up ? .7 : .45, rings: 1 }); ghost(e, up ? .9 : .7); if (up) Snd.claws(e.x, e.y); else Snd.breath(e.x, e.y); }
+      continue;
+    }
+    if (!hidden(player)) near = Math.min(near, Math.hypot(e.x - player.x, e.y - player.y));
     const hot = e.mode === 'hunt';
     if (e.kind === 'drone') {
       if (e.t >= (hot ? .22 : .4)) { e.t = 0; emit(e.x, e.y, 105, 420, { from: e, gain: .6, rings: 1 }); ghost(e, .8); Snd.click(e.x, e.y, hot); }
@@ -1622,7 +1674,7 @@ function update(dt) {
 
   if (phase === 'caught') {
     if (L.fall) { const k = 1 - Math.exp(-dt * 9); player.x += (L.fall.x - player.x) * k; player.y += (L.fall.y - player.y) * k; player.vx = player.vy = 0; }
-    if (phaseT > (L.fall ? 1.15 : .8)) { const { walked, sneaked } = L; loadLevel(li); if (L.steps) { L.walked = walked; L.sneaked = sneaked; } }      // no need to repeat the first exercises
+    if (phaseT > (L.fall ? 1.15 : .8)) { const { walked, sneaked, check } = L, t = time, yaw = eye.yaw; loadLevel(li); if (check) backTo(check, t, yaw); if (L.steps) { L.walked = walked; L.sneaked = sneaked; } }      // no need to repeat the first exercises
     return;
   }
   if (phase === 'won') { if (phaseT > 1.4) results(); return; }
@@ -1639,7 +1691,7 @@ function update(dt) {
   if (inp.v) player.a = Math.atan2(inp.y, inp.x);
   const ox = player.x, oy = player.y;
   player.x += player.vx * dt; player.y += player.vy * dt;
-  pushOut(player, PR);
+  hide(player, inp.v > 0, dt); pushOut(player, PR);
   const moved = Math.hypot(player.x - ox, player.y - oy), speed = moved / dt;
   if (speed > NOISY) {
     player.stride += moved;
@@ -1677,19 +1729,21 @@ function update(dt) {
   player.beat = Math.max(0, (player.beat || 0) - dt * 3);
 
   // fail and win
-  for (const e of enemies) {
-    if (Math.hypot(e.x - player.x, e.y - player.y) < PR + GR) return caught(e, 'Caught');
+  player.safe = Math.max(0, (player.safe || 0) - dt);
+  if (!player.safe) for (const e of enemies) {
+    if (Math.hypot(e.x - player.x, e.y - player.y) < PR + GR && grabs(e, player)) return caught(e, 'Caught');
     for (const w of ripples) if (fieldAt(w.field, e.x, e.y) <= w.age * w.speed) {
+      if (e.kind === 'hunter') continue;
       if (e.kind !== 'drone') return caught(e, 'Heard');
       if (w.told !== e) { w.told = e; alertTo(e, w.x, w.y); }                     // drones come for the sound instead
     }
   }
   for (const c of L.cables)
     if (Math.abs(c.x - player.x) < T / 2 - 4 && Math.abs(c.y - player.y) < T / 2 - 4) return caught(c, 'Shocked');
-  for (const l of L.lasers)
+  if (!player.safe) for (const l of L.lasers)
     if (l.was && player.x > l.x0 - 6 && player.x < l.x1 + 6 && player.y > l.y0 - 6 && player.y < l.y1 + 6) return caught(l, 'Tripped');
   const got = L.doorKeys.findIndex(c => Math.hypot(c.x - player.x, c.y - player.y) < 22);
-  if (got >= 0) { L.doorKeys.splice(got, 1); Snd.pickup(); kit(); if (!L.doorKeys.length) openDoor(demo); }
+  if (got >= 0) { L.doorKeys.splice(got, 1); Snd.pickup(); kit(); if (!L.doorKeys.length) openDoor(demo); if (L.keys > 1 && !L.steps && !demo) { L.check = { x: player.x, y: player.y, keys: [...L.doorKeys], bottles: player.bottles, calm: player.calm }; if (L.doorKeys.length) { $('hint').textContent = tl('Checkpoint. If you get caught, you go on from here.'); $('hint').style.opacity = 1; L.told = time; } } }
   if (!L.doorKeys.length) L.swing = Math.min(1, L.swing + dt * 2.5);
   if (Math.hypot(L.exit.x - player.x, L.exit.y - player.y) < 20) {
     if (!L.doorKeys.length) return win();
@@ -1746,6 +1800,11 @@ function crackLines(seed) {                     // jagged lines from a point nea
   }
   return path;
 }
+function backTo(c, t, yaw) {                     // on from the last key; the clock keeps running and the star for speed is gone
+  Object.assign(player, { x: c.x, y: c.y, bottles: c.bottles, calm: c.calm, safe: 2 }); L.doorKeys = [...c.keys]; L.check = c; L.helped = true; time = t; eye.yaw = yaw; cam.x = null;
+  if (!L.doorKeys.length) { openDoor(true); L.swing = 1; }
+  $('hint').textContent = tl('Back at the checkpoint. Restart in the pause menu to try for all stars.'); $('hint').style.opacity = 1; L.told = time; kit();
+}
 function caught(by, word) {
   phase = 'caught'; phaseT = 0; catcher = by;
   if (by.kind) ghost(by);
@@ -1759,7 +1818,7 @@ function win() {
   if (demo) { phase = 'won'; phaseT = 0; return emit(L.exit.x, L.exit.y, 1800, 1100, { rings: 4 }); }
   $('saved').textContent = '';
   phase = 'won'; phaseT = 0;
-  const quick = time <= L.par, stars = 1 + quick + player.calm;
+  const quick = time <= L.par && !L.helped, stars = 1 + quick + player.calm;
   L.score = { stars, quick, old: save.best[li], more: li > 0 ? Math.max(0, stars - (save.stars[li] || 0)) * worth(li) : 0 };
   if (li > 0) {                                 // tutorials are for practice and are not saved
     save.stars[li] = Math.max(stars, save.stars[li] || 0);
@@ -1965,7 +2024,7 @@ function results() {
   const { stars, quick, old, more } = L.score, last = li === SECTORS.length;
   $('endh').textContent = last ? tl('You escaped the darkness') : tl('Level {0} clear', li);
   $('ends').innerHTML = starRow(stars) + (more ? `<small>+${more} \u2605${worth(li) > 1 ? tl(', each counts {0}×', worth(li)) : ''}</small>` : '');
-  $('goals').innerHTML = [[true, tl('Unlocked the door and got out')], [quick, tl('{0}, target {1}', clock(time), clock(L.par)) + (old && old < time ? tl(', best {0}', clock(old)) : '')], [player.calm, tl(player.calm ? 'No gasps, no cracked floors' : 'Gasped or cracked a floor')]]
+  $('goals').innerHTML = [[true, tl('Unlocked the door and got out')], [quick, tl('{0}, target {1}', clock(time), clock(L.par)) + (old && old < time ? tl(', best {0}', clock(old)) : '') + (L.helped ? tl(', used a checkpoint') : '')], [player.calm, tl(player.calm ? 'No gasps, no cracked floors' : 'Gasped or cracked a floor')]]
     .map(([ok, t]) => `<li class="${ok ? 'got' : ''}">${t}</li>`).join('');
   $('next').hidden = last; $('next').textContent = tl('Next level');
   $('ends').hidden = $('goals').hidden = false;
@@ -2302,6 +2361,10 @@ function drawBody(kind, x, y, a, foot, alpha, rgb, g = ctx) {   // top-down figu
       g.beginPath(); g.arc(x, y, 5, 0, 7); g.fill(); g.stroke();                                       // rotors
     }
     g.beginPath(); g.moveTo(9, 0); g.lineTo(-5, 5); g.lineTo(-5, -5); g.closePath(); g.fillStyle = `rgba(${rgb},${alpha})`; g.fill();
+  } else if (kind === 'hunter') {              // long and low, with big ears and no eyes
+    for (const [x, y] of [[7, 6], [7, -6], [-7, 6], [-7, -6]]) { g.beginPath(); g.moveTo(x * .7, y * .5); g.lineTo(x + foot * Math.sign(y) * 3, y * 1.3); g.stroke(); }
+    g.beginPath(); g.ellipse(-2, 0, 11, 5, 0, 0, 7); g.fill(); g.stroke(); g.beginPath(); g.ellipse(11, 0, 5, 3.6, 0, 0, 7); g.fillStyle = `rgba(${rgb},${alpha})`; g.fill();
+    for (const s of [1, -1]) { g.beginPath(); g.moveTo(9, s * 3); g.lineTo(4, s * 10); g.lineTo(6, s * 2); g.closePath(); g.fill(); }
   } else {
     g.rotate(-a);                                                                                      // a radio, seen from the front
     g.beginPath(); g.roundRect(-15, -7, 30, 18, 3); g.fill(); g.stroke();
@@ -2367,7 +2430,7 @@ function pose(p, aimAt) {
 }
 function drawPerson(p, rgb, alpha, aimAt) {
   const q = pose(p, aimAt), k = figureSize();
-  drawHero(ctx, { x: p.x, y: p.y, a: q.a, gait: q.gait, go: q.go, slow: q.slow, rgb, alpha, k: k * (1 + (p.beat || 0) * .08) * (1 - .12 * q.crouch) * (L.fall && p === player ? Math.max(.05, 1 - phaseT * 1.25) : 1), hold: !!aimAt, look: lookOf(p), suit: suitOf(p, rgb), nade: look('grenade').c });
+  drawHero(ctx, { x: p.x, y: p.y, a: q.a, gait: q.gait, go: q.go, slow: q.slow, rgb, alpha: alpha * (1 - .6 * sunk(p)), k: k * (1 + (p.beat || 0) * .08) * (1 - .12 * q.crouch) * (L.fall && p === player ? Math.max(.05, 1 - phaseT * 1.25) : 1) * (1 - .45 * sunk(p)), hold: !!aimAt, look: lookOf(p), suit: suitOf(p, rgb), nade: look('grenade').c });
 }
 function drawExit({ x, y, dx, dy }) {           // local axes: x points out through the wall, y runs along it
   const k = L.swing, half = 16, deep = 13, v = k ? 1 : lightAt(x, y);
@@ -2433,6 +2496,12 @@ function drawWorld() {
   for (const q of L.holes) {                    // broken through: nothing but black, with a torn edge
     const k = Math.min(1, (now - q.t) / .12), edge = () => { ctx.beginPath(); for (let i = 0; i < 18; i++) { const a = i * .349, sq = 1 / Math.max(Math.abs(Math.cos(a)), Math.abs(Math.sin(a))), d = (i % 2 ? 15.5 : 18.5) * Math.min(1.16, sq) * k; ctx.lineTo(q.x + Math.cos(a) * d, q.y + Math.sin(a) * d); } ctx.closePath(); };
     edge(); ctx.fillStyle = '#000'; ctx.fill(); ctx.strokeStyle = 'rgba(255,130,30,.95)'; ctx.lineWidth = 1.8 * thick; ctx.stroke();
+  }
+  for (const q of L.hatches) {                  // hatches: a steel grate, also felt when you are close to it
+    const v = Math.max(lightAt(q.x, q.y), demo ? 0 : .8 * Math.max(0, 1 - Math.hypot(q.x - player.x, q.y - player.y) / 90)), open = Math.max(0, ...(duo ? crew() : [player]).map(p => Math.hypot(q.x - p.x, q.y - p.y) < 16 ? sunk(p) : 0)); if (v < .02) continue;
+    ctx.save(); ctx.translate(q.x, q.y); ctx.globalAlpha = Math.min(1, v); ctx.fillStyle = '#04110c'; ctx.fillRect(-15, -15, 30, 30);
+    ctx.strokeStyle = 'rgb(96,226,158)'; ctx.lineWidth = 2.2 * thick; ctx.strokeRect(-15, -15, 30, 30); ctx.lineWidth = 1.5 * thick; ctx.beginPath();
+    for (const y of [-9, -3, 3, 9]) { ctx.moveTo(-15 + 26 * open, y); ctx.lineTo(15, y); } ctx.stroke(); ctx.restore();
   }
   // lasers: invisible unless sound is on them
   for (const l of L.lasers) {
@@ -2513,6 +2582,7 @@ function drawWorld() {
     const [a, b] = project(q.x, q.y, 40), s = 5.5; if (a < 0 || a > W || b < 0 || b > H) continue;
     ctx.fillStyle = `rgba(${L.doorKeys.length ? KEY : GOLD},.85)`; ctx.beginPath(); ctx.moveTo(a, b - s); ctx.lineTo(a + s, b); ctx.lineTo(a, b + s); ctx.lineTo(a - s, b); ctx.fill();
   }
+  if (phase === 'play' && !demo && !shared() && hidden(player)) { const [a, b] = deep ? project(player.x, player.y, 20) : [(player.x - cam.x) * cam.s, (player.y - cam.y) * cam.s - 26]; ctx.font = '600 15px "Segoe UI",system-ui,sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic'; ctx.lineWidth = 4; ctx.strokeStyle = '#000'; ctx.fillStyle = 'rgb(96,226,158)'; ctx.strokeText(tl('Hidden'), a, b); ctx.fillText(tl('Hidden'), a, b); }
   // pointers to goals that are off screen: missing keys, then the door
   for (const q of [...(L.doorKeys.length ? L.doorKeys : [L.exit]), ...(duo?.net ? mates : [])]) {
     const [ex, ey] = deep ? project(q.x, q.y) : [(q.x - cam.x) * cam.s, (q.y - cam.y) * cam.s];
@@ -2883,8 +2953,15 @@ put('tube', GOLDEN, [-3.6, 0, 15], [.7, .7, 3]); for (let i = 0; i < 8; i++) { c
     }
     else { put('ball', [.5, .66, .28], [0, 0, 0], [5, 5, 6.2], 0, 0, 0, .95); put('tube', steel, [0, 0, 6.6], [1.9, 1.9, 1.5]); put('box', steel, [3.4, 0, 5.6], [2.8, .9, .45], -.7); put('ring', steel, [-3.4, 0, 8], [2, 2, 2]); }
   },
+  beast(B, { gait = 0 }) {                     // the blind hunter: bony, on four legs, no eyes, huge ears
+    const put = (...a) => this.put(a[0], B, ...a.slice(1)), hide = [.84, .78, .86], dark = [.5, .42, .54], swing = Math.sin(gait);
+    put('ball', hide, [-1, 0, 9.5], [8.5, 3.7, 3.6]); put('ball', hide, [5, 0, 10.6], [4.2, 3.9, 4]); for (let i = 0; i < 5; i++) put('ball', dark, [5 - i * 2.8, 0, 13.4 - i * .25], [1.1, .7, 1.3]);
+    for (const s of [1, -1]) for (const [x, e] of [[6, 1], [-6.5, -1]]) { const t = swing * s * e * .7; put('tube', hide, [x, s * 3.4, 9], [1, 1, 3], t, 0, -3); put('ball', dark, [x + Math.sin(t) * 6 + 1, s * 3.6, 1.6], [2, 1.3, 1.2]); put('tube', hide, [x + Math.sin(t) * 4, s * 3.5, 3.6], [.8, .8, 2.2]); }
+    put('ball', hide, [11, 0, 12.4], [4, 2.9, 2.8]); put('ball', dark, [14.3, 0, 11.6], [2, 1.9, 1.5]); put('box', [.95, .93, .85], [14.4, 0, 10.4], [1.5, 1.5, .35]);
+    for (const s of [1, -1]) { put('ball', hide, [8.8, s * 4.4, 16], [1, 2, 4.2], -.35); put('ball', [.75, .4, .5], [9.4, s * 4.4, 16], [.6, 1.2, 3], -.35); } for (let i = 0; i < 4; i++) put('ball', hide, [-9.5 - i * 1.9, 0, 9.4 - i * .8], [1.5, .9 - i * .12, .9 - i * .12]);
+  },
   model(kind, item, B, more = {}) {
-    if (kind === 'drone') this.drone(B, item); else if (kind === 'radio') this.radio(B, item, more.age); else if (kind === 'grenade') this.grenade(B, item); else this.person(B, { ...item, ...more });
+    if (kind === 'hunter') this.beast(B, more); else if (kind === 'drone') this.drone(B, item); else if (kind === 'radio') this.radio(B, item, more.age); else if (kind === 'grenade') this.grenade(B, item); else this.person(B, { ...item, ...more });
   },
   portrait(kind, item, g, t) {                  // one thing by itself, for the shop; painted here and copied over
     const gl = this.gl, [r, mid] = { hero: [18.5, 15.5], guard: [18.5, 15.5], drone: [15, 0], radio: [20, 16], grenade: [11, 1] }[kind], ay = 4.6;
@@ -2940,14 +3017,14 @@ put('tube', GOLDEN, [-3.6, 0, 15], [.7, .7, 3]); for (let i = 0; i < 8; i++) { c
     });
     const foe = (q, rgb, alpha) => this.show(alpha, () => {
       const item = look(q.kind); this.tint = rgb === AMBER && item.p ? null : dot(rgb);
-      this.model(q.kind, item, q.kind === 'drone' ? { ...at(q), h: 24, k: k * .95 } : at(q), q.kind === 'guard' ? { gait: (q.foot || 1) * 1.1, go: 1 } : { age: q.age }); this.tint = null;
+      this.model(q.kind, item, q.kind === 'drone' ? { ...at(q), h: 24, k: k * .95 } : at(q), q.kind === 'guard' || q.kind === 'hunter' ? { gait: (q.foot || 1) * 1.1, go: 1 } : { age: q.age }); this.tint = null;
     });
     for (const e of enemies) { const v = beamAt(e.x, e.y); if (v > .1 && !caught) foe(e, AMBER, Math.min(1, v * 2 + .2)); }
     for (const q of ghosts) if (caught || beamAt(q.x, q.y) <= .1) foe(q, caught ? RED : AMBER, q.k * Math.pow(1 - q.age / 1.5, 1.3));
     if (caught && catcher.kind) foe(catcher, RED, 1);
     for (const b of bottle ? [bottle] : duo ? L.flying : []) { const t = b.t / b.len; this.grenade({ x: b.x0 + (b.x - b.x0) * t, y: b.y0 + (b.y - b.y0) * t, a: b.t * 9, k: .75 * Math.min(1.6, fat()), h: 24 * (1 - t) + 4 + Math.sin(t * Math.PI) * 22 }, nadeOf(b)); }
     const falling = p => p === player && L.fall && caught ? { h: -(phaseT ** 2) * 62, a: phaseT * 2.2, arms: 2.5 } : null;
-    const someone = (p, rgb, alpha, aimAt) => { const q = pose(p, aimAt), down = falling(p), suit = suitOf(p, rgb), item = lookOf(p); this.show(alpha, () => this.person({ x: p.x, y: p.y, a: q.a + (down?.a || 0), k, h: down?.h || 0 }, { ...item, ...(down && { arms: down.arms }), pants: suit === item.suit ? item.pants : undefined, suit, gait: q.gait, go: q.go, slow: q.slow, crouch: q.crouch, hold: aimAt ? look('grenade') : null })); };
+    const someone = (p, rgb, alpha, aimAt) => { const q = pose(p, aimAt), down = falling(p), suit = suitOf(p, rgb), item = lookOf(p); this.show(alpha, () => this.person({ x: p.x, y: p.y, a: q.a + (down?.a || 0), k, h: down?.h ?? -34 * sunk(p) }, { ...item, ...(down && { arms: down.arms }), pants: suit === item.suit ? item.pants : undefined, suit, gait: q.gait, go: q.go, slow: q.slow, crouch: q.crouch, hold: aimAt ? look('grenade') : null })); };
     if (duo) for (const p of mates) someone(p, p.rgb, fading(p));
     for (const q of L.holes) { const t = now - q.t; if (t < .9) for (let i = 0; i < 9; i++) {      // pieces of the floor
       const a = i * 2.4, d = 4 + i * 1.5 + t * 7, z = 5 + t * (26 + i % 3 * 9) - t * t * 105; this.put('box', { x: q.x + Math.cos(a) * d, y: q.y + Math.sin(a) * d, a: a + t * 3, k: 1, h: z }, i % 2 ? [.5, .27, .1] : [.72, .38, .12], [0, 0, 0], [3.4 - i % 3 * .7, 2.6, .7], t * (5 + i % 4)); } }
@@ -3007,7 +3084,7 @@ function drawGlows() {                          // on the floor: a shine under k
   for (const q of L.doorKeys) { const k = Math.min(1.7, fat()), g = ctx.createRadialGradient(q.x, q.y, 2, q.x, q.y, 34 * k); g.addColorStop(0, `rgba(${KEY},.45)`); g.addColorStop(1, `rgba(${KEY},0)`); ctx.fillStyle = g; ctx.fillRect(q.x - 60, q.y - 60, 120, 120); }
   if (chase() && !L.fall) { const g = ctx.createRadialGradient(player.x, player.y, 1, player.x, player.y, 95); g.addColorStop(0, 'rgba(190,205,255,.1)'); g.addColorStop(1, 'rgba(190,205,255,0)'); ctx.fillStyle = g; ctx.fillRect(player.x - 95, player.y - 95, 190, 190); ctx.fillStyle = '#000'; ctx.fill(L.walls); }
   for (const p of duo ? crew() : [player]) {
-    const a = L.fall && p === player ? 0 : fading(p), rgb = p === player ? WHITE : p.rgb, r = 24 + (p.beat || 0) * 8, g = ctx.createRadialGradient(p.x, p.y, 1, p.x, p.y, r); if (!a) continue;
+    const a = L.fall && p === player ? 0 : fading(p) * (1 - .85 * sunk(p)), rgb = p === player ? WHITE : p.rgb, r = 24 + (p.beat || 0) * 8, g = ctx.createRadialGradient(p.x, p.y, 1, p.x, p.y, r); if (!a) continue;
     g.addColorStop(0, `rgba(${rgb},${.4 * a})`); g.addColorStop(1, `rgba(${rgb},0)`); ctx.fillStyle = g; ctx.fillRect(p.x - r, p.y - r, r * 2, r * 2);
     ctx.fillStyle = `rgba(0,0,0,${.5 * a})`; ctx.beginPath(); ctx.ellipse(p.x, p.y, 8, 7, 0, 0, 7); ctx.fill();
   }
@@ -3121,7 +3198,8 @@ function openCloset(worn) {                      // at the start, and whenever s
   for (const [k] of SHELVES) SHOP[k].forEach((_, i) => { if (gifted() && !closet.own[k].includes(i)) closet.own[k].push(i); });
   if (account && worn !== undefined) { if (send || worn === null && c) keepCloset(); else store.set(closetName(), closet); }
 }
-const look = k => SHOP[k][closet.on[k]];
+const BEAST = { n: 'Blind hunter', p: 1, rgb: '226,214,232' };
+const look = k => k === 'hunter' ? BEAST : SHOP[k][closet.on[k]];
 const lookOf = p => p === player ? look('hero') : SHOP.hero[duo?.net && net?.peers.get(p.key)?.skin || 0];
 const suitOf = (p, rgb) => { const s = lookOf(p).suit; return s && p === player && !shared() && rgb === WHITE ? s : rgb.split(',').map(v => v / 255); };      // with others, the suit shows who is who
 const css = a => `rgb(${a.map(v => Math.round(v * 255))})`;
@@ -3415,7 +3493,7 @@ function duoStep(p, dt) {
   const shut = L.gates.filter(g => g.open < .5 && !g.tiles.some(q => within(p, q)));       // never closes on someone
   p.vx += (inp.x * inp.v - p.vx) * ease; p.vy += (inp.y * inp.v - p.vy) * ease; if (inp.v) p.a = Math.atan2(inp.y, inp.x);
   p.x += p.vx * dt; p.y += p.vy * dt;
-  pushOut(p, PR);
+  hide(p, inp.v > 0, dt); pushOut(p, PR);
   for (const g of shut) for (const q of g.tiles) {
     const nx = Math.max(q.x - T / 2, Math.min(p.x, q.x + T / 2)), ny = Math.max(q.y - T / 2, Math.min(p.y, q.y + T / 2)), dx = p.x - nx, dy = p.y - ny, d = Math.hypot(dx, dy);
     if (d > 0 && d < PR) { p.x = nx + dx / d * PR; p.y = ny + dy / d * PR; }
@@ -3435,7 +3513,7 @@ function follow(p, dt) {                        // the friend's dot glides to wh
   if (p.loud && d < 90) { p.stride += d * k; if (p.stride >= STRIDE) { p.stride = 0; noise(p); } }
 }
 function duoNerves(p, speed, dt) {              // panic and heartbeat
-  let near = Infinity; for (const e of enemies) if (e.kind !== 'radio') near = Math.min(near, Math.hypot(e.x - p.x, e.y - p.y));
+  let near = Infinity; for (const e of enemies) if (e.kind !== 'radio' && !hidden(p)) near = Math.min(near, Math.hypot(e.x - p.x, e.y - p.y));
   p.panic = Math.max(0, p.panic + panicRate(near, speed) * dt);
   if (p.panic >= 1) { p.panic = .35; noise(p); loud('gasp', p.x, p.y); tell('gasp', flipXY(p.x, p.y)); }
   const k = Math.max(near < 190 ? 1 - near / 190 : 0, p.panic > .5 ? p.panic - .3 : 0);
@@ -3445,7 +3523,7 @@ function duoNerves(p, speed, dt) {              // panic and heartbeat
 function danger(p) {                            // what catches a player, same rules as alone
   if (p.fell) { const c = p.fell; p.fell = null; return [c, 'Fell']; }
   for (const e of enemies) {
-    if (Math.hypot(e.x - p.x, e.y - p.y) < PR + GR) return [e, 'Caught'];
+    if (Math.hypot(e.x - p.x, e.y - p.y) < PR + GR && grabs(e, p)) return [e, 'Caught'];
     if (e.kind !== 'drone') for (const w of ripples) if (w.p === p && fieldAt(w.field, e.x, e.y) <= w.age * w.speed) return [e, 'Heard'];
   }
   for (const c of L.cables) if (Math.abs(c.x - p.x) < T / 2 - 4 && Math.abs(c.y - p.y) < T / 2 - 4) return [c, 'Shocked'];
