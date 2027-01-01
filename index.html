@@ -147,6 +147,7 @@ h2{margin:0 0 8px;font-size:clamp(34px,6vw,48px);line-height:1.05;font-weight:60
 #mwhat{margin-top:12px!important;color:#c9c2b5}#mkeys{margin-top:12px;display:grid;gap:4px;color:#c9c2b5}#mkeys b{color:#f4efe6}#mkeys .pink{color:#ff8ce6}
 #mroom{margin-top:12px;display:grid;justify-items:center;gap:10px}#mcode{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:center}#mcode input{font:inherit;font-size:18px;letter-spacing:3px;text-transform:uppercase;text-align:center;width:8em;height:44px;border-radius:10px;border:1.5px solid #6b4b00;background:#0d0900;color:#f4efe6;user-select:text;-webkit-user-select:text;touch-action:auto}
 #mroom .act{font:inherit;font-weight:600;min-height:44px;padding:0 20px;border-radius:22px;border:1.5px solid #ffb000;background:none;color:#ffc34a;cursor:pointer}#mopen{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center}#mroomcode{font-size:34px;letter-spacing:6px;font-weight:600;color:#f4efe6;user-select:text;-webkit-user-select:text;margin-right:8px}
+#mroom .main{background:#ffb000;color:#140d00;min-height:52px;padding:0 30px;font-size:18px}#mstart{display:grid;justify-items:center;gap:8px;color:#a39c8f;margin-top:8px}
 #mnote{min-height:1.5em;color:#ffe8b2}#mgrid{width:min(100%,460px);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:4px}
 #mpager{display:flex;align-items:center;justify-content:center;margin-top:6px;font-size:18px;color:#f4efe6;font-variant-numeric:tabular-nums}#mpager b{min-width:9em}#mpager button{width:44px;height:44px;padding:0 0 4px;border:0;background:none;color:#ffc34a;font:inherit;font-size:32px;line-height:1;cursor:pointer}#mpager button:disabled{color:#4a453b;cursor:default}
 #mgrid button{font:inherit;font-size:20px;font-weight:600;line-height:1.1;height:clamp(44px,5.4vh,54px);padding:0;border-radius:10px;border:1.5px solid #6b4b00;background:#0d0900;color:#ffc34a;cursor:pointer;font-variant-numeric:tabular-nums}#mgrid button:hover:enabled{border-color:#ffb000}#mgrid button:disabled{border-color:#25211a;color:#5c564b;cursor:default}#mgrid .st{letter-spacing:0}
@@ -249,7 +250,7 @@ body.lesson.touch #hint{top:calc(max(8px,env(safe-area-inset-top)) + 86px)}
   <p id="mwhat"></p>
   <div class="pair" id="mhow"><button id="msame">Same device</button><button id="monline">Online</button></div>
   <div id="mkeys"><span><b>White</b>: <b>WASD</b> to move, left <b>Shift</b> to sneak, <b>E</b> to throw ahead</span><span><b class="pink">Pink</b>: <b>arrows</b> to move, right <b>Shift</b> to sneak, <b>Enter</b> to throw ahead</span></div>
-  <div id="mroom"><div id="mstart"><button id="mcreate" class="act">Create a room</button></div>
+  <div id="mroom"><button id="mrandom" class="act main">Play a random opponent</button><div id="mstart"><span>or with a friend</span><button id="mcreate" class="act">Create a private room</button></div>
     <form id="mcode"><label class="sr" for="mcodein">Room code</label><input id="mcodein" maxlength="8" placeholder="CODE" autocomplete="off" autocapitalize="characters" spellcheck="false"><button class="act" type="submit">Join</button></form>
     <div id="mopen"><span id="mroomcode"></span><button id="mlink" class="act">Copy link</button><button id="mleave" class="act">Leave room</button></div>
     <p id="mnote" role="status"></p></div>
@@ -1564,7 +1565,7 @@ function begin(n) {
 function pause(on) {
   if (phase !== 'play' || paused === on) return;
   paused = on; keys.clear(); stick.id = null; dropAim();
-  $('again').hidden = !!duo && !duo.host; $('quit').textContent = duo && !duo.host ? 'Leave' : 'All levels'; $('resume').nextElementSibling.textContent = duo?.net ? 'Restart race' : 'Restart level';
+  const stuck = !!duo && (!duo.host || !!net?.random); $('again').hidden = stuck; $('quit').textContent = stuck ? 'Leave' : 'All levels'; $('resume').nextElementSibling.textContent = duo?.net ? 'Restart race' : 'Restart level';
   show(on ? 'pause' : 'hud');
   if (!on) Snd.unlock();
 }
@@ -1681,7 +1682,7 @@ $('next').onclick = () => duo ? pick(duo.mode, duo.k + 1) : begin(li + 1);
 $('lessons').onclick = e => { const b = e.target.closest('button'); if (b) begin(+b.dataset.n); };
 $('replay').onclick = () => duo ? pick(duo.mode, duo.k) : begin(li);
 $('tosingle').onclick = toTitle; $('tohome').onclick = toHome;
-const quit = () => !duo ? li < 0 ? toHome() : toTitle() : duo.host ? openMulti() : closeRoom();
+const quit = () => !duo ? li < 0 ? toHome() : toTitle() : duo.host && !net?.random ? openMulti() : closeRoom();
 $('menu').onclick = $('skip').onclick = quit;
 $('who').onclick = () => openAccount();
 $('accf').onsubmit = e => { e.preventDefault(); submitAccount(); };
@@ -2180,7 +2181,7 @@ function duoRecipe(mode, k) {                   // wings of five, small to big, 
 for (const mode of ['race', 'team']) DUO_MORE[mode].split(/\s+/).filter(Boolean).forEach((v, j) => { const k = j + 11; DUO[mode].push({ seed: (mode === 'race' ? 31000 : 41000) + k * 100 + +v, ...duoRecipe(mode, k) }); });
 const duoSpec = n => DUO[n > TEAM ? 'team' : 'race'][n % 1000 - 1];
 const shared = () => !!duo && !duo.net;          // both players at this keyboard
-const nameOf = p => duo.net ? p.id ? 'Friend' : 'You' : p.id ? 'Pink' : 'White';
+const nameOf = p => duo.net ? p.id ? net?.random ? 'Opponent' : 'Friend' : 'You' : p.id ? 'Pink' : 'White';
 const bits = m => { let n = 0; for (; m; m >>= 1) n += m & 1; return n; };
 
 function duoLoaded(n) {                         // the rest of loadLevel for two
@@ -2200,7 +2201,7 @@ function duoLoaded(n) {                         // the rest of loadLevel for two
   [player, mate].forEach((p, i) => Object.assign(p, { id: i, rgb: i ? PINK : WHITE, x: p.x + (i ? 11 : -11), need: (1 << L.all.length) - 1, downs: 0, safe: 0, beatT: 0, net: !!i && duo.net }));
   $('lv').textContent = (duo.mode === 'race' ? 'Race ' : 'Team ') + duo.k; $('nm').textContent = DUO_NAMES[duo.mode][duo.k - 1] || CHAPTERS[Math.floor((duo.k - 1) / 5)];
   $('hint').textContent = duo.mode === 'team' ? duo.k === 1 ? 'Stand on a green plate to hold the gate open for your partner.' : 'Get both of you out. Plates open the gate of the same colour.'
-    : duo.net ? 'First one out of the door wins. Pink is your friend.' : 'White: WASD. Pink: arrows. First one out of the door wins.';
+    : duo.net ? 'First one out of the door wins. Pink is your ' + pal() + '.' : 'White: WASD. Pink: arrows. First one out of the door wins.';
   $('hint').style.opacity = 1;
   show('hud'); kit();
 }
@@ -2329,17 +2330,18 @@ function finish(who) {                          // -1 both, 0 the player here, 1
   phase = 'won'; phaseT = 0; L.who = who; dropAim();
   if (who >= 0) tally[who]++;
   emit(L.exit.x, L.exit.y, 1800, 1100, { rings: 4 }); Snd.chime();
-  say(who < 0 ? 'You both escaped' : duo.net ? who ? 'Your friend wins' : 'You win' : nameOf(who ? mate : player) + ' wins', true);
+  say(who < 0 ? 'You both escaped' : duo.net ? who ? 'Your ' + pal() + ' wins' : 'You win' : nameOf(who ? mate : player) + ' wins', true);
 }
 function duoResults() {
   phase = 'end';
-  const team = duo.mode === 'team', guest = duo.net && !duo.host, best = store.get('team') || {}, old = best[duo.k];
+  const team = duo.mode === 'team', guest = duo.net && (!duo.host || net.random), best = store.get('team') || {}, old = best[duo.k];
   if (team && !(old <= time)) store.set('team', { ...best, [duo.k]: time });
   $('endh').textContent = $('alert').textContent;
   $('goals').innerHTML = (team ? ['Time ' + clock(time) + (old ? ', best ' + clock(Math.min(old, time)) : ''), player.downs + mate.downs ? 'Caught ' + (player.downs + mate.downs) + (player.downs + mate.downs > 1 ? ' times' : ' time') : 'Nobody was caught']
     : ['Time ' + clock(time), nameOf(player) + ' ' + tally[0] + ', ' + nameOf(mate).toLowerCase() + ' ' + tally[1] + (tally[0] + tally[1] > 1 ? ' after ' + (tally[0] + tally[1]) + ' races' : '')]).map(t => `<li class="got">${t}</li>`).join('');
   $('ends').hidden = $('rank').hidden = true; $('goals').hidden = false;
-  $('saved').textContent = guest ? 'Your friend picks what comes next.' : '';
+  if (net?.random) net.nextAt = performance.now() + 8000;
+  $('saved').textContent = net?.random ? 'The next race starts in a few seconds.' : guest ? 'Your friend picks what comes next.' : '';
   $('next').hidden = guest || duo.k === DUO[duo.mode].length; $('next').textContent = team ? 'Next level' : 'Next race';
   $('replay').hidden = guest; $('menu').textContent = guest ? 'Leave' : 'All levels';
   show('end'); document.activeElement.blur();    // Enter also throws, so it must not press a button here
@@ -2386,36 +2388,69 @@ function drawMate(thick) {
 const blink = p => p.safe ? .45 + .35 * Math.sin(now * 14) : 1;             // just sent back: cannot be caught for a moment
 function duoBars() { const list = duo.net ? [] : [player, mate]; document.querySelectorAll('#duohud i').forEach((b, i) => { b.style.transform = 'scaleX(' + Math.min(1, list[i].panic) + ')'; b.style.background = list[i].panic > .65 ? '#ff4a4a' : ''; }); }
 
-/* Online races. Both play in a private room on Supabase Realtime, found by its code. Each device moves its own player
+/* Online races. Both play in a private room on Supabase Realtime, found by its code, or given to two strangers. Each device moves its own player
    and says where it is about ten times a second; the host also moves the guards and decides who was first. Only numbers
    are sent: there is no chat and no name. Everything received is checked before use. */
 let net = null, note = '';
 const LETTERS = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', VERSION = 2;       // raise it when two versions could not race each other
 const num = (v, lo, hi) => Number.isFinite(v) ? Math.max(lo, Math.min(hi, v)) : lo;
 const randomText = n => [...crypto.getRandomValues(new Uint8Array(n))].map(v => LETTERS[v % 32]).join('');
-function openRoom(code) {                       // with a code: join it. Without: make one
-  if (net) return;
-  const host = !code, me = net = { host, code: code || randomText(5), id: randomText(10), peer: null, game: 0, k: 0, seq: 0, seen: 0, heard: performance.now(), sent: 0, sentEnemies: 0, out: [], ready: false };
-  tally = [0, 0]; note = '';
-  const ws = me.ws = new WebSocket(SUPABASE.url.replace('http', 'ws') + '/realtime/v1/websocket?vsn=1.0.0&apikey=' + encodeURIComponent(SUPABASE.key));
-  me.topic = 'realtime:dark-race-' + me.code;
-  const mine = f => (...a) => { if (net === me) f(...a); };
-  ws.onopen = mine(() => ws.send(JSON.stringify({ topic: me.topic, event: 'phx_join', ref: '1', join_ref: '1', payload: { config: { broadcast: { self: false, ack: false }, presence: { key: '' }, postgres_changes: [], private: false } } })));
-  ws.onmessage = mine(m => {
+function channel(name, on) {                    // on: { ready, got, lost }
+  const topic = 'realtime:dark-race-' + name, ws = new WebSocket(SUPABASE.url.replace('http', 'ws') + '/realtime/v1/websocket?vsn=1.0.0&apikey=' + encodeURIComponent(SUPABASE.key));
+  const say = (event, payload, to = topic, ref = null) => { if (ws.readyState === 1) ws.send(JSON.stringify({ topic: to, event, ref, join_ref: '1', payload })); };
+  const c = { open: true, send: p => say('broadcast', { type: 'broadcast', event: 'm', payload: p }), close() { c.open = false; clearInterval(alive); try { ws.close(); } catch {} } };
+  const alive = setInterval(() => say('heartbeat', {}, 'phoenix', 'h'), 25000), lost = text => { if (c.open) { c.close(); on.lost(text); } };
+  ws.onopen = () => say('phx_join', { config: { broadcast: { self: false, ack: false }, presence: { key: '' }, postgres_changes: [], private: false } }, topic, '1');
+  ws.onmessage = m => {
     let d; try { d = JSON.parse(m.data); } catch { return; }
-    if (d.topic !== me.topic) return;
-    if (d.event === 'phx_reply' && d.ref === '1') { if (d.payload?.status !== 'ok') return closeRoom('Could not open the room. Try again.'); me.ready = true; me.heard = performance.now(); netSend(); drawMulti(); }
-    else if (d.event === 'phx_error' || d.event === 'phx_close') closeRoom('The connection was lost.');
-    else if (d.event === 'broadcast' && d.payload?.payload) heard(d.payload.payload);
-  });
-  ws.onclose = ws.onerror = mine(() => closeRoom('The connection was lost. Check your internet and try again.'));
-  me.alive = setInterval(mine(() => { if (ws.readyState === 1) ws.send(JSON.stringify({ topic: 'phoenix', event: 'heartbeat', ref: 'h', payload: {} })); }), 25000);
+    if (!c.open || d.topic !== topic) return;
+    if (d.event === 'phx_reply' && d.ref === '1') { if (d.payload?.status === 'ok') on.ready(); else lost('Could not connect. Try again.'); }
+    else if (d.event === 'phx_error' || d.event === 'phx_close') lost('The connection was lost.');
+    else if (d.event === 'broadcast' && d.payload?.payload) on.got(d.payload.payload);
+  };
+  ws.onclose = ws.onerror = () => lost('The connection was lost. Check your internet and try again.');
+  return c;
+}
+function openRoom(code, random = null) {        // with a code: join it. Without: make one. random: 'host' or 'guest' of a match with a stranger
+  if (net) return;
+  stopHunt();
+  const me = net = { host: !code || random === 'host', random: !!random, code: code || randomText(5), id: randomText(10), peer: null, game: 0, k: 0, seq: 0, seen: 0, heard: performance.now(), sent: 0, sentEnemies: 0, out: [], ready: false, nextAt: 0 };
+  tally = [0, 0]; note = '';
+  const mine = f => a => { if (net === me) f(a); };
+  me.ch = channel(me.code, { ready: mine(() => { me.ready = true; me.heard = performance.now(); netSend(); drawMulti(); }), got: mine(heard), lost: mine(closeRoom) });
   drawMulti();
 }
-function post(data) { if (net?.ready && net.ws.readyState === 1) net.ws.send(JSON.stringify({ topic: net.topic, event: 'broadcast', ref: null, join_ref: '1', payload: { type: 'broadcast', event: 'm', payload: { f: net.id, v: VERSION, ...data } } })); }
+/* Random opponents: everyone who is looking calls out in one shared channel. Of two who hear each other, the one with the
+   lower id offers a fresh room, the other says yes, and both move there. */
+let hunt = null, lobby = 'waiting';
+function findRandom() {
+  if (net || hunt) return;
+  const me = hunt = { id: randomText(10), since: performance.now(), sent: 0, offer: null, until: 0, ready: false }; note = '';
+  const mine = f => a => { if (hunt === me) f(a); };
+  me.ch = channel(lobby, {
+    ready: mine(() => { me.ready = true; huntTick(); drawMulti(); }), lost: mine(text => { hunt = null; note = text; drawMulti(); }),
+    got: mine(d => {
+      if (!d || typeof d.f !== 'string' || d.f.length > 20 || d.f === me.id || d.v !== VERSION) return;
+      const busy = performance.now() < me.until, say = p => me.ch.send({ f: me.id, v: VERSION, to: d.f, ...p });
+      if (d.seek && !busy && me.id < d.f) { me.offer = { to: d.f, code: randomText(10) }; me.until = performance.now() + 3000; say({ offer: me.offer.code }); }
+      if (d.to !== me.id) return;
+      if (typeof d.offer === 'string' && /^[A-Z2-9]{10}$/.test(d.offer) && !busy) { say({ yes: d.offer }); openRoom(d.offer, 'guest'); }
+      else if (d.yes && me.offer && d.yes === me.offer.code && d.f === me.offer.to) openRoom(d.yes, 'host');
+    })
+  });
+  drawMulti();
+}
+function stopHunt() { if (hunt) { hunt.ch.close(); hunt = null; } }
+function huntTick() {
+  const t = performance.now(); if (!hunt?.ready || t - hunt.sent < 1400) return;
+  hunt.sent = t; hunt.ch.send({ f: hunt.id, v: VERSION, seek: 1 });
+  if (t - hunt.since > 12000 && !hunt.slow) { hunt.slow = true; drawMulti(); }
+}
+const pal = () => net?.random ? 'opponent' : 'friend';
+function post(data) { if (net?.ready) net.ch.send({ f: net.id, v: VERSION, ...data }); }
 function closeRoom(text = '') {
   if (!net) return;
-  const old = net; post({ to: old.peer, bye: 1 }); net = null; note = text; clearInterval(old.alive); try { old.ws.close(); } catch {}
+  const old = net; post({ to: old.peer, bye: 1 }); net = null; note = text; old.ch.close();
   if (duo?.net) openMulti(); else if (!$('multi').hidden) drawMulti();
 }
 function netSend() {
@@ -2435,18 +2470,21 @@ function netSend() {
   post(d);
 }
 function netTick() {                            // from every frame, and from a timer while the page is in the background
+  huntTick();
   if (!net) return;
   const t = performance.now(), quiet = t - net.heard, live = duo?.net && phase === 'play';
+  if (net.random && !net.peer && quiet > 9000) { closeRoom(); return findRandom(); }        // they never came: look for someone else
+  if (net.random && net.host && net.peer && (phase === 'title' || phase === 'end') && t > net.nextAt) return pick('race', 1 + Math.floor(Math.random() * 50));
   if (net.ready && !net.peer && !net.host && quiet > 8000) return closeRoom('There is no open room with that code.');
-  if (net.peer && quiet > 25000) return closeRoom('Your friend lost the connection.');
-  if (live && (quiet > 4000 || net.away)) { $('hint').textContent = net.away ? 'Your friend looked away from the game.' : 'Waiting for your friend…'; $('hint').style.opacity = 1; L.told = time - 5; }
+  if (net.peer && quiet > 25000) return closeRoom('Your ' + pal() + ' lost the connection.');
+  if (live && (quiet > 4000 || net.away)) { $('hint').textContent = net.away ? 'Your ' + pal() + ' looked away from the game.' : 'Waiting for your ' + pal() + '…'; $('hint').style.opacity = 1; L.told = time - 5; }
   if (t - net.sent > (live ? net.out.length || Math.hypot(player.vx, player.vy) > 5 ? 100 : net.host ? 200 : 350 : 1000)) netSend();
 }
 function heard(d) {
   if (!d || typeof d !== 'object' || typeof d.f !== 'string' || d.f.length > 20 || d.f === net.id) return;
   if (net.host) {
     if (d.hi) {
-      if (!net.peer && d.v === VERSION) { net.peer = d.f; net.heard = performance.now(); drawMulti(); }
+      if (!net.peer && d.v === VERSION) { net.peer = d.f; net.heard = performance.now(); net.nextAt = net.heard + 2500; drawMulti(); }
       if (net.peer === d.f) netSend(); else post({ to: d.f, no: d.v === VERSION ? 1 : 2 });
       return;
     }
@@ -2455,7 +2493,7 @@ function heard(d) {
     if (!d.bye) { net.peer = d.f; drawMulti(); }
   }
   if (d.f !== net.peer || d.to !== net.id) return;
-  if (d.bye) return closeRoom('Your friend left.');
+  if (d.bye) return closeRoom('Your ' + pal() + ' left.');
   if (!(d.q > net.seen)) return;
   net.seen = d.q; net.heard = performance.now(); net.away = !!d.away;
   if (!net.host && Number.isInteger(d.g) && d.g !== net.game) {              // the host started a race, or went back to the list
@@ -2493,18 +2531,18 @@ function openMulti() {
   if (!demo) startDemo();
   show('multi'); drawMulti();
 }
-function leaveMulti() { closeRoom(); note = ''; toHome(); }
+function leaveMulti() { stopHunt(); closeRoom(); note = ''; toHome(); }
 function drawMulti() {
   if (isTouch() && multi.where === 'same' && !net) { multi.mode = 'race'; multi.where = 'online'; }         // two at one keyboard needs a keyboard
-  if (net) { multi.mode = 'race'; multi.where = 'online'; }
+  const busy = !!net || !!hunt; if (busy) { multi.mode = 'race'; multi.where = 'online'; }
   const race = multi.mode === 'race', online = race && multi.where === 'online', joined = net?.peer, best = store.get('team') || {};
-  $('mrace').className = race ? 'on' : ''; $('mteam').className = race ? '' : 'on'; $('mteam').disabled = isTouch() || !!net;
-  $('mhow').hidden = !race; $('msame').className = online ? '' : 'on'; $('monline').className = online ? 'on' : ''; $('msame').disabled = isTouch() || !!net;
+  $('mrace').className = race ? 'on' : ''; $('mteam').className = race ? '' : 'on'; $('mteam').disabled = isTouch() || busy;
+  $('mhow').hidden = !race; $('msame').className = online ? '' : 'on'; $('monline').className = online ? 'on' : ''; $('msame').disabled = isTouch() || busy;
   $('mwhat').textContent = (race ? 'Find every key yourself. The first one out of the door wins.' : 'Share the keys, hold gates open for each other, and get out together. On one device.') + (isTouch() ? ' Playing on one device, and team levels, need a computer with a keyboard.' : '');
-  $('mkeys').hidden = online; $('mroom').hidden = !online; $('mstart').hidden = $('mcode').hidden = !!net; $('mopen').hidden = !net;
-  $('mnote').textContent = note || (!net ? '' : !net.ready ? 'Connecting…' : joined ? net.host ? 'Your friend is here. Pick a race.' : 'Connected. Your friend picks the race.' : net.host ? 'Send your friend this code or the link.' : 'Looking for the room…');
-  $('mroomcode').textContent = net ? net.code : ''; $('mlink').hidden = !net?.host || !!joined;
-  const ready = !online || net?.host && joined;
+  $('mkeys').hidden = online; $('mroom').hidden = !online; $('mrandom').hidden = $('mstart').hidden = $('mcode').hidden = busy; $('mopen').hidden = !busy; $('mleave').textContent = hunt ? 'Cancel' : net?.random ? 'Leave' : 'Leave room';
+  $('mnote').textContent = note || (hunt ? !hunt.ready ? 'Connecting…' : hunt.slow ? 'Nobody else is looking right now. Keep this open and the race starts when someone comes.' : 'Looking for an opponent…' : !net ? '' : net.random ? joined ? 'Opponent found. The race starts in a moment.' : 'Opponent found. Connecting…' : !net.ready ? 'Connecting…' : joined ? net.host ? 'Your friend is here. Pick a race.' : 'Connected. Your friend picks the race.' : net.host ? 'Send your friend this code or the link.' : 'Looking for the room…');
+  $('mroomcode').textContent = net && !net.random ? net.code : ''; $('mpager').hidden = $('mgrid').hidden = online && (!net || net.random); $('mlink').hidden = !net?.host || net.random || !!joined;
+  const ready = !online || net?.host && joined && !net.random;
   const count = DUO[multi.mode].length, pages = Math.ceil(count / PAGE), first = (multi.page = Math.max(0, Math.min(pages - 1, multi.page))) * PAGE;
   $('mrange').textContent = (race ? 'Races ' : 'Levels ') + (first + 1) + '\u2013' + Math.min(count, first + PAGE); $('mprev').disabled = !multi.page; $('mnext').disabled = multi.page === pages - 1;
   $('mgrid').innerHTML = DUO[multi.mode].slice(first, first + PAGE).map((q, j) => j + first).map(i => `<button data-k="${i + 1}" ${ready ? '' : 'disabled'} aria-label="${race ? 'Race' : 'Team level'} ${i + 1}">${i + 1}${!race && best[i + 1] ? `<span class="st">${clock(best[i + 1])}</span>` : ''}</button>`).join('');
@@ -2515,7 +2553,8 @@ $('msame').onclick = () => { multi.where = 'same'; note = ''; drawMulti(); }; $(
 $('mgrid').onclick = e => { const b = e.target.closest('button'); if (b) { if (!net) tally = [0, 0]; pick(multi.mode, +b.dataset.k); } };
 $('mprev').onclick = () => { multi.page--; drawMulti(); }; $('mnext').onclick = () => { multi.page++; drawMulti(); };
 $('mcreate').onclick = () => openRoom();
-$('mleave').onclick = () => closeRoom();
+$('mrandom').onclick = findRandom;
+$('mleave').onclick = () => { if (hunt) { stopHunt(); drawMulti(); } else closeRoom(); };
 $('mcode').onsubmit = e => {
   e.preventDefault(); const code = $('mcodein').value.toUpperCase().replace(/[^A-Z0-9]/g, '');
   if (code.length !== 5) { note = 'A room code has 5 letters or numbers.'; drawMulti(); } else { $('mcodein').blur(); openRoom(code); }
@@ -2525,7 +2564,7 @@ $('mlink').onclick = async () => {
   try { if (isTouch() && navigator.share) await navigator.share({ url: link }); else { await navigator.clipboard.writeText(link); $('mlink').textContent = 'Copied'; setTimeout(() => { $('mlink').textContent = 'Copy link'; }, 1500); } } catch {}
 };
 setInterval(netTick, 500);
-addEventListener('pagehide', () => closeRoom());
+addEventListener('pagehide', () => { stopHunt(); closeRoom(); });
 
 /* ───────── Loop ───────── */
 function resize() {
