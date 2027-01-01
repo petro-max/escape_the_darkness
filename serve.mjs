@@ -75,6 +75,16 @@ const api = {
     res.setHeader('Set-Cookie', 'sid=; HttpOnly; SameSite=Strict; Path=/; Max-Age=0');
     return { user: null };
   },
+  'POST /api/daily'(req, res, { day, seconds }) {    // with a time it is saved first, for today or yesterday only
+    const u = whoIs(req), now = Math.floor(Date.now() / 864e5);
+    if (!Number.isInteger(day) || day < 20000 || day > now + 1) throw new Refuse(400, 'There is no such day.');
+    if (seconds !== undefined && seconds !== null) {
+      if (!u) throw new Refuse(401, 'You are logged out.');
+      if (day < now - 1 || !Number.isFinite(seconds) || seconds < 3 || seconds > 36000) throw new Refuse(400, 'This time cannot be saved.');
+      db.saveDay(u.id, day, seconds);
+    }
+    return db.dayBoard(day, u?.id, SHOWN);
+  },
   async 'PUT /api/progress'(req, res, { progress }) {
     const u = whoIs(req);
     if (!u) throw new Refuse(401, 'You are logged out.');

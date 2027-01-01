@@ -265,7 +265,7 @@ body.lesson.touch #hint{top:calc(max(8px,env(safe-area-inset-top)) + 86px)}
 
 <section class="screen" id="home" hidden>
   <p class="tag">PRISON BREAKOUT — MOVE IN THE SHADOWS</p>
-  <div id="modes"><button id="tosingle"><b>Single player</b>Escape on your own</button><button id="tomulti"><b>Multiplayer</b>Race or team up with friends</button></div>
+  <div id="modes"><button id="tosingle"><b>Single player</b>Escape on your own</button><button id="tomulti"><b>Multiplayer</b>Race or team up with friends</button><button id="today"><b>Daily challenge</b>One new level a day, the same for everyone</button></div>
   <div class="side"><button class="toshop">★ Shop</button><button class="tofeats">Achievements</button><button class="view3">View: 3D</button><button class="toset">Settings</button></div>
 </section>
 
@@ -282,6 +282,7 @@ body.lesson.touch #hint{top:calc(max(8px,env(safe-area-inset-top)) + 86px)}
     <label for="turn">Sensitivity</label><div><input id="turn" type="range" min="20" max="300" step="5"><b id="turnn"></b></div>
     <span id="langt">Language</span><div id="langset" role="group" aria-labelledby="langt"><button data-l="en" lang="en">English</button><button data-l="de" lang="de">Deutsch</button><button data-l="fr" lang="fr">Français</button></div>
     <span>Camera</span><div><button class="view3">View: 3D</button></div>
+    <span>My ghost</span><div><button id="ghosting" class="toshop" style="margin:0" aria-label="My ghost"></button></div>
   </div>
   <p id="purse"></p>
   <div id="stabs"></div>
@@ -341,7 +342,7 @@ body.lesson.touch #hint{top:calc(max(8px,env(safe-area-inset-top)) + 86px)}
 
 <section class="screen" id="board" hidden>
   <h2>Leaderboard</h2>
-  <div class="row" id="tabs"><button id="taball">All levels</button><button id="tabone">One level</button></div>
+  <div class="row" id="tabs"><button id="taball">All levels</button><button id="tabone">One level</button><button id="tabday">Today</button></div>
   <div id="pick"><button id="pickb" aria-label="Previous level">‹</button><span id="pickn"></span><button id="pickf" aria-label="Next level">›</button></div>
   <p class="how" id="boardp" role="status"></p>
   <table id="table"><thead></thead><tbody></tbody></table>
@@ -355,6 +356,7 @@ body.lesson.touch #hint{top:calc(max(8px,env(safe-area-inset-top)) + 86px)}
   <p id="saved" role="status"></p>
   <div id="rank" hidden><p id="rankt" role="status"></p><button id="rankj">Sign up for the leaderboard</button><button id="rankb">Leaderboard</button></div>
   <div class="row"><button id="next">Next level</button><button id="replay">Play again</button><button id="menu">All levels</button></div>
+  <div class="side"><button id="share" class="toset" hidden></button></div>
 </section>
 
 <script>
@@ -524,7 +526,14 @@ for (const [en, de, fr] of [
   ['Green hatches in the floor hide you. {Sneak} on one, stand still, and guards walk over you.', 'Grüne Luken im Boden verstecken dich. {Sneak}, wenn du auf einer stehst, bleib still, und Wachen laufen über dich hinweg.', 'Les trappes vertes te cachent. {Sneak} sur une trappe, reste immobile, et les gardes passent au-dessus de toi.'],
   ['A hatch. {Sneak} on it and stand still to hide below the floor.', 'Eine Luke. {Sneak} und steh darauf still, um dich unter dem Boden zu verstecken.', 'Une trappe. {Sneak} et reste immobile dessus pour te cacher sous le sol.'],
   ['A blind hunter sleeps here. It follows the sound of steps. Stand still and it cannot find you.', 'Hier schläft ein blinder Jäger. Er folgt dem Klang von Schritten. Steh still, dann findet er dich nicht.', 'Un chasseur aveugle dort ici. Il suit le bruit des pas. Reste immobile et il ne te trouvera pas.'],
-  ['Hidden', 'Versteckt', 'Caché'], ['Bang', 'Knall', 'Bruit'], ['Flash', 'Blitz', 'Flash'], ['Decoy', 'Köder', 'Leurre'], ['Grenade type', 'Granatenart', 'Type de grenade'],
+  ['Hidden', 'Versteckt', 'Caché'], ['Daily challenge', 'Tägliche Herausforderung', 'Défi du jour'], ['One new level a day, the same for everyone', 'Jeden Tag ein neues Level, für alle dasselbe', 'Un nouveau niveau par jour, le même pour tous'], ['Daily challenge done', 'Tägliche Herausforderung geschafft', 'Défi du jour réussi'], ['Today', 'Heute', 'Aujourd’hui'],
+  ['Everyone gets this level today. The fastest escape wins.', 'Heute spielen alle dieses Level. Die schnellste Flucht gewinnt.', 'Tout le monde a ce niveau aujourd’hui. L’évasion la plus rapide gagne.'],
+  ['Fastest escapes from today’s level. A new one starts at midnight UTC.', 'Die schnellsten Fluchten aus dem heutigen Level. Um Mitternacht UTC kommt ein neues.', 'Les évasions les plus rapides du jour. Un nouveau niveau arrive à minuit UTC.'],
+  ['The daily leaderboard is not set up yet.', 'Die tägliche Bestenliste ist noch nicht eingerichtet.', 'Le classement du jour n’est pas encore configuré.'], ['Finish a daily challenge', 'Schaffe eine tägliche Herausforderung', 'Réussis un défi du jour'], ['Zero gravity', 'Schwerelos', 'Apesanteur'],
+  ['My ghost', 'Mein Geist', 'Mon fantôme'], ['On', 'An', 'Oui'], ['Off', 'Aus', 'Non'], ['a friend', 'einem Freund', 'un ami'], ['Race the ghost of {0}: {1}', 'Lauf gegen den Geist von {0}: {1}', 'Cours contre le fantôme de {0} : {1}'],
+  ['You beat the ghost of {0} by {1} seconds', 'Du warst {1} Sekunden schneller als der Geist von {0}', 'Tu as battu le fantôme de {0} de {1} secondes'], ['The ghost of {0} was {1} seconds faster', 'Der Geist von {0} war {1} Sekunden schneller', 'Le fantôme de {0} a été plus rapide de {1} secondes'],
+  ['{0} seconds faster than your ghost', '{0} Sekunden schneller als dein Geist', '{0} secondes plus rapide que ton fantôme'], ['Your ghost was {0} seconds faster', 'Dein Geist war {0} Sekunden schneller', 'Ton fantôme a été plus rapide de {0} secondes'],
+  ['Challenge a friend with my ghost', 'Fordere einen Freund mit meinem Geist heraus', 'Défie un ami avec mon fantôme'], ['Link copied. Send it to a friend.', 'Link kopiert. Schick ihn einem Freund.', 'Lien copié. Envoie-le à un ami.'], ['Could not copy the link.', 'Der Link konnte nicht kopiert werden.', 'Impossible de copier le lien.'], ['Bang', 'Knall', 'Bruit'], ['Flash', 'Blitz', 'Flash'], ['Decoy', 'Köder', 'Leurre'], ['Grenade type', 'Granatenart', 'Type de grenade'],
   ['Bang: one loud noise that draws guards.', 'Knall: ein lautes Geräusch, das Wachen anlockt.', 'Bruit : un grand bruit qui attire les gardes.'],
   ['Flash: lights the room for a while. Guards do not hear it.', 'Blitz: erhellt den Raum für eine Weile. Wachen hören ihn nicht.', 'Flash : éclaire la pièce un moment. Les gardes ne l’entendent pas.'],
   ['Decoy: makes footsteps for five seconds and keeps guards busy, but does not reach as far.', 'Köder: macht fünf Sekunden lang Schritte und beschäftigt Wachen, reicht aber weniger weit.', 'Leurre : fait des bruits de pas pendant cinq secondes et occupe les gardes, mais porte moins loin.'],
@@ -1071,7 +1080,19 @@ function rng(a) {                               // mulberry32: same seed, same s
 }
 /* Rooms sit on a coarse grid. A random spanning tree joins them all, so every room can
    be reached; extra links add loops. Hazards then go on the links of the critical route. */
+/* The daily challenge: everyone gets the same level on the same day. It is one of the checked levels seen in a mirror, so it is new, and certain to be possible. */
+const DAILY = 900, today = () => Math.floor(Date.now() / 864e5); let day = today();
+function dailyLevel(d) {
+  const rand = rng(d * 7919 + 17), m = 12 + Math.floor(rand() * 120), f = 1 + Math.floor(rand() * 3), G = generate(m), { cols, rows } = G;
+  const c = v => f & 1 ? cols - 1 - v : v, w = v => f & 2 ? rows - 1 - v : v, at = q => ({ ...q, c: c(q.c), r: w(q.r) }), wall = new Uint8Array(G.wall.length), X = v => f & 1 ? cols * T - v : v, Y = v => f & 2 ? rows * T - v : v;
+  for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) wall[w(y) * cols + c(x)] = G.wall[y * cols + x];
+  const out = { ...G, wall, pace: G.pace || 52 + Math.min(m, 18), start: at(G.start), exit: { ...at(G.exit), dx: f & 1 ? -G.exit.dx || 0 : G.exit.dx, dy: f & 2 ? -G.exit.dy || 0 : G.exit.dy } };
+  for (const k of ['doorKeys', 'posts', 'creaks', 'cables', 'radios', 'hatches', 'hunters']) out[k] = G[k].map(at);
+  for (const k of ['patrols', 'drones']) out[k] = G[k].map(p => p.map(at));
+  out.lasers = G.lasers.map(l => ({ ...l, x0: Math.min(X(l.x0), X(l.x1)), x1: Math.max(X(l.x0), X(l.x1)), y0: Math.min(Y(l.y0), Y(l.y1)), y1: Math.max(Y(l.y0), Y(l.y1)) })); return out;
+}
 function generate(n) {
+  if (n === DAILY) return dailyLevel(day);
   if (n <= 0) return lesson(-n);
   const S = n > RACE ? duoSpec(n) : SECTORS[n - 1], rand = rng(S.seed * 7919 + (S.as || n)), int = k => Math.floor(rand() * k);
   const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = int(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -1376,7 +1397,7 @@ function loadLevel(n) {
   li = n; demo = n === 0;
   const before = L, same = before?.seen && before.of === n && before.flipped === G.flipped;      // another try keeps what was seen
   L = { ...G, of: n, w: cols * T, h: rows * T, gw: cols * SUB, gh: rows * SUB, exit: at(G.exit), swing: 0, beam: null, doorKeys: G.doorKeys.map(at),
-    cables: G.cables.map(q => ({ ...at(q), seed: (q.c * 7 + q.r * 13) % 10 })), holes: [], fall: null, hatches: (G.hatches || []).map(at), check: null, helped: false, flashes: [], decoys: [], creaks: G.creaks.map(q => ({ ...at(q), lines: crackLines(q.c * 31 + q.r * 17) })), creakSet: new Set(G.creaks.map(q => q.r * cols + q.c)) };
+    cables: G.cables.map(q => ({ ...at(q), seed: (q.c * 7 + q.r * 13) % 10 })), holes: [], fall: null, hatches: (G.hatches || []).map(at), check: null, helped: false, flashes: [], decoys: [], track: [], run: null, creaks: G.creaks.map(q => ({ ...at(q), lines: crackLines(q.c * 31 + q.r * 17) })), creakSet: new Set(G.creaks.map(q => q.r * cols + q.c)) };
   waves = []; ripples = []; ghosts = []; catcher = null; bottle = null; booms = []; dropAim();
   for (const l of L.lasers) { l.x = (l.x0 + l.x1) / 2; l.y = (l.y0 + l.y1) / 2; l.was = true; }
   const walker = (kind, v, path) => { const p = path.map(at); return { kind, x: p[0].x, y: p[0].y, path: p, next: p.length > 1 ? 1 : 0, v, a: Math.PI / 2, foot: 1 }; };
@@ -1413,11 +1434,14 @@ function loadLevel(n) {
   fit();
   if (demo) return;
   if (duo) return duoLoaded(n);
-  nameLevel();
+  L.run = n < 1 ? null : rival?.n === n ? { ...rival } : ghosting ? ownGhost(n) : null;
+  nameLevel(); if (rival && L.run) $('hint').textContent = tl('Race the ghost of {0}: {1}', rival.name || tl('a friend'), clock(rival.t));
   $('hint').style.opacity = 1;
   show('hud'); kit();
 }
+const dayName = d => new Date(d * 864e5).toLocaleDateString(lang || 'en', { timeZone: 'UTC', day: 'numeric', month: 'long' });
 function nameLevel(n = li) {
+  if (n === DAILY) { $('lv').textContent = tl('Daily challenge'); $('nm').textContent = dayName(day); $('hint').textContent = tl('Everyone gets this level today. The fastest escape wins.'); return; }
   $('lv').textContent = n < 0 ? tl('Tutorial {0}', -n) : tl('Level {0}', n); $('nm').textContent = tl(n < 0 ? LESSONS[-n - 1].name : CHAPTERS[Math.floor((n - 1) / 5)]);
   $('hint').textContent = spoken(L.steps ? L.steps[L.step || 0][0] : TIPS[n] || '');
 }
@@ -1435,7 +1459,7 @@ function turnLevel() {
   if (b) bottle = { ...swap(b), x0: b.y0, y0: b.x0 };
   L.decoys = o.decoys.map(swap); if (o.check) L.check = { ...swap(o.check), keys: o.check.keys.map(q => ({ ...swap(q), c: q.r, r: q.c })) };
   eye.yaw = Math.PI / 2 - was[6]; if (o.beam) openDoor(true);
-  for (const k of ['swing', 'told', 'tried', 'step', 'walked', 'sneaked', 'helped']) L[k] = o[k];
+  for (const k of ['swing', 'told', 'tried', 'step', 'walked', 'sneaked', 'helped', 'track', 'run', 'stepped', 'woke', 'news']) L[k] = o[k];
   [time, sparkT, beatT] = was; $('hint').textContent = was[4]; $('hint').style.opacity = was[5];
   kit(); cam.x = null;
   if (was[3]) pause(true);
@@ -1721,7 +1745,7 @@ function update(dt) {
 
   if (phase === 'caught') {
     if (L.fall) { const k = 1 - Math.exp(-dt * 9); player.x += (L.fall.x - player.x) * k; player.y += (L.fall.y - player.y) * k; player.vx = player.vy = 0; }
-    if (phaseT > (L.fall ? 1.15 : .8)) { const { walked, sneaked, check } = L, t = time, yaw = eye.yaw; loadLevel(li); if (check) backTo(check, t, yaw); if (L.steps) { L.walked = walked; L.sneaked = sneaked; } }      // no need to repeat the first exercises
+    if (phaseT > (L.fall ? 1.15 : .8)) { const { walked, sneaked, check, track: path, news, woke } = L, t = time, yaw = eye.yaw; loadLevel(li); if (news) L.news = news; if (check) { backTo(check, t, yaw); L.track = path; L.woke = woke; } if (L.steps) { L.walked = walked; L.sneaked = sneaked; } }      // no need to repeat the first exercises
     return;
   }
   if (phase === 'won') { if (phaseT > (demo || duo || li < 0 ? 1.4 : CHEER)) results(); return; }
@@ -1756,6 +1780,8 @@ function update(dt) {
   }
   const broke = rot(player, tile, speed > NOISY, dt);
   if (broke) { L.fall = broke; return caught(broke, 'Fell'); }
+
+  if (li > 0) track();
 
   // bottle in flight
   if (bottle && (bottle.t += dt) >= bottle.len) {
@@ -1862,13 +1888,44 @@ function caught(by, word) {
   if (L.steps) coach.caught[L.step] = (coach.caught[L.step] || 0) + 1;
   say(tl(word), false);
 }
+const bestToday = () => { const v = store.get('daily'); return v?.day === day ? v.time : undefined; };
+function dailyDone() {
+  const old = bestToday(); if (!(old <= time)) store.set('daily', { day, time }); award('daily');
+  if (account && day >= today() - 1) { const seconds = Math.min(time, old || time); saving = ask('POST', 'daily', { day, seconds }).catch(e => { $('saved').textContent = tl(e.message); }); }
+}
+/* Ghosts: where you were, five times a second, on your fastest escape from each level. It runs beside you next time, and as a link it runs beside a friend. */
+const BEAT = .2, LONGEST = 3000; let rival = null, ghosting = store.get('ghosting') !== false;
+const ghostKey = () => 'run.' + (li === DAILY ? 'daily' : li);
+function track() { const [x, y] = flipXY(player.x, player.y); while (L.track.length / 2 <= time / BEAT && L.track.length < LONGEST * 2) L.track.push(Math.round(x), Math.round(y)); }
+function ownGhost(n) { const g = store.get(n === DAILY ? 'run.daily' : 'run.' + n); return g && Array.isArray(g.p) && g.p.length > 3 && (n !== DAILY || g.day === day) ? { p: g.p, t: g.t } : null; }
+function keepGhost() {
+  if (li < 1 || L.track.length < 4 || L.track.length >= LONGEST * 2) { L.shareable = false; return; }
+  track(); L.shareable = true; const g = ownGhost(li); if (!(g?.t <= time)) store.set(ghostKey(), { t: Math.round(time * 100) / 100, p: L.track, ...(li === DAILY && { day }) });
+}
+function ghostAt() {                            // where the ghost is now, or nothing once it is out
+  const g = L.run; if (!g || !(time < g.t)) return null; const k = time / BEAT, i = Math.min(Math.floor(k), g.p.length / 2 - 1), j = Math.min(i + 1, g.p.length / 2 - 1), f = k - Math.floor(k), far = Math.hypot(g.p[j * 2] - g.p[i * 2], g.p[j * 2 + 1] - g.p[i * 2 + 1]) > 60;
+  [g.x, g.y] = flipXY(g.p[i * 2] + (far ? 0 : (g.p[j * 2] - g.p[i * 2]) * f), g.p[i * 2 + 1] + (far ? 0 : (g.p[j * 2 + 1] - g.p[i * 2 + 1]) * f)); g.net = true; return g;
+}
+function packGhost() {                          // small enough for a link: steps of one byte each
+  const p = L.track, out = []; let x = 0, y = 0; for (let i = 0; i < p.length; i += 2) { if (!i) { [x, y] = p; out.push(x >> 8, x & 255, y >> 8, y & 255); continue; } const a = Math.max(-127, Math.min(127, p[i] - x)), b = Math.max(-127, Math.min(127, p[i + 1] - y)); x += a; y += b; out.push(a + 128, b + 128); }
+  let s = ''; for (const v of out) s += String.fromCharCode(v); return '#ghost=' + [li === DAILY ? 'd' + day : li, Math.round(time * 100), account || '', btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=/g, '')].join('.');
+}
+function readGhost(hash) {                      // from a link, so nothing in it is trusted
+  const m = /^#ghost=(d?)(\d{1,6})\.(\d{2,7})\.([A-Za-z0-9_-]{0,20})\.([A-Za-z0-9_-]{8,8100})$/.exec(hash); if (!m) return null;
+  const n = m[1] ? DAILY : +m[2], d = +m[2]; if (m[1] ? d > today() || d < 20000 : n < 1 || n > SECTORS.length) return null;
+  let s; try { s = atob(m[5].replace(/-/g, '+').replace(/_/g, '/')); } catch { return null; } if (s.length % 2 || s.length < 6) return null;
+  const v = i => s.charCodeAt(i), p = [v(0) << 8 | v(1), v(2) << 8 | v(3)]; for (let i = 4; i < s.length; i += 2) p.push(p[p.length - 2] + v(i) - 128, p[p.length - 1] + v(i + 1) - 128);
+  return { n, day: m[1] ? d : null, t: +m[3] / 100, name: m[4], p: p.map(q => Math.max(0, Math.min(4000, q))) };
+}
+function raceGhost(g) { rival = g; if (g.n === DAILY) day = g.day; begin(g.n); }
 function win() {
   if (demo) { phase = 'won'; phaseT = 0; return emit(L.exit.x, L.exit.y, 1800, 1100, { rings: 4 }); }
   $('saved').textContent = '';
   phase = 'won'; phaseT = 0;
   const quick = time <= L.par && !L.helped, stars = 1 + quick + player.calm;
-  L.score = { stars, quick, old: save.best[li], more: li > 0 ? Math.max(0, stars - (save.stars[li] || 0)) * worth(li) : 0 };
-  if (li > 0) {                                 // tutorials are for practice and are not saved
+  L.score = { stars, quick, old: li === DAILY ? bestToday() : save.best[li], more: li > 0 && li !== DAILY ? Math.max(0, stars - (save.stars[li] || 0)) * worth(li) : 0 };
+  keepGhost(); if (li === DAILY) dailyDone();
+  if (li > 0 && li !== DAILY) {                 // tutorials are for practice and are not saved
     save.stars[li] = Math.max(stars, save.stars[li] || 0);
     save.best[li] = Math.min(time, save.best[li] || Infinity);
     saving = keepSave();
@@ -1895,7 +1952,7 @@ async function askCloud(path, data) {
   if (!token && what === 'me') return { user: null };
   const p_progress = data?.progress ?? null, args = {
     signup: { p_name: data?.name, p_password: data?.password, p_progress }, login: { p_name: data?.name, p_password: data?.password, p_progress },
-    logout: { p_token: token }, me: { p_token: token }, progress: { p_token: token, p_progress },
+    logout: { p_token: token }, me: { p_token: token }, progress: { p_token: token, p_progress }, daily: { p_token: token, p_day: data?.day, p_seconds: data?.seconds ?? null },
     leaderboard: { p_level: Number(new URLSearchParams(query).get('level')) || 0, p_token: token }
   }[what];
   let r, v;
@@ -1903,6 +1960,7 @@ async function askCloud(path, data) {
     r = await fetch(new URL('/rest/v1/rpc/game_' + what, SUPABASE.url), { method: 'POST', headers: { apikey: SUPABASE.key, 'Content-Type': 'application/json' }, body: JSON.stringify(args) });
     v = await r.json();
   } catch { throw Object.assign(new Error('No answer from the player database. Check your internet connection.'), { status: 0 }); }
+  if (r.status === 404 && what === 'daily') throw Object.assign(new Error('The daily leaderboard is not set up yet.'), { status: 404 });
   if (!r.ok) { console.error('Supabase:', v); throw Object.assign(new Error('The player database had a problem. Try again later.'), { status: r.status }); }
   if (v.error) { if (v.status === 401 && what === 'progress') keepToken(null); throw Object.assign(new Error(v.error), { status: v.status }); }
   if (v.token) { keepToken(v.token); delete v.token; } else if (what === 'logout' || what === 'me' && !v.user) keepToken(null);
@@ -1943,20 +2001,20 @@ let boardLevel = 0, saving = null;
 const goBack = () => phase === 'end' ? show('end') : toTitle();           // to the results if we came from there
 async function openBoard(level = 0) {
   boardLevel = level;
-  $('taball').className = level ? '' : 'on'; $('tabone').className = level ? 'on' : '';
-  $('pick').hidden = !level; $('pickn').textContent = tl('Level {0}', level); $('pickb').disabled = level <= 1; $('pickf').disabled = level >= SECTORS.length;
+  const daily = level === 'day'; $('taball').className = level ? '' : 'on'; $('tabone').className = level && !daily ? 'on' : ''; $('tabday').className = daily ? 'on' : '';
+  $('pick').hidden = !level || daily; $('pickn').textContent = tl('Level {0}', level); $('pickb').disabled = level <= 1; $('pickf').disabled = level >= SECTORS.length;
   $('boardj').hidden = !!account;
   if ($('board').hidden) { $('table').hidden = true; $('boardp').textContent = tl('Loading…'); show('board'); $('boardx').focus({ preventScroll: true }); }
-  let v; try { await saving; v = await ask('GET', 'leaderboard' + (level ? '?level=' + level : '')); } catch (e) { v = { error: e.message }; }
+  let v; try { await saving; v = daily ? await ask('POST', 'daily', { day: today() }) : await ask('GET', 'leaderboard' + (level ? '?level=' + level : '')); } catch (e) { v = { error: e.message }; }
   if (level !== boardLevel || $('board').hidden) return;                   // moved on while loading
   $('table').hidden = !v.total;
-  $('boardp').textContent = tl(v.error || (!v.total ? 'Nobody is on this list yet. Be the first.' : level ? 'Fastest escapes from this level.' : 'Most level stars first, up to 3 for each level. Ties go to more levels, then less total time.'));
+  $('boardp').textContent = tl(v.error || (!v.total ? 'Nobody is on this list yet. Be the first.' : daily ? 'Fastest escapes from today’s level. A new one starts at midnight UTC.' : level ? 'Fastest escapes from this level.' : 'Most level stars first, up to 3 for each level. Ties go to more levels, then less total time.'));
   if (!v.total) return;
-  $('table').tHead.innerHTML = '<tr><th>#</th>' + ['Player', 'Stars', ...(level ? [] : ['Levels']), 'Time'].map(s => '<th>' + tl(s) + '</th>').join('') + '</tr>';
+  $('table').tHead.innerHTML = '<tr><th>#</th>' + ['Player', ...(daily ? [] : ['Stars']), ...(level ? [] : ['Levels']), 'Time'].map(s => '<th>' + tl(s) + '</th>').join('') + '</tr>';
   const body = $('table').tBodies[0]; body.textContent = '';
   const add = (r, far) => {
     const tr = body.insertRow(); tr.className = (r.you ? 'you' : '') + (far ? ' gap' : '');
-    for (const t of [r.rank, r.name + (r.you ? ' ' + tl('(you)') : ''), '★ ' + r.stars, ...(level ? [] : [r.levels]), clock(r.time)]) tr.insertCell().textContent = t;
+    for (const t of [r.rank, r.name + (r.you ? ' ' + tl('(you)') : ''), ...(daily ? [] : ['★ ' + r.stars]), ...(level ? [] : [r.levels]), clock(r.time)]) tr.insertCell().textContent = t;
   };
   v.rows.forEach(r => add(r));
   if (v.you && v.you.rank > v.rows.length) add(v.you, true);               // your own place, even far down the list
@@ -1967,7 +2025,7 @@ async function showRank() {                     // under the results of a finish
   $('rankj').hidden = !!account; $('rankt').textContent = account ? '' : tl('Want your {0} on the leaderboard? Pick a username and password. No email needed.', clock(t));
   if (!account) return;
   try {
-    await saving; const v = await ask('GET', 'leaderboard?level=' + n);
+    await saving; const v = n === DAILY ? await ask('POST', 'daily', { day }) : await ask('GET', 'leaderboard?level=' + n);
     if (li === n && phase === 'end' && v.you) $('rankt').textContent = tl('Your best time is number {0} of {1} on this level.', v.you.rank, v.total);
   } catch {}
 }
@@ -2051,6 +2109,8 @@ function toHome() {                             // one player or two? The levels
   toTitle(); show('home');
 }
 function begin(n) {
+  if (rival && rival.n !== n) rival = null;
+  if (n === DAILY && !rival) day = today();
   duo = null;
   Object.assign(coach, { caught: [], wrong: 0, stuck: 0 }); Snd.unlock(); keys.clear(); setSneak(false); loadLevel(n); }
 function pauseWords() {
@@ -2070,14 +2130,14 @@ function results() {
   if (li < 0 && li > -LESSONS.length) return begin(li - 1);                // the tutorials follow each other
   if (li < 0) return toHome();
   phase = 'end';
-  const { stars, quick, old, more } = L.score, last = li === SECTORS.length;
-  $('endh').textContent = last ? tl('You escaped the darkness') : tl('Level {0} clear', li);
+  const { stars, quick, old, more } = L.score, daily = li === DAILY, last = daily || li === SECTORS.length, ran = L.run, by = ran && Math.abs(ran.t - time).toFixed(1);
+  $('endh').textContent = daily ? tl('Daily challenge done') : last ? tl('You escaped the darkness') : tl('Level {0} clear', li);
   $('ends').innerHTML = starRow(stars) + (more ? `<small>+${more} \u2605${worth(li) > 1 ? tl(', each counts {0}×', worth(li)) : ''}</small>` : '');
   $('goals').innerHTML = [[true, tl('Unlocked the door and got out')], [quick, tl('{0}, target {1}', clock(time), clock(L.par)) + (old && old < time ? tl(', best {0}', clock(old)) : '') + (L.helped ? tl(', used a checkpoint') : '')], [player.calm, tl(player.calm ? 'No gasps, no cracked floors' : 'Gasped or cracked a floor')]]
-    .concat((L.news || []).map(id => [true, tl('Achievement! You got: {0}', tl(SHOP[prize(id)[0]][prize(id)[1]].n))])).map(([ok, t]) => `<li class="${ok ? 'got' : ''}">${t}</li>`).join('');
+    .concat(!ran ? [] : [[time < ran.t, rival ? tl(time < ran.t ? 'You beat the ghost of {0} by {1} seconds' : 'The ghost of {0} was {1} seconds faster', rival.name || tl('a friend'), by) : tl(time < ran.t ? '{0} seconds faster than your ghost' : 'Your ghost was {0} seconds faster', by)]], (L.news || []).map(id => [true, tl('Achievement! You got: {0}', tl(SHOP[prize(id)[0]][prize(id)[1]].n))])).map(([ok, t]) => `<li class="${ok ? 'got' : ''}">${t}</li>`).join('');
   $('next').hidden = last; $('next').textContent = tl('Next level');
   $('ends').hidden = $('goals').hidden = false;
-  show('end'); showRank();
+  $('share').hidden = !L.shareable; $('share').textContent = tl('Challenge a friend with my ghost'); show('end'); showRank();
 }
 
 /* ───────── Input ───────── */
@@ -2093,7 +2153,7 @@ addEventListener('keydown', e => {
   if (!$('shop').hidden) { if (e.code === 'Escape') closeShop(); return; }
   if (!$('feats').hidden) { if (e.code === 'Escape') $('featback').click(); return; }
   if (!$('multi').hidden) { if (e.code === 'Escape') leaveMulti(); return; }
-  if (!$('home').hidden) { if (e.code.startsWith('Arrow')) $(document.activeElement === $('tosingle') ? 'tomulti' : 'tosingle').focus(); if (e.code === 'KeyM') Snd.toggle(); return; }
+  if (!$('home').hidden) { if (e.code.startsWith('Arrow')) { const all = ['tosingle', 'tomulti', 'today'], i = all.indexOf(document.activeElement?.id); $(all[(i + (/Left|Up/.test(e.code) ? 2 : 1)) % 3]).focus(); }; if (e.code === 'KeyM') Snd.toggle(); return; }
   if (!$('account').hidden || !$('board').hidden) { if (e.code === 'Escape') goBack(); return; }       // typing a name must not steer the game
   if (MOVE.includes(e.code)) {
     keys.add(e.code);
@@ -2214,7 +2274,8 @@ $('accback').onclick = goBack;
 $('boardb').onclick = () => openBoard();
 $('boardx').onclick = goBack;
 $('taball').onclick = () => openBoard();
-$('tabone').onclick = () => openBoard(li > 0 ? li : Math.min(current(), SECTORS.length));
+$('tabday').onclick = () => openBoard('day');
+$('tabone').onclick = () => openBoard(li > 0 && li !== DAILY ? li : Math.min(current(), SECTORS.length));
 $('pickb').onclick = () => openBoard(boardLevel - 1);
 $('pickf').onclick = () => openBoard(boardLevel + 1);
 $('boardj').onclick = () => openAccount(true, boardLevel);
@@ -2618,6 +2679,7 @@ function drawWorld() {
   if (phase === 'caught' && catcher.kind) drawBody(catcher.kind, catcher.x, catcher.y, catcher.a, catcher.foot || 1, 1, RED);
 
   if (duo) drawMate(thick);
+  const run = !demo && !duo && phase === 'play' && ghostAt(); if (run) drawPerson(run, '120,190,255', .45);
   // player
   const { x, y } = player, beat = player.beat || 0, gone = duo && phase === 'won' && L.who >= 0 && L.who !== player.slot ? 1 : player.safe ? blink(player) : phase === 'won' ? (duo || demo ? Math.max(0, 1 - phaseT * 2.5) : Math.max(0, Math.min(1, (CHEER - phaseT) * 4))) : 1;
   if (gone) {
@@ -3087,6 +3149,7 @@ put('tube', GOLDEN, [-3.6, 0, 15], [.7, .7, 3]); for (let i = 0; i < 8; i++) { c
     if (duo) for (const p of mates) someone(p, p.rgb, fading(p));
     for (const q of L.holes) { const t = now - q.t; if (t < .9) for (let i = 0; i < 9; i++) {      // pieces of the floor
       const a = i * 2.4, d = 4 + i * 1.5 + t * 7, z = 5 + t * (26 + i % 3 * 9) - t * t * 105; this.put('box', { x: q.x + Math.cos(a) * d, y: q.y + Math.sin(a) * d, a: a + t * 3, k: 1, h: z }, i % 2 ? [.5, .27, .1] : [.72, .38, .12], [0, 0, 0], [3.4 - i % 3 * .7, 2.6, .7], t * (5 + i % 4)); } }
+    const run = !demo && !duo && phase === 'play' && ghostAt(); if (run && Math.hypot(run.x - player.x, run.y - player.y) > 9) someone(run, '120,190,255', .42);
     const cheer = emoteNow(); if (cheer) { const suit = suitOf(player, WHITE), item = look('hero'); this.show(fading(player), () => this.emote({ x: player.x, y: player.y, a: behind ? eye.yaw + Math.PI : Math.PI / 2, k }, { ...item, suit, pants: suit === item.suit ? item.pants : undefined }, cheer)); }
     else someone(player, caught && !L.fall ? '255,90,90' : WHITE, fading(player), shot);
     for (const b of booms) { const t = (now - b.t) / .7; if (t < 1) this.show((1 - t) ** 2 * (calm ? .4 : .85), () => this.put('ball', { x: b.x, y: b.y, a: 0, k: (6 + 16 * Math.sqrt(t)) * fat(), h: 8 }, [1, .72, .32], [0, 0, 0], [1, 1, .8], 0, 0, 0, 0, 1)); }
@@ -3124,7 +3187,7 @@ function drawMini(shot) {                       // the whole level in the corner
   const at = q => [x + q.x * m, y + q.y * m], spot = (q, r, c, a = 1) => { if (a <= 0) return; ctx.globalAlpha = Math.min(1, a); ctx.fillStyle = `rgb(${c})`; ctx.beginPath(); ctx.arc(...at(q), r, 0, 7); ctx.fill(); ctx.globalAlpha = 1; };
   for (const q of L.doorKeys) spot(q, 3.6 + (calm ? 0 : Math.sin(now * 4) * .7), KEY); spot(L.exit, 4.5, L.swing ? GOLD : '196,150,70', L.swing ? 1 : lightAt(L.exit.x, L.exit.y));
   for (const q of ghosts) spot(q, 3.2, phase === 'caught' ? RED : tone(q.kind), q.k * (1 - q.age / 1.5)); for (const e of enemies) { const v = beamAt(e.x, e.y); if (v > .1) spot(e, 3.2, tone(e.kind), v * 2); }
-  if (duo) for (const p of mates) spot(p, 3.6, p.rgb);
+  if (duo) for (const p of mates) spot(p, 3.6, p.rgb); else if (phase === 'play' && ghostAt()) spot(L.run, 3, '120,190,255', .8);
   if (shot) { ctx.strokeStyle = `rgb(${ICE})`; ctx.lineWidth = 1.3; ctx.beginPath(); ctx.arc(x + (player.x + Math.cos(shot.a) * shot.d) * m, y + (player.y + Math.sin(shot.a) * shot.d) * m, 4, 0, 7); ctx.stroke(); }
   const [px, py] = at(player); ctx.translate(px, py); ctx.rotate(eye.yaw); ctx.fillStyle = 'rgba(255,255,255,.13)'; ctx.beginPath(); ctx.moveTo(0, 0); ctx.arc(0, 0, 26, -.5, .5); ctx.fill();      // which way you look
   ctx.fillStyle = '#fff'; ctx.strokeStyle = '#000'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(7, 0); ctx.lineTo(-4.5, -4.5); ctx.lineTo(-2, 0); ctx.lineTo(-4.5, 4.5); ctx.closePath(); ctx.fill(); ctx.stroke(); ctx.restore();
@@ -3225,14 +3288,14 @@ const SHOP = {
   floor: [
     { n: 'Bare floor', p: 0 }, { n: 'Wooden boards', p: 4 }, { n: 'Chessboard', p: 25 }, { n: 'Cobblestones', p: 35 }, { n: 'Meadow', p: 55 }, { n: 'Frozen lake', p: 70 }, { n: 'Royal carpet', p: 95 }, { n: 'Outer space', p: 135 }, { n: 'Desert dunes', p: 45 }, { n: 'Autumn leaves', p: 65 }, { n: 'Circuit board', p: 115 }, { n: 'Flowing lava', p: 170 }]
 };
-SHOP.emote = [{ n: 'Wave', p: 0 }, { n: 'Twirl', p: 150 }, { n: 'Jump for joy', p: 300 }, { n: 'Party dance', p: 700 }, { n: 'Robot dance', p: 1200 }, { n: 'Star power', p: 2500 }, { n: 'Peekaboo', p: 0, need: 'under' }, { n: 'Moonwalk', p: 0, need: 'beast' }, { n: 'Fireworks', p: 0, need: 'fifty' }];
+SHOP.emote = [{ n: 'Wave', p: 0 }, { n: 'Twirl', p: 150 }, { n: 'Jump for joy', p: 300 }, { n: 'Party dance', p: 700 }, { n: 'Robot dance', p: 1200 }, { n: 'Star power', p: 2500 }, { n: 'Peekaboo', p: 0, need: 'under' }, { n: 'Moonwalk', p: 0, need: 'beast' }, { n: 'Fireworks', p: 0, need: 'fifty' }, { n: 'Zero gravity', p: 0, need: 'daily' }];
 /* Emotes: how the prisoner stands t seconds into a victory. arms: both, or right and left; spark: coloured lights around. */
 const EMOTES = {
   'Wave': t => ({ arms: [2.6 + .45 * Math.sin(t * 11), .12] }), 'Twirl': t => ({ a: t * 9, arms: 1.5 }), 'Jump for joy': t => ({ h: Math.abs(Math.sin(t * 6)) * 13, arms: 2.7 }),
   'Party dance': t => ({ a: .6 * Math.sin(t * 7), crouch: .35 + .35 * Math.sin(t * 14), arms: [2 + Math.sin(t * 7), 2 - Math.sin(t * 7)] }),
   'Robot dance': t => { const q = Math.floor(t * 4) % 4; return { a: [-.6, 0, .6, 0][q], arms: [[1.6, .05], [1.6, 1.6], [.05, 1.6], [2.9, 2.9]][q], crouch: q % 2 * .4 }; },
   'Star power': t => ({ h: 9 + 3 * Math.sin(t * 4), a: t * 2.5, arms: 1.9, spark: 1 }), 'Peekaboo': t => ({ h: -31 * Math.max(0, Math.sin(t * 3.4)), arms: 2.6 }),
-  'Moonwalk': t => ({ a: Math.PI / 2, gait: -t * 8, go: 1, back: 14 * Math.sin(t * 2.2) }), 'Fireworks': t => ({ arms: 2.7, h: Math.abs(Math.sin(t * 5)) * 5, spark: 2 }) };
+  'Moonwalk': t => ({ a: Math.PI / 2, gait: -t * 8, go: 1, back: 14 * Math.sin(t * 2.2) }), 'Zero gravity': t => ({ h: 11 + 4 * Math.sin(t * 2), a: t * 1.3, arms: [1.9 + .4 * Math.sin(t * 3), 1.3 - .4 * Math.sin(t * 3)], crouch: .45 + .25 * Math.sin(t * 2.4) }), 'Fireworks': t => ({ arms: 2.7, h: Math.abs(Math.sin(t * 5)) * 5, spark: 2 }) };
 const emoteNow = () => phase === 'won' && !duo && !demo ? EMOTES[look('emote').n](calm ? .6 : phaseT) : null;
 const SHELVES = [['hero', 'You'], ['guard', 'Guards'], ['drone', 'Drones'], ['radio', 'Radios'], ['grenade', 'Grenades'], ['floor', 'Maps'], ['emote', 'Emotes']];
 let closet = null;                               // { own: { hero: [0, 2] }, on: { hero: 2 } }
@@ -3272,7 +3335,7 @@ function openCloset(worn) {                      // at the start, and whenever s
   if (account && worn !== undefined) { if (send || worn === null && c) keepCloset(); else store.set(closetName(), closet); }
 }
 /* Achievements: each unlocks one thing that cannot be bought. Owning it is how the account remembers. */
-const FEATS = [['silent', 'Finish a level without one loud step'], ['under', 'Hide in a hatch while a guard walks over you'], ['beast', 'Wake a blind hunter and still escape'], ['perfect', 'Three stars on each of levels 1 to 10'], ['fifty', 'Finish 50 levels']];
+const FEATS = [['silent', 'Finish a level without one loud step'], ['under', 'Hide in a hatch while a guard walks over you'], ['beast', 'Wake a blind hunter and still escape'], ['perfect', 'Three stars on each of levels 1 to 10'], ['fifty', 'Finish 50 levels'], ['daily', 'Finish a daily challenge']];
 const featKey = () => 'feats' + (account ? '.' + account.toLowerCase() : ''), prize = id => { for (const [k] of SHELVES) { const i = SHOP[k].findIndex(q => q.need === id); if (i >= 0) return [k, i]; } };
 const hasFeat = id => { const [k, i] = prize(id); return (store.get(featKey()) || []).includes(id) || !gifted() && closet.own[k].includes(i); };
 function award(id) {
@@ -3331,7 +3394,7 @@ function openShop(mine = false) {
 function closeShop() { if (shopFrom === 'pause') { pauseWords(); show('pause'); } else if (shopFrom === 'title') toTitle(); else toHome(); }
 function drawShop() {
   $('shoph').textContent = tl(locker ? 'Settings' : 'Shop'); $('prefs').hidden = !locker; $('swap').hidden = shopFrom === 'pause'; $('swap').textContent = tl(locker ? '★ Shop' : 'Settings');
-  $('turn').value = turnSpeed; $('turnn').textContent = turnSpeed + '%'; for (const b of $('langset').children) b.setAttribute('aria-pressed', b.dataset.l === (lang || 'en'));
+  drawGhosting(); $('turn').value = turnSpeed; $('turnn').textContent = turnSpeed + '%'; for (const b of $('langset').children) b.setAttribute('aria-pressed', b.dataset.l === (lang || 'en'));
   if (locker) $('purse').textContent = tl('Your cosmetics'); else $('purse').innerHTML = `<b>\u2605 ${purse()}</b> ${tl('to spend')}`;
   $('stabs').innerHTML = SHELVES.map(([k, n]) => `<button data-k="${k}" aria-pressed="${k === shelf}">${tl(n)}</button>`).join('');
   const was = document.activeElement?.dataset?.i;
@@ -3375,11 +3438,18 @@ function paintGoods(b) {
 openCloset();
 $('shelf').onclick = e => { const b = e.target.closest('button'); if (b) tapItem(+b.dataset.i); };
 $('stabs').onclick = e => { const b = e.target.closest('button'); if (b) { shelf = b.dataset.k; asked = -1; $('shopn').textContent = ''; drawShop(); $('stabs').querySelector('[aria-pressed=true]').focus(); } };
-for (const b of document.querySelectorAll('.toshop')) b.onclick = () => openShop();
-for (const b of document.querySelectorAll('.toset')) b.onclick = () => openShop(b.id !== 'swap' || !locker);
+for (const b of document.querySelectorAll('.toshop:not(#ghosting)')) b.onclick = () => openShop();
+for (const b of document.querySelectorAll('.toset:not(#share)')) b.onclick = () => openShop(b.id !== 'swap' || !locker);
 $('turn').oninput = e => { turnSpeed = +e.target.value; store.set('turn', turnSpeed); $('turnn').textContent = turnSpeed + '%'; };
 $('langset').onclick = e => { const b = e.target.closest('button'); if (b) { setLang(b.dataset.l); $('shopn').textContent = ''; drawShop(); if (phase === 'play' && !duo) { nameLevel(); kit(); } } };
 $('shopback').onclick = closeShop;
+$('share').onclick = async () => {
+  const link = location.href.split(/[?#]/)[0] + packGhost();
+  try { if (isTouch() && navigator.share) await navigator.share({ url: link }); else { await navigator.clipboard.writeText(link); $('share').textContent = tl('Link copied. Send it to a friend.'); } } catch (e) { if (e.name !== 'AbortError') $('share').textContent = tl('Could not copy the link.'); }
+};
+const drawGhosting = () => { $('ghosting').textContent = tl(ghosting ? 'On' : 'Off'); $('ghosting').setAttribute('aria-pressed', ghosting); };
+$('ghosting').onclick = () => { ghosting = !ghosting; store.set('ghosting', ghosting); drawGhosting(); };
+$('today').onclick = () => { rival = null; begin(DAILY); };
 let featFrom = 'home'; for (const b of document.querySelectorAll('.tofeats')) b.onclick = () => { featFrom = $('title').hidden ? 'home' : 'title'; openFeats(); }; $('featback').onclick = () => featFrom === 'home' ? toHome() : toTitle();
 
 /* ───────── Title: the name is a wall, lit by a passing guard ───────── */
@@ -3674,7 +3744,7 @@ function duoResults() {
   $('endh').textContent = $('alert').textContent;
   $('goals').innerHTML = (team ? [tl('Time {0}', clock(time)) + (old ? tl(', best {0}', clock(Math.min(old, time))) : ''), player.downs + mate.downs ? tl(player.downs + mate.downs > 1 ? 'Caught {0} times' : 'Caught {0} time', player.downs + mate.downs) : tl('Nobody was caught')]
     : [tl('Time {0}', clock(time)), crew().map((p, i) => (i && lang !== 'de' ? nameOf(p).toLowerCase() : nameOf(p)) + ' ' + tally[p.slot]).join(', ') + (tally.reduce((a, b) => a + b) > 1 ? tl(' after {0} races', tally.reduce((a, b) => a + b)) : '')]).map(t => `<li class="got">${t}</li>`).join('');
-  $('ends').hidden = $('rank').hidden = true; $('goals').hidden = false;
+  $('ends').hidden = $('rank').hidden = $('share').hidden = true; $('goals').hidden = false;
   if (net?.random) net.nextAt = performance.now() + 8000;
   $('saved').textContent = net?.random ? tl('The next race starts in a few seconds.') : guest ? tl('The host picks what comes next.') : '';
   $('next').hidden = guest || duo.k === DUO[duo.mode].length; $('next').textContent = tl(team ? 'Next level' : 'Next race');
@@ -3983,7 +4053,10 @@ resize(); toHome();
 // a new player starts in the tutorial: nothing saved here, not logged in, and never finished or skipped it
 const newcomer = !store.get('tutored') && !store.get('reached') && !totalStars() && !token;
 const invite = (new URLSearchParams(location.search).get('room') || '').toUpperCase();
+const dared = readGhost(location.hash);
+addEventListener('hashchange', () => { const g = readGhost(location.hash); if (g && !duo && !net) { history.replaceState(null, '', location.pathname + location.search); raceGhost(g); } });
 function enter() {                              // an invitation first, then the tutorial for someone new
+  if (dared) { history.replaceState(null, '', location.pathname); store.set('tutored', true); return raceGhost(dared); }
   if (/^[A-Z0-9]{5}$/.test(invite)) { history.replaceState(null, '', location.pathname); multi.where = 'online'; openMulti(); openRoom(invite); } else if (newcomer && !account) begin(-1); else toHome();
 }
 if (lang) enter(); else askLang(enter);         // the language comes before everything else

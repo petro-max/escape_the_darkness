@@ -1,7 +1,7 @@
 -- Escape the Darkness: accounts, progress and leaderboard for Supabase.
 -- Run once: Supabase dashboard > SQL Editor > paste all of this > Run. Running it again is safe and deletes nothing.
 --
--- The tables sit in their own schema, "game", which the internet cannot reach. The game may only call the six
+-- The tables sit in their own schema, "game", which the internet cannot reach. The game may only call the seven
 -- game_... functions at the end, and each of them checks what it is given. That is why they are "security definer".
 
 create extension if not exists pgcrypto with schema extensions;
@@ -40,6 +40,14 @@ create table if not exists game.login_tries (           -- slows down password g
   tries int not null,
   until timestamptz not null
 );
+create table if not exists game.daily (                 -- the daily challenge: each player's fastest escape per day, days counted from 1970
+  player_id bigint not null references game.players on delete cascade,
+  day int not null,
+  seconds double precision not null check (seconds between 3 and 36000),
+  primary key (player_id, day)
+);
+create index if not exists daily_by_day on game.daily (day, seconds);
+alter table game.daily enable row level security;
 alter table game.players enable row level security;     -- no policies: closed even if someone exposes the schema
 alter table game.results enable row level security;
 alter table game.sessions enable row level security;
@@ -172,6 +180,29 @@ begin
   return v_out;
 end $$;
 
+-- The daily challenge: with a time it is saved first, for today or yesterday only. Gives back that day's list.
+create or replace function public.game_daily(p_token text default null, p_day int default null, p_seconds double precision default null)
+returns jsonb language plpgsql security definer set search_path = '' as $$
+declare v_me bigint := game.who(p_token); v_today int := floor(extract(epoch from now()) / 86400); v_out jsonb;
+begin
+  if p_day is null or p_day not between 20000 and v_today + 1 then return game.refuse(400, 'There is no such day.'); end if;
+  if p_seconds is not null then
+    if v_me is null then return game.refuse(401, 'You are logged out.'); end if;
+    if p_day < v_today - 1 or not p_seconds between 3 and 36000 then return game.refuse(400, 'This time cannot be saved.'); end if;
+    insert into game.daily as d values (v_me, p_day, p_seconds) on conflict (player_id, day) do update set seconds = least(d.seconds, excluded.seconds);
+  end if;
+  with ranked as (
+    select p.id, p.name, d.seconds, count(*) over () as total, row_number() over (order by d.seconds, lower(p.name)) as rank
+    from game.daily d join game.players p on p.id = d.player_id where d.day = p_day
+  ), rows as (
+    select rank, total, id, jsonb_build_object('rank', rank, 'name', name, 'time', seconds) || case when id = v_me then '{"you": true}'::jsonb else '{}' end as line from ranked where rank <= 20 or id = v_me
+  )
+  select jsonb_build_object('total', coalesce(max(total), 0), 'rows', coalesce(jsonb_agg(line order by rank) filter (where rank <= 20), '[]'), 'you', (select line from rows where id = v_me)) into v_out from rows;
+  return v_out;
+end $$;
+
+revoke execute on function public.game_daily from public;
+grant execute on function public.game_daily to anon, authenticated;
 revoke execute on function public.game_signup, public.game_login, public.game_logout, public.game_me, public.game_progress, public.game_leaderboard from public;
 grant execute on function public.game_signup, public.game_login, public.game_logout, public.game_me, public.game_progress, public.game_leaderboard to anon, authenticated;
 notify pgrst, 'reload schema';                          -- lets the game see the functions right away

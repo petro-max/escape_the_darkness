@@ -1,6 +1,7 @@
 // The player database: one SQLite file, data/players.db. SQLite is built into Node, nothing to install.
 //   players   one row per account, with what it owns and wears from the shop. Passwords are never stored, only a salted scrypt hash.
 //   results   one row per player and level: most stars and fastest time.
+//   daily     the daily challenge: one row per player and day, days counted from 1970.
 //   sessions  who is logged in. Only a hash of the browser's cookie is kept.
 import { DatabaseSync } from 'node:sqlite';
 import { existsSync, mkdirSync, readFileSync, renameSync } from 'node:fs';
@@ -31,6 +32,12 @@ export function openDatabase(dir, levels) {
       token_hash TEXT PRIMARY KEY,
       player_id INTEGER NOT NULL REFERENCES players(id) ON DELETE CASCADE,
       expires INTEGER NOT NULL
+    ) STRICT, WITHOUT ROWID;
+    CREATE TABLE IF NOT EXISTS daily (
+      player_id INTEGER NOT NULL REFERENCES players(id) ON DELETE CASCADE,
+      day INTEGER NOT NULL,
+      seconds REAL NOT NULL CHECK (seconds > 0),
+      PRIMARY KEY (player_id, day)
     ) STRICT, WITHOUT ROWID;`);
   if (!db.prepare('PRAGMA table_info(players)').all().some(c => c.name === 'closet')) db.exec('ALTER TABLE players ADD COLUMN closet TEXT');
 
@@ -45,6 +52,7 @@ export function openDatabase(dir, levels) {
     save: db.prepare(`INSERT INTO results (player_id, level, stars, seconds) VALUES (?, ?, ?, ?) ON CONFLICT DO UPDATE SET
       stars = max(coalesce(stars, excluded.stars), coalesce(excluded.stars, stars)),
       seconds = min(coalesce(seconds, excluded.seconds), coalesce(excluded.seconds, seconds))`),
+    saveDay: db.prepare('INSERT INTO daily (player_id, day, seconds) VALUES (?, ?, ?) ON CONFLICT DO UPDATE SET seconds = min(seconds, excluded.seconds)'),
     session: db.prepare('SELECT p.id, p.name FROM sessions s JOIN players p ON p.id = s.player_id WHERE s.token_hash = ? AND s.expires > ?'),
     addSession: db.prepare('INSERT INTO sessions (token_hash, player_id, expires) VALUES (?, ?, ?)'),
     endSession: db.prepare('DELETE FROM sessions WHERE token_hash = ?'),
@@ -58,6 +66,8 @@ export function openDatabase(dir, levels) {
     FROM results r JOIN players p ON p.id = r.player_id WHERE r.stars IS NOT NULL GROUP BY p.id`);
   const oneLevel = ranked(`SELECT row_number() OVER (ORDER BY r.seconds, p.name) AS rank, p.id, p.name, r.stars, r.seconds AS time
     FROM results r JOIN players p ON p.id = r.player_id WHERE r.level = $level AND r.stars IS NOT NULL AND r.seconds IS NOT NULL`);
+
+  const oneDay = ranked(`SELECT row_number() OVER (ORDER BY d.seconds, p.name) AS rank, p.id, p.name, d.seconds AS time FROM daily d JOIN players p ON p.id = d.player_id WHERE d.day = $level`);
 
   const together = work => {                    // all of it is saved, or none of it
     db.exec('BEGIN IMMEDIATE');
@@ -80,6 +90,10 @@ export function openDatabase(dir, levels) {
       q.wear.run(JSON.stringify(out), id);
     }
   };
+  const listed = (found, me, shown) => {
+    const all = found.map(({ id, total, ...r }) => ({ total, row: { ...r, ...(id === me && { you: true }) } }));
+    return { total: all[0]?.total || 0, rows: all.map(a => a.row).filter(r => r.rank <= shown), you: all.find(a => a.row.you)?.row || null };
+  };
   const self = {
     find: name => q.find.get(name),
     progress(id) {
@@ -99,10 +113,10 @@ export function openDatabase(dir, levels) {
     }),
     whoHas: token => q.session.get(token, Date.now()),
     logOut: token => q.endSession.run(token),
+    saveDay: (id, day, seconds) => q.saveDay.run(id, day, seconds),
+    dayBoard: (day, me, shown) => listed(oneDay.all({ $level: day, $me: me ?? -1, $shown: shown }), me, shown),
     board(level, me, shown) {                   // only names and results; the asking player's own place is always included
-      const all = (level ? oneLevel.all({ $level: level, $me: me ?? -1, $shown: shown }) : overall.all({ $me: me ?? -1, $shown: shown }))
-        .map(({ id, total, ...r }) => ({ total, row: { ...r, ...(id === me && { you: true }) } }));
-      return { total: all[0]?.total || 0, rows: all.map(a => a.row).filter(r => r.rank <= shown), you: all.find(a => a.row.you)?.row || null };
+      return listed(level ? oneLevel.all({ $level: level, $me: me ?? -1, $shown: shown }) : overall.all({ $me: me ?? -1, $shown: shown }), me, shown);
     },
     close: () => db.close()
   };
