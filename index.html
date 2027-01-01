@@ -146,6 +146,8 @@ h2{margin:0 0 8px;font-size:clamp(34px,6vw,48px);line-height:1.05;font-weight:60
 #duohud p{margin:0;display:flex;gap:14px;align-items:center;line-height:1.5}#duohud b{min-width:3em}#duohud .bar2{width:80px;height:6px;border-radius:3px;background:#2a2721;overflow:hidden}#duohud i{display:block;height:100%;transform-origin:0 50%;transform:scaleX(0);background:#e9e4da}
 #duohud.two{right:max(18px,env(safe-area-inset-right));display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 20px}
 #duohud.net{left:auto;right:max(14px,env(safe-area-inset-right))}#duohud.net p{gap:6px}#duohud.net b+b{margin-left:8px}#duohud.net b{min-width:0}.touch #duohud .nm{display:none}
+#langs{justify-content:safe center;background:#000c;overflow-y:auto}#langs h2{font-size:clamp(22px,3.6vw,34px);line-height:1.35}#langs h2 span{display:block}#langp{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-top:clamp(14px,4vh,36px)}#langp button{font:inherit;font-size:22px;font-weight:600;min-height:60px;min-width:170px;padding:0 26px;border-radius:30px;border:1.5px solid #8a6200;background:#000c;color:#ffc34a;cursor:pointer}#langp button:hover,#langp .now{border-color:#ffb000;background:#1c1300}
+#langb{align-self:center;flex:none;font:inherit;min-height:40px;padding:0 20px;margin-top:clamp(8px,2.4vh,22px);border-radius:20px;border:1.5px solid #3f6d7d;background:#000b;color:#a9dcef;cursor:pointer}#langb:hover{border-color:#a9dcef}
 #home{text-shadow:0 0 4px #000,0 0 10px #000;overflow-y:auto;scrollbar-width:none}#home>*{flex:none}
 #modes{display:flex;flex-wrap:wrap;justify-content:center;gap:16px;margin-top:clamp(18px,7vh,64px);width:min(100%,600px)}#modes button{flex:1 1 240px;font:inherit;padding:clamp(14px,3.4vh,30px) 16px;border-radius:18px;border:1.5px solid #8a6200;background:#000c;color:#c9c2b5;cursor:pointer}#modes b{display:block;font-size:clamp(22px,3.4vw,28px);line-height:1.3;color:#ffc34a}#modes button:hover,#modes button:focus-visible{border-color:#ffb000;background:#1c1300}
 #tohome{align-self:center;flex:none;font:inherit;min-height:40px;padding:0 20px;margin-top:clamp(4px,.8vh,12px);border-radius:20px;border:1.5px solid #8a6200;background:#000b;color:#ffc34a;cursor:pointer}#tohome:hover{border-color:#ffc34a}
@@ -236,10 +238,15 @@ body.lesson.touch #hint{top:calc(max(8px,env(safe-area-inset-top)) + 86px)}
 <p id="hint" style="opacity:0"></p>
 <p id="alert" role="status" hidden></p>
 
+<section class="screen" id="langs" hidden>
+  <h2><span lang="en">Choose your language</span><span lang="de">Wähle deine Sprache</span><span lang="fr">Choisis ta langue</span></h2>
+  <div id="langp"><button data-l="en" lang="en">English</button><button data-l="de" lang="de">Deutsch</button><button data-l="fr" lang="fr">Français</button></div>
+</section>
+
 <section class="screen" id="home" hidden>
   <p class="tag">PRISON BREAKOUT — MOVE IN THE SHADOWS</p>
   <div id="modes"><button id="tosingle"><b>Single player</b>Escape on your own</button><button id="tomulti"><b>Multiplayer</b>Race or team up with friends</button></div>
-  <div class="side"><button class="toshop">★ Shop</button><button class="view3">View: 3D</button></div>
+  <div class="side"><button class="toshop">★ Shop</button><button class="view3">View: 3D</button><button id="langb">Language: English</button></div>
 </section>
 
 <section class="screen" id="shop" hidden>
@@ -258,8 +265,8 @@ body.lesson.touch #hint{top:calc(max(8px,env(safe-area-inset-top)) + 86px)}
   <div class="bar"><div id="pager"><button id="back" aria-label="Earlier levels">‹</button><h2><span class="wide">Levels </span><b id="range"></b></h2><button id="fore" aria-label="Later levels">›</button></div><span id="total"></span><button id="who" hidden></button><button class="full" aria-label="Full screen"><svg viewBox="0 0 24 24"><path class="grow" d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/><path class="shrink" d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5"/></svg></button></div>
   <div id="grid"></div>
   <div id="extras"><div id="lessons"><span>Tutorial</span><button data-n="-1">1 Sneak</button><button data-n="-2">2 Listen</button><button data-n="-3">3 Throw</button></div><button id="boardb" hidden>Leaderboard</button></div>
-  <p class="how keys" style="max-width:none"><b>WASD</b> or <b>arrows</b> to move, <b>Shift</b> to sneak, <b>E</b> or <b>right Ctrl</b> then <b>click</b> to throw a grenade.</p>
-  <p class="how drag" id="howto"><b>Stick</b> to move, tap <b>Sneak</b> to be silent. Drag the <b>grenade</b> to throw. <b>Pinch</b> to zoom.</p>
+  <p class="how keys" style="max-width:none" data-t><b>WASD</b> or <b>arrows</b> to move, <b>Shift</b> to sneak, <b>E</b> or <b>right Ctrl</b> then <b>click</b> to throw a grenade.</p>
+  <p class="how drag" id="howto" data-t><b>Stick</b> to move, tap <b>Sneak</b> to be silent. Drag the <b>grenade</b> to throw. <b>Pinch</b> to zoom.</p>
 </main>
 
 <section class="screen" id="multi" hidden>
@@ -267,7 +274,7 @@ body.lesson.touch #hint{top:calc(max(8px,env(safe-area-inset-top)) + 86px)}
   <div class="pair"><button id="mrace">Race</button><button id="mteam">Team</button></div>
   <p id="mwhat"></p>
   <div class="pair" id="mhow"><button id="msame">Same device</button><button id="monline">Online</button></div>
-  <div id="mkeys"><span><b>White</b>: <b>WASD</b> to move, left <b>Shift</b> to sneak, <b>E</b> to throw ahead</span><span><b class="pink">Pink</b>: <b>arrows</b> to move, right <b>Shift</b> to sneak, <b>Enter</b> to throw ahead</span></div>
+  <div id="mkeys"><span data-t><b>White</b>: <b>WASD</b> to move, left <b>Shift</b> to sneak, <b>E</b> to throw ahead</span><span data-t><b class="pink">Pink</b>: <b>arrows</b> to move, right <b>Shift</b> to sneak, <b>Enter</b> to throw ahead</span></div>
   <div id="mroom"><button id="mrandom" class="act main">Play a random opponent</button><div id="mstart"><span>or with up to three friends</span><button id="mcreate" class="act">Create a private room</button></div>
     <form id="mcode"><label class="sr" for="mcodein">Room code</label><input id="mcodein" maxlength="8" placeholder="CODE" autocomplete="off" autocapitalize="characters" spellcheck="false"><button class="act" type="submit">Join</button></form>
     <div id="mopen"><span id="mroomcode"></span><button id="mlink" class="act">Copy link</button><button id="mleave" class="act">Leave room</button></div>
@@ -281,7 +288,7 @@ body.lesson.touch #hint{top:calc(max(8px,env(safe-area-inset-top)) + 86px)}
   <h2>Paused</h2>
   <div class="row"><button id="resume">Resume</button><button id="again">Restart level</button><button id="quit">All levels</button></div>
   <button class="view3">View: 3D</button>
-  <p class="how keys"><b>Esc</b> pause, <b>R</b> restart, <b>M</b> sound, <b>V</b> 2D or 3D, <b>mouse wheel</b> zoom</p>
+  <p class="how keys" data-t><b>Esc</b> pause, <b>R</b> restart, <b>M</b> sound, <b>V</b> 2D or 3D, <b>mouse wheel</b> zoom</p>
 </section>
 
 <section class="screen" id="account" hidden>
@@ -319,6 +326,287 @@ body.lesson.touch #hint{top:calc(max(8px,env(safe-area-inset-top)) + 86px)}
 
 <script>
 'use strict';
+/* ───────── Languages ─────────
+   The English text is the key. One line each: English, German, French. {0} is filled in; {Walk}, {Sneak} and {Throw} become
+   the right instruction for the device. WASD and M are shown as the letters on the player's own keyboard. */
+const LANGS = { en: 'English', de: 'Deutsch', fr: 'Français' };
+const WORDS = { de: {}, fr: {} };
+for (const [en, de, fr] of [
+  // menus
+  ['PRISON BREAKOUT — MOVE IN THE SHADOWS', 'GEFÄNGNISAUSBRUCH — BLEIB IM SCHATTEN', 'ÉVASION DE PRISON — RESTE DANS L’OMBRE'],
+  ['Language: {0}', 'Sprache: {0}', 'Langue : {0}'],
+  ['Single player', 'Einzelspieler', 'Un joueur'],
+  ['Escape on your own', 'Entkomme allein', 'Évade-toi en solo'],
+  ['Multiplayer', 'Mehrspieler', 'Multijoueur'],
+  ['Race or team up with friends', 'Um die Wette oder im Team mit Freunden', 'Course ou équipe avec des amis'],
+  ['★ Shop', '★ Laden', '★ Boutique'],
+  ['Shop', 'Laden', 'Boutique'],
+  ['View: 3D', 'Ansicht: 3D', 'Vue : 3D'],
+  ['View: 2D', 'Ansicht: 2D', 'Vue : 2D'],
+  ['Back', 'Zurück', 'Retour'],
+  ['‹ Back', '‹ Zurück', '‹ Retour'],
+  ['Levels', 'Level', 'Niveaux'],
+  ['Earlier levels', 'Frühere Level', 'Niveaux précédents'],
+  ['Later levels', 'Spätere Level', 'Niveaux suivants'],
+  ['Tutorial', 'Tutorial', 'Tutoriel'],
+  ['1 Sneak', '1 Schleichen', '1 Furtif'],
+  ['2 Listen', '2 Horchen', '2 Écouter'],
+  ['3 Throw', '3 Werfen', '3 Lancer'],
+  ['Leaderboard', 'Bestenliste', 'Classement'],
+  ['<b>WASD</b> or <b>arrows</b> to move, <b>Shift</b> to sneak, <b>E</b> or <b>right Ctrl</b> then <b>click</b> to throw a grenade.', '<b>WASD</b> oder <b>Pfeiltasten</b> zum Laufen, <b>Shift</b> zum Schleichen, <b>E</b> oder <b>Strg rechts</b> und dann <b>Klick</b>, um eine Granate zu werfen.', '<b>WASD</b> ou <b>flèches</b> pour marcher, <b>Maj</b> pour avancer sans bruit, <b>E</b> ou <b>Ctrl droite</b> puis <b>clic</b> pour lancer une grenade.'],
+  ['<b>Stick</b> to move, tap <b>Sneak</b> to be silent. Drag the <b>grenade</b> to throw. <b>Pinch</b> to zoom.', '<b>Stick</b> zum Laufen, <b>Leise</b> antippen zum Schleichen. Zieh die <b>Granate</b> zum Werfen. Mit <b>zwei Fingern</b> zoomen.', '<b>Stick</b> pour marcher, touche <b>Furtif</b> pour ne pas faire de bruit. Fais glisser la <b>grenade</b> pour la lancer. <b>Pince</b> pour zoomer.'],
+  ['<b>Esc</b> pause, <b>R</b> restart, <b>M</b> sound, <b>V</b> 2D or 3D, <b>mouse wheel</b> zoom', '<b>Esc</b> Pause, <b>R</b> Neustart, <b>M</b> Ton, <b>V</b> 2D oder 3D, <b>Mausrad</b> Zoom', '<b>Échap</b> pause, <b>R</b> recommencer, <b>M</b> son, <b>V</b> 2D ou 3D, <b>molette</b> zoom'],
+  ['Pause', 'Pause', 'Pause'],
+  ['Full screen', 'Vollbild', 'Plein écran'],
+  ['Toggle sound', 'Ton an oder aus', 'Activer ou couper le son'],
+  ['Throw grenade', 'Granate werfen', 'Lancer une grenade'],
+  ['Panic', 'Panik', 'Panique'],
+  ['Sneak', 'Leise', 'Furtif'],
+  ['How it\'s done', 'So geht’s', 'Comment faire'],
+  ['Skip tutorial', 'Tutorial überspringen', 'Passer le tutoriel'],
+  ['Shift', 'Shift', 'Maj'],
+  ['Ctrl', 'Strg', 'Ctrl'],
+  ['Paused', 'Pause', 'Pause'],
+  ['Resume', 'Weiter', 'Reprendre'],
+  ['Restart level', 'Level neu starten', 'Recommencer le niveau'],
+  ['Restart race', 'Rennen neu starten', 'Recommencer la course'],
+  ['All levels', 'Alle Level', 'Tous les niveaux'],
+  ['Leave', 'Verlassen', 'Quitter'],
+  ['Next level', 'Nächstes Level', 'Niveau suivant'],
+  ['Next race', 'Nächstes Rennen', 'Course suivante'],
+  ['Play again', 'Nochmal spielen', 'Rejouer'],
+  ['Level {0}', 'Level {0}', 'Niveau {0}'],
+  ['Tutorial {0}', 'Tutorial {0}', 'Tutoriel {0}'],
+  ['Wing {0}: {1}', 'Trakt {0}: {1}', 'Aile {0} : {1}'],
+  ['Level {0}, {1} of 3 stars', 'Level {0}, {1} von 3 Sternen', 'Niveau {0}, {1} étoiles sur 3'],
+  ['Level {0}, locked', 'Level {0}, gesperrt', 'Niveau {0}, verrouillé'],
+  ['of', 'von', 'sur'],
+  ['For full screen on iPhone: tap Share, then Add to Home Screen, and open the game from there.', 'Vollbild auf dem iPhone: Tippe auf Teilen, dann auf „Zum Home-Bildschirm“, und öffne das Spiel von dort.', 'Plein écran sur iPhone : touche Partager, puis « Sur l’écran d’accueil », et ouvre le jeu de là.'],
+  ['This browser does not allow full screen here.', 'Dieser Browser erlaubt hier kein Vollbild.', 'Ce navigateur ne permet pas le plein écran ici.'],
+  // accounts and leaderboard
+  ['Username', 'Benutzername', 'Nom d’utilisateur'],
+  ['Password', 'Passwort', 'Mot de passe'],
+  ['Log in', 'Anmelden', 'Se connecter'],
+  ['Log out', 'Abmelden', 'Se déconnecter'],
+  ['Sign up', 'Registrieren', 'S’inscrire'],
+  ['Sign up to join', 'Registrieren und mitmachen', 'S’inscrire pour participer'],
+  ['Sign up for the leaderboard', 'Für die Bestenliste registrieren', 'S’inscrire au classement'],
+  ['Sign up instead', 'Lieber registrieren', 'Plutôt s’inscrire'],
+  ['Create account', 'Konto erstellen', 'Créer un compte'],
+  ['I have an account', 'Ich habe ein Konto', 'J’ai déjà un compte'],
+  ['Play without an account', 'Ohne Konto spielen', 'Jouer sans compte'],
+  ['Some progress has not reached the server yet.', 'Ein Teil deines Fortschritts ist noch nicht beim Server angekommen.', 'Une partie de ta progression n’est pas encore arrivée au serveur.'],
+  ['Your progress is saved to this account.', 'Dein Fortschritt wird in diesem Konto gespeichert.', 'Ta progression est enregistrée dans ce compte.'],
+  ['Optional, and no email needed. It saves your progress, and shows your username, stars and times on the leaderboard.', 'Freiwillig und ohne E-Mail. Speichert deinen Fortschritt und zeigt deinen Benutzernamen, deine Sterne und Zeiten in der Bestenliste.', 'Facultatif, et sans e-mail. Ta progression est enregistrée, et ton nom, tes étoiles et tes temps apparaissent dans le classement.'],
+  ['Log in to save your progress and to be on the leaderboard.', 'Melde dich an, um deinen Fortschritt zu speichern und in der Bestenliste zu stehen.', 'Connecte-toi pour enregistrer ta progression et figurer au classement.'],
+  ['At least 8 characters. It cannot be recovered if you forget it.', 'Mindestens 8 Zeichen. Wenn du es vergisst, kann es nicht wiederhergestellt werden.', 'Au moins 8 caractères. Impossible de le récupérer si tu l’oublies.'],
+  ['Move my {0} guest star into this account', 'Meinen {0} Gast-Stern in dieses Konto übernehmen', 'Transférer mon étoile d’invité ({0}) vers ce compte'],
+  ['Move my {0} guest stars into this account', 'Meine {0} Gast-Sterne in dieses Konto übernehmen', 'Transférer mes {0} étoiles d’invité vers ce compte'],
+  ['You were logged out. Log in again to save this.', 'Du wurdest abgemeldet. Melde dich wieder an, um das zu speichern.', 'Tu as été déconnecté. Reconnecte-toi pour enregistrer ceci.'],
+  ['Not saved to your account yet. It will be sent when the server is back.', 'Noch nicht in deinem Konto gespeichert. Es wird gesendet, sobald der Server wieder da ist.', 'Pas encore enregistré dans ton compte. Ce sera envoyé quand le serveur sera de retour.'],
+  ['No answer from the player database. Check your internet connection.', 'Keine Antwort von der Spielerdatenbank. Prüfe deine Internetverbindung.', 'Pas de réponse de la base de joueurs. Vérifie ta connexion internet.'],
+  ['The player database had a problem. Try again later.', 'Die Spielerdatenbank hatte ein Problem. Versuch es später noch einmal.', 'La base de joueurs a eu un problème. Réessaie plus tard.'],
+  ['The server is not answering. Is it still running?', 'Der Server antwortet nicht. Läuft er noch?', 'Le serveur ne répond pas. Est-il toujours en marche ?'],
+  ['The server had a problem. Try again.', 'Der Server hatte ein Problem. Versuch es noch einmal.', 'Le serveur a eu un problème. Réessaie.'],
+  ['Use 3 to 20 letters, numbers, - or _ for the username.', 'Nimm für den Benutzernamen 3 bis 20 Buchstaben, Zahlen, - oder _.', 'Pour le nom, utilise 3 à 20 lettres, chiffres, - ou _.'],
+  ['Use a password of at least 8 characters.', 'Nimm ein Passwort mit mindestens 8 Zeichen.', 'Choisis un mot de passe d’au moins 8 caractères.'],
+  ['Too much data.', 'Zu viele Daten.', 'Trop de données.'],
+  ['That username is taken.', 'Dieser Benutzername ist vergeben.', 'Ce nom d’utilisateur est déjà pris.'],
+  ['Wrong username or password.', 'Falscher Benutzername oder falsches Passwort.', 'Nom d’utilisateur ou mot de passe incorrect.'],
+  ['Too many wrong passwords. Try again in 15 minutes.', 'Zu viele falsche Passwörter. Versuch es in 15 Minuten noch einmal.', 'Trop de mots de passe incorrects. Réessaie dans 15 minutes.'],
+  ['You are logged out.', 'Du bist abgemeldet.', 'Tu es déconnecté.'],
+  ['There is no such level.', 'Dieses Level gibt es nicht.', 'Ce niveau n’existe pas.'],
+  ['One level', 'Ein Level', 'Un niveau'],
+  ['Previous level', 'Voriges Level', 'Niveau précédent'],
+  ['Loading…', 'Lädt…', 'Chargement…'],
+  ['Nobody is on this list yet. Be the first.', 'Hier steht noch niemand. Sei die Nummer eins.', 'Il n’y a encore personne ici. Prends la première place.'],
+  ['Fastest escapes from this level.', 'Die schnellsten Ausbrüche aus diesem Level.', 'Les évasions les plus rapides de ce niveau.'],
+  ['Most level stars first, up to 3 for each level. Ties go to more levels, then less total time.', 'Die meisten Levelsterne zuerst, bis zu 3 pro Level. Bei Gleichstand zählen mehr Level, dann die kürzere Gesamtzeit.', 'Le plus d’étoiles d’abord, jusqu’à 3 par niveau. En cas d’égalité : plus de niveaux, puis le temps total le plus court.'],
+  ['Player', 'Spieler', 'Joueur'],
+  ['Stars', 'Sterne', 'Étoiles'],
+  ['Time', 'Zeit', 'Temps'],
+  ['(you)', '(du)', '(toi)'],
+  ['Want your {0} on the leaderboard? Pick a username and password. No email needed.', 'Soll deine Zeit {0} in die Bestenliste? Wähl einen Benutzernamen und ein Passwort. Ohne E-Mail.', 'Tu veux voir ton temps de {0} au classement ? Choisis un nom et un mot de passe. Sans e-mail.'],
+  ['Your best time is number {0} of {1} on this level.', 'Deine Bestzeit ist Platz {0} von {1} in diesem Level.', 'Ton meilleur temps est numéro {0} sur {1} à ce niveau.'],
+  // playing
+  ['{Walk}. Your steps light up the walls.', '{Walk}. Deine Schritte erhellen die Wände.', '{Walk}. Tes pas éclairent les murs.'],
+  ['{Sneak}. No sound, but no light either.', '{Sneak}. Kein Geräusch, aber auch kein Licht.', '{Sneak}. Aucun son, mais aucune lumière non plus.'],
+  ['A guard is ahead, and hears normal steps. Sneak past them.', 'Vor dir steht eine Wache, die normale Schritte hört. Schleich vorbei.', 'Un garde est devant toi et entend les pas normaux. Passe sans bruit.'],
+  ['Well done! Now take the blue key.', 'Gut gemacht! Nimm jetzt den blauen Schlüssel.', 'Bien joué ! Prends maintenant la clé bleue.'],
+  ['The door is open. Follow the light out!', 'Die Tür ist offen. Folge dem Licht nach draußen!', 'La porte est ouverte. Suis la lumière vers la sortie !'],
+  ['A radio crackles every 4 seconds and lights up the map. Wait and look.', 'Ein Radio knistert alle 4 Sekunden und erhellt die Karte. Warte und schau.', 'Une radio grésille toutes les 4 secondes et éclaire la carte. Attends et regarde.'],
+  ['A red laser blocks the way. Cross as soon as it switches off.', 'Ein roter Laser versperrt den Weg. Geh durch, sobald er ausgeht.', 'Un laser rouge bloque le passage. Traverse dès qu’il s’éteint.'],
+  ['The radio can hear you too. Sneak past it.', 'Das Radio hört dich auch. Schleich vorbei.', 'La radio t’entend aussi. Passe sans bruit.'],
+  ['Orange dashes are rotten floor. It cracks loudly, so sneak across.', 'Orange Striche sind morscher Boden. Er knackt laut, also schleich darüber.', 'Les tirets orange sont un sol pourri. Il craque fort, alors passe sans bruit.'],
+  ['Running fills your panic bar, standing still calms you. Now take the key.', 'Rennen füllt deine Panikleiste, Stillstehen beruhigt dich. Nimm jetzt den Schlüssel.', 'Courir remplit ta jauge de panique, rester immobile te calme. Prends la clé.'],
+  ['Follow the light out!', 'Folge dem Licht nach draußen!', 'Suis la lumière vers la sortie !'],
+  ['A guard blocks the next room. Go to the end of this corridor.', 'Eine Wache versperrt den nächsten Raum. Geh bis ans Ende dieses Gangs.', 'Un garde bloque la pièce suivante. Va au bout de ce couloir.'],
+  ['{Throw}. Aim at the blue circle: guards walk to noise.', '{Throw}. Ziele auf den blauen Kreis: Wachen gehen zum Lärm.', '{Throw}. Vise le cercle bleu : les gardes vont vers le bruit.'],
+  ['Wait until they reach the noise, then sneak past behind them.', 'Warte, bis die Wache beim Lärm ist, und schleich dann hinter ihr vorbei.', 'Attends que le garde arrive au bruit, puis passe derrière lui sans bruit.'],
+  ['You got past! Take the key.', 'Du bist vorbei! Nimm den Schlüssel.', 'Tu es passé ! Prends la clé.'],
+  ['Follow the light out. You are ready!', 'Folge dem Licht nach draußen. Du bist bereit!', 'Suis la lumière vers la sortie. Tu es prêt !'],
+  ['Push the stick to walk', 'Schieb den Stick, um zu laufen', 'Pousse le stick pour marcher'],
+  ['Walk with the arrow keys', 'Lauf mit den Pfeiltasten', 'Marche avec les flèches'],
+  ['Walk with WASD or the arrow keys', 'Lauf mit WASD oder den Pfeiltasten', 'Marche avec WASD ou les flèches'],
+  ['Tap Sneak to walk silently', 'Tippe auf Leise, um zu schleichen', 'Touche Furtif pour avancer sans bruit'],
+  ['Hold Shift to sneak silently', 'Halte Shift, um zu schleichen', 'Maintiens Maj pour avancer sans bruit'],
+  ['Drag the grenade to aim and let go to throw it', 'Zieh die Granate zum Zielen und lass los, um sie zu werfen', 'Fais glisser la grenade pour viser et lâche pour la lancer'],
+  ['Press {0}, aim with the mouse and click to throw a grenade', 'Drücke {0}, ziele und klicke, um eine Granate zu werfen', 'Appuie sur {0}, vise et clique pour lancer une grenade'],
+  ['right Ctrl', 'Strg rechts', 'Ctrl droite'],
+  ['Find the blue key: it opens a hidden door out. Guards hear normal steps. {Sneak}.', 'Finde den blauen Schlüssel: Er öffnet eine versteckte Tür nach draußen. Wachen hören normale Schritte. {Sneak}.', 'Trouve la clé bleue : elle ouvre une sortie cachée. Les gardes entendent les pas normaux. {Sneak}.'],
+  ['The radio lights everything every 4 seconds. {Sneak} when you are near it.', 'Das Radio erhellt alle 4 Sekunden alles. {Sneak}, wenn du in der Nähe bist.', 'La radio éclaire tout toutes les 4 secondes. {Sneak} quand tu es près d’elle.'],
+  ['Laser gates are invisible until a sound crosses them. Cross in the gap between two zaps.', 'Laserschranken sind unsichtbar, bis ein Geräusch sie trifft. Geh zwischen zwei Blitzen durch.', 'Les lasers sont invisibles tant qu’aucun son ne les traverse. Passe entre deux décharges.'],
+  ['One guard blocks the short way. {Throw} to draw them off, or find the long way round.', 'Eine Wache versperrt den kurzen Weg. {Throw} und sie wegzulocken, oder such den Umweg.', 'Un garde bloque le chemin court. {Throw} et l’attirer ailleurs, ou trouve le détour.'],
+  ['Running and guards fill your panic bar. When it is full, you gasp out loud. Stand still to calm down.', 'Rennen und Wachen füllen deine Panikleiste. Ist sie voll, keuchst du laut. Steh still, um dich zu beruhigen.', 'Courir et les gardes remplissent ta jauge de panique. Pleine, elle te fait haleter bruyamment. Reste immobile pour te calmer.'],
+  ['Orange dashed floor cracks under a normal step. {Sneak} across it.', 'Orange gestrichelter Boden knackt bei normalen Schritten. {Sneak}, wenn du darübergehst.', 'Le sol en tirets orange craque sous un pas normal. {Sneak} en le traversant.'],
+  ['Hunter drones chase any noise you make, at double speed. {Throw} to send one away.', 'Jagddrohnen folgen jedem Geräusch von dir, doppelt so schnell. {Throw} und eine wegzulocken.', 'Les drones chasseurs suivent chacun de tes bruits, deux fois plus vite. {Throw} et en éloigner un.'],
+  ['Two locks on the way out. Find both blue keys.', 'Zwei Schlösser vor dem Ausgang. Finde beide blauen Schlüssel.', 'Deux serrures avant la sortie. Trouve les deux clés bleues.'],
+  ['No radios up here. Your footsteps are your only light, and everyone can hear them.', 'Hier oben gibt es keine Radios. Deine Schritte sind dein einziges Licht, und alle können sie hören.', 'Pas de radio ici. Tes pas sont ta seule lumière, et tout le monde les entend.'],
+  ['Three keys now. Everything you have met is out here.', 'Jetzt sind es drei Schlüssel. Alles, was du kennst, lauert hier draußen.', 'Trois clés maintenant. Tout ce que tu as croisé t’attend ici.'],
+  ['You thought the wall was the end. The guards get faster from here.', 'Du dachtest, die Mauer sei das Ende. Ab hier werden die Wachen schneller.', 'Tu croyais que le mur était la fin. À partir d’ici, les gardes accélèrent.'],
+  ['Laser country. The gaps get shorter the deeper you go.', 'Laserland. Je tiefer du kommst, desto kürzer werden die Pausen.', 'Le pays des lasers. Plus tu descends, plus les pauses raccourcissent.'],
+  ['More drones. They only hunt what they hear.', 'Mehr Drohnen. Sie jagen nur, was sie hören.', 'Encore des drones. Ils ne chassent que ce qu’ils entendent.'],
+  ['No radios in this wing. {Sneak}, and listen.', 'Keine Radios in diesem Trakt. {Sneak}, und horche.', 'Pas de radio dans cette aile. {Sneak}, et écoute.'],
+  ['Half of this floor is rotten. {Sneak} over the orange dashes.', 'Der halbe Boden hier ist morsch. {Sneak}, wenn du über die orangen Striche gehst.', 'La moitié de ce sol est pourrie. {Sneak} sur les tirets orange.'],
+  ['Deep below the prison. More guards, more drones, shorter gaps, and a hundred levels to go.', 'Tief unter dem Gefängnis. Mehr Wachen, mehr Drohnen, kürzere Pausen und noch hundert Level.', 'Loin sous la prison. Plus de gardes, plus de drones, des pauses plus courtes, et encore cent niveaux.'],
+  ['Ten levels almost nobody should finish. No grenades, no radios, half a second between laser zaps. It can be done.', 'Zehn Level, die fast niemand schaffen sollte. Keine Granaten, keine Radios, eine halbe Sekunde zwischen den Lasern. Es geht.', 'Dix niveaux que presque personne ne devrait finir. Ni grenades, ni radios, une demi-seconde entre les lasers. C’est possible.'],
+  ['Wait and look around', 'Warte und schau dich um', 'Attends et regarde autour de toi'],
+  ['Wait for the laser to switch off', 'Warte, bis der Laser ausgeht', 'Attends que le laser s’éteigne'],
+  ['Wait until the guard gets there', 'Warte, bis die Wache dort ist', 'Attends que le garde y arrive'],
+  ['Drag this way, then let go', 'Zieh in diese Richtung und lass los', 'Fais glisser par ici, puis lâche'],
+  ['Point at the blue circle, then click', 'Ziele auf den blauen Kreis und klicke', 'Vise le cercle bleu, puis clique'],
+  ['Press {0}', 'Drücke {0}', 'Appuie sur {0}'],
+  ['Tap Sneak', 'Tippe auf Leise', 'Touche Furtif'],
+  ['Tap Sneak to stop sneaking', 'Tippe auf Leise, um normal zu laufen', 'Touche Furtif pour marcher normalement'],
+  ['Push the stick, and hold', 'Schieb den Stick und halte ihn', 'Pousse le stick et maintiens-le'],
+  ['Hold Shift and {0} together', 'Halte Shift und {0} zusammen', 'Maintiens Maj et {0} ensemble'],
+  ['Hold {0}', 'Halte {0}', 'Maintiens {0}'],
+  ['Key {0} of {1}', 'Schlüssel {0} von {1}', 'Clé {0} sur {1}'],
+  ['Keys {0} of {1}', 'Schlüssel {0} von {1}', 'Clés {0} sur {1}'],
+  ['Locked. {0} keys still to find.', 'Abgeschlossen. Es fehlen noch {0} Schlüssel.', 'Verrouillé. Encore {0} clés à trouver.'],
+  ['Locked. Find the key.', 'Abgeschlossen. Finde den Schlüssel.', 'Verrouillé. Trouve la clé.'],
+  ['The door is open. Run for the light.', 'Die Tür ist offen. Lauf zum Licht.', 'La porte est ouverte. Cours vers la lumière.'],
+  ['Caught', 'Erwischt', 'Attrapé'],
+  ['Heard', 'Gehört', 'Entendu'],
+  ['Shocked', 'Stromschlag', 'Électrocuté'],
+  ['Tripped', 'Alarm ausgelöst', 'Alarme déclenchée'],
+  ['You escaped the darkness', 'Du bist der Dunkelheit entkommen', 'Tu as échappé aux ténèbres'],
+  ['Level {0} clear', 'Level {0} geschafft', 'Niveau {0} réussi'],
+  [', each counts {0}×', ', jeder zählt {0}×', ', chacune compte {0}×'],
+  ['Unlocked the door and got out', 'Tür aufgeschlossen und entkommen', 'Porte ouverte et évasion réussie'],
+  ['{0}, target {1}', '{0}, Ziel {1}', '{0}, objectif {1}'],
+  [', best {0}', ', Bestzeit {0}', ', record {0}'],
+  ['No gasps, no cracked floors', 'Nicht gekeucht, kein Boden geknackt', 'Aucun halètement, aucun sol craqué'],
+  ['Gasped or cracked a floor', 'Gekeucht oder einen Boden geknackt', 'Halètement ou sol craqué'],
+  // shop
+  ['to spend', 'zum Ausgeben', 'à dépenser'],
+  ['In use', 'In Benutzung', 'Utilisé'],
+  ['Use this', 'Benutzen', 'Utiliser'],
+  ['Buy for ★ {0}?', 'Für ★ {0} kaufen?', 'Acheter pour ★ {0} ?'],
+  ['{0} costs {1} stars. You need {2} more.', '{0} kostet {1} Sterne. Dir fehlen noch {2}.', '{0} coûte {1} étoiles. Il t’en manque {2}.'],
+  ['{0} is yours.', '{0} gehört jetzt dir.', '{0} est à toi.'],
+  ['You', 'Du', 'Toi'], ['Guards', 'Wachen', 'Gardes'], ['Drones', 'Drohnen', 'Drones'], ['Radios', 'Radios', 'Radios'], ['Grenades', 'Granaten', 'Grenades'], ['Maps', 'Karten', 'Cartes'],
+  ['Striped suit', 'Streifenanzug', 'Tenue rayée'], ['Orange overall', 'Oranger Overall', 'Combinaison orange'], ['Burglar', 'Einbrecher', 'Cambrioleur'], ['Cook', 'Koch', 'Cuisinier'], ['Ninja', 'Ninja', 'Ninja'], ['Santa', 'Weihnachtsmann', 'Père Noël'],
+  ['Robot', 'Roboter', 'Robot'], ['Astronaut', 'Astronaut', 'Astronaute'], ['King', 'König', 'Roi'], ['Solid gold', 'Pures Gold', 'Or massif'], ['Sand runner', 'Sandläufer', 'Coureur des sables'], ['Mirage scout', 'Mirage-Späher', 'Éclaireur du mirage'],
+  ['Prison guard', 'Gefängniswache', 'Gardien de prison'], ['Police', 'Polizei', 'Police'], ['Zombie', 'Zombie', 'Zombie'], ['Clown', 'Clown', 'Clown'], ['Snowman', 'Schneemann', 'Bonhomme de neige'], ['Skeleton', 'Skelett', 'Squelette'], ['Knight', 'Ritter', 'Chevalier'],
+  ['Drone', 'Drohne', 'Drone'], ['Bee', 'Biene', 'Abeille'], ['UFO', 'UFO', 'OVNI'], ['Bat', 'Fledermaus', 'Chauve-souris'], ['Ghost', 'Geist', 'Fantôme'],
+  ['Old radio', 'Altes Radio', 'Vieille radio'], ['Television', 'Fernseher', 'Télévision'], ['Gramophone', 'Grammofon', 'Gramophone'], ['Alarm clock', 'Wecker', 'Réveil'], ['Jukebox', 'Jukebox', 'Juke-box'],
+  ['Grenade', 'Granate', 'Grenade'], ['Snowball', 'Schneeball', 'Boule de neige'], ['Pineapple', 'Ananas', 'Ananas'], ['Rubber duck', 'Gummiente', 'Canard en plastique'], ['Disco ball', 'Discokugel', 'Boule disco'], ['Golden egg', 'Goldenes Ei', 'Œuf d’or'],
+  ['Bare floor', 'Nackter Boden', 'Sol nu'], ['Wooden boards', 'Holzdielen', 'Planches'], ['Chessboard', 'Schachbrett', 'Échiquier'], ['Cobblestones', 'Kopfsteinpflaster', 'Pavés'], ['Meadow', 'Wiese', 'Prairie'], ['Frozen lake', 'Gefrorener See', 'Lac gelé'], ['Royal carpet', 'Königlicher Teppich', 'Tapis royal'], ['Outer space', 'Weltraum', 'Espace'],
+  // two and more players
+  ['Race', 'Rennen', 'Course'], ['Team', 'Team', 'Équipe'], ['Same device', 'Ein Gerät', 'Même appareil'], ['Online', 'Online', 'En ligne'],
+  ['<b>White</b>: <b>WASD</b> to move, left <b>Shift</b> to sneak, <b>E</b> to throw ahead', '<b>Weiß</b>: <b>WASD</b> zum Laufen, <b>Shift</b> links zum Schleichen, <b>E</b> zum Werfen', '<b>Blanc</b> : <b>WASD</b> pour marcher, <b>Maj</b> gauche pour avancer sans bruit, <b>E</b> pour lancer'],
+  ['<b class="pink">Pink</b>: <b>arrows</b> to move, right <b>Shift</b> to sneak, <b>Enter</b> to throw ahead', '<b class="pink">Pink</b>: <b>Pfeiltasten</b> zum Laufen, <b>Shift</b> rechts zum Schleichen, <b>Enter</b> zum Werfen', '<b class="pink">Rose</b> : <b>flèches</b> pour marcher, <b>Maj</b> droite pour avancer sans bruit, <b>Entrée</b> pour lancer'],
+  ['Play a random opponent', 'Gegen Zufallsgegner spielen', 'Jouer contre un inconnu'],
+  ['or with up to three friends', 'oder mit bis zu drei Freunden', 'ou avec jusqu’à trois amis'],
+  ['Create a private room', 'Privaten Raum erstellen', 'Créer un salon privé'],
+  ['Room code', 'Raumcode', 'Code du salon'], ['CODE', 'CODE', 'CODE'], ['Join', 'Beitreten', 'Rejoindre'],
+  ['Copy link', 'Link kopieren', 'Copier le lien'], ['Copied', 'Kopiert', 'Copié'], ['Leave room', 'Raum verlassen', 'Quitter le salon'], ['Cancel', 'Abbrechen', 'Annuler'],
+  ['Race {0}', 'Rennen {0}', 'Course {0}'], ['Team {0}', 'Team {0}', 'Équipe {0}'], ['Team level {0}', 'Team-Level {0}', 'Niveau en équipe {0}'],
+  ['Races {0}', 'Rennen {0}', 'Courses {0}'], ['Levels {0}', 'Level {0}', 'Niveaux {0}'],
+  ['Opponent', 'Gegner', 'Adversaire'], ['Friend', 'Freund', 'Ami'], ['opponent', 'Gegner', 'adversaire'], ['friend', 'Freund', 'ami'],
+  ['White', 'Weiß', 'Blanc'], ['Pink', 'Pink', 'Rose'], ['Yellow', 'Gelb', 'Jaune'], ['Green', 'Grün', 'Vert'], ['Purple', 'Lila', 'Violet'],
+  ['Grenades {0}', 'Granaten {0}', 'Grenades {0}'],
+  ['Stand on a green plate to hold the gate open for your partner.', 'Stell dich auf eine grüne Platte, um das Tor für die andere Person offen zu halten.', 'Reste sur une plaque verte pour garder la grille ouverte pour ton partenaire.'],
+  ['Get both of you out. Plates open the gate of the same colour.', 'Bring euch beide raus. Platten öffnen das Tor in derselben Farbe.', 'Sortez tous les deux. Les plaques ouvrent la grille de la même couleur.'],
+  ['First one out of the door wins. You are white.', 'Wer zuerst aus der Tür ist, gewinnt. Du bist weiß.', 'Qui passe la porte en premier gagne. Tu es en blanc.'],
+  ['First one out of the door wins. Pink is your {0}.', 'Wer zuerst aus der Tür ist, gewinnt. Pink ist dein {0}.', 'Qui passe la porte en premier gagne. Le rose est ton {0}.'],
+  ['White: WASD. Pink: arrows. First one out of the door wins.', 'Weiß: WASD. Pink: Pfeiltasten. Wer zuerst aus der Tür ist, gewinnt.', 'Blanc : WASD. Rose : flèches. Qui passe la porte en premier gagne.'],
+  ['The door is open. Both of you must get out.', 'Die Tür ist offen. Ihr müsst beide raus.', 'La porte est ouverte. Vous devez sortir tous les deux.'],
+  ['Locked. You still need {0} key.', 'Abgeschlossen. Dir fehlt noch {0} Schlüssel.', 'Verrouillé. Il te manque encore {0} clé.'],
+  ['Locked. You still need {0} keys.', 'Abgeschlossen. Dir fehlen noch {0} Schlüssel.', 'Verrouillé. Il te manque encore {0} clés.'],
+  ['Locked. {1} still needs {0} key.', 'Abgeschlossen. {1} braucht noch {0} Schlüssel.', 'Verrouillé. {1} doit encore trouver {0} clé.'],
+  ['Locked. {1} still needs {0} keys.', 'Abgeschlossen. {1} braucht noch {0} Schlüssel.', 'Verrouillé. {1} doit encore trouver {0} clés.'],
+  ['You both escaped', 'Ihr seid beide entkommen', 'Vous vous êtes évadés'], ['The race is over', 'Das Rennen ist vorbei', 'La course est finie'], ['You win', 'Du gewinnst', 'Tu gagnes'],
+  ['Your {0} wins', 'Dein {0} gewinnt', 'Ton {0} gagne'], ['{0} wins', '{0} gewinnt', '{0} gagne'],
+  ['Time {0}', 'Zeit {0}', 'Temps {0}'], ['Caught {0} time', '{0}-mal erwischt', 'Attrapés {0} fois'], ['Caught {0} times', '{0}-mal erwischt', 'Attrapés {0} fois'], ['Nobody was caught', 'Niemand wurde erwischt', 'Personne n’a été attrapé'],
+  [' after {0} races', ' nach {0} Rennen', ' après {0} courses'],
+  ['The next race starts in a few seconds.', 'Das nächste Rennen startet in ein paar Sekunden.', 'La prochaine course commence dans quelques secondes.'],
+  ['The host picks what comes next.', 'Der Host wählt aus, was als Nächstes kommt.', 'L’hôte choisit la suite.'],
+  ['Could not connect. Try again.', 'Verbindung fehlgeschlagen. Versuch es noch einmal.', 'Connexion impossible. Réessaie.'],
+  ['The connection was lost.', 'Die Verbindung ist abgebrochen.', 'La connexion a été perdue.'],
+  ['The connection was lost. Check your internet and try again.', 'Die Verbindung ist abgebrochen. Prüfe dein Internet und versuch es noch einmal.', 'La connexion a été perdue. Vérifie ton internet et réessaie.'],
+  ['Your {0} left.', 'Dein {0} ist gegangen.', 'Ton {0} est parti.'], ['{0} left the race.', '{0} hat das Rennen verlassen.', '{0} a quitté la course.'],
+  ['There is no open room with that code.', 'Es gibt keinen offenen Raum mit diesem Code.', 'Aucun salon ouvert avec ce code.'],
+  ['Your {0} lost the connection.', 'Dein {0} hat die Verbindung verloren.', 'Ton {0} a perdu la connexion.'],
+  ['{0} looked away from the game.', '{0} schaut gerade nicht ins Spiel.', '{0} ne regarde plus le jeu.'], ['Your {0} looked away from the game.', 'Dein {0} schaut gerade nicht ins Spiel.', 'Ton {0} ne regarde plus le jeu.'],
+  ['Waiting for {0}…', 'Warten auf {0}…', 'En attente : {0}…'], ['Waiting for your {0}…', 'Warten auf: {0}…', 'En attente de ton {0}…'],
+  ['One of you has an older version of the game. Reload the page on both devices.', 'Jemand von euch hat eine ältere Version des Spiels. Ladet die Seite auf beiden Geräten neu.', 'L’un de vous a une ancienne version du jeu. Rechargez la page sur les deux appareils.'],
+  ['That room is full.', 'Dieser Raum ist voll.', 'Ce salon est complet.'], ['The host left, so the room closed.', 'Der Host ist gegangen, darum wurde der Raum geschlossen.', 'L’hôte est parti, le salon a donc fermé.'],
+  ['Find every key yourself. The first one out of the door wins.', 'Finde selbst alle Schlüssel. Wer zuerst aus der Tür ist, gewinnt.', 'Trouve toi-même toutes les clés. Qui passe la porte en premier gagne.'],
+  ['For 2 to 4 players.', 'Für 2 bis 4 Spieler.', 'De 2 à 4 joueurs.'],
+  ['Share the keys, hold gates open for each other, and get out together. On one device.', 'Teilt euch die Schlüssel, haltet einander die Tore auf und entkommt zusammen. An einem Gerät.', 'Partagez les clés, tenez-vous les grilles ouvertes et sortez ensemble. Sur un seul appareil.'],
+  ['Playing on one device, and team levels, need a computer with a keyboard.', 'Für das Spiel an einem Gerät und für Team-Level braucht ihr einen Computer mit Tastatur.', 'Pour jouer sur un seul appareil ou en équipe, il faut un ordinateur avec clavier.'],
+  ['Connecting…', 'Verbinde…', 'Connexion…'],
+  ['Nobody else is looking right now. Keep this open and the race starts when someone comes.', 'Gerade sucht sonst niemand. Lass das offen, und das Rennen startet, sobald jemand kommt.', 'Personne d’autre ne cherche pour l’instant. Garde cette page ouverte : la course démarrera dès que quelqu’un arrive.'],
+  ['Looking for an opponent…', 'Suche einen Gegner…', 'Recherche d’un adversaire…'],
+  ['A race is running. You join the next one.', 'Gerade läuft ein Rennen. Beim nächsten bist du dabei.', 'Une course est en cours. Tu participeras à la prochaine.'],
+  ['Opponent found. The race starts in a moment.', 'Gegner gefunden. Das Rennen startet gleich.', 'Adversaire trouvé. La course commence dans un instant.'], ['Opponent found. Connecting…', 'Gegner gefunden. Verbinde…', 'Adversaire trouvé. Connexion…'],
+  ['{0} of {1} players are here.', '{0} von {1} Spielern sind da.', '{0} joueurs sur {1} sont là.'], ['Pick a race.', 'Wähl ein Rennen.', 'Choisis une course.'], ['The host picks the race.', 'Der Host wählt das Rennen.', 'L’hôte choisit la course.'],
+  ['Send up to three friends this code or the link.', 'Schick bis zu drei Freunden diesen Code oder den Link.', 'Envoie ce code ou le lien à trois amis maximum.'], ['Looking for the room…', 'Suche den Raum…', 'Recherche du salon…'],
+  ['A room code has 5 letters or numbers.', 'Ein Raumcode hat 5 Buchstaben oder Zahlen.', 'Un code de salon a 5 lettres ou chiffres.'],
+  // names of places
+  ['SNEAK', 'SCHLEICHEN', 'SANS BRUIT'], ['LISTEN', 'HORCHEN', 'ÉCOUTER'], ['THROW', 'WERFEN', 'LANCER'],
+  ['CELL BLOCK A', 'ZELLENBLOCK A', 'BLOC A'], ['SOLITARY WING', 'EINZELHAFT', 'ISOLEMENT'], ['THE ARMORY', 'DIE WAFFENKAMMER', 'L’ARMURERIE'], ["WARDEN'S TOWER", 'TURM DES DIREKTORS', 'TOUR DU DIRECTEUR'], ['PERIMETER WALL', 'AUSSENMAUER', 'MUR D’ENCEINTE'],
+  ['THE TUNNELS', 'DIE TUNNEL', 'LES TUNNELS'], ['LASER WORKS', 'LASERWERK', 'USINE À LASERS'], ['DRONE HANGAR', 'DROHNENHANGAR', 'HANGAR À DRONES'], ['BLACKOUT WARD', 'DUNKELSTATION', 'AILE SANS LUMIÈRE'], ['ROTTEN FLOORS', 'MORSCHE BÖDEN', 'SOLS POURRIS'],
+  ['GUARD BARRACKS', 'WACHKASERNE', 'CASERNE DES GARDES'], ['POWER STATION', 'KRAFTWERK', 'CENTRALE ÉLECTRIQUE'], ['THE KENNELS', 'DIE ZWINGER', 'LE CHENIL'], ['THE CRYPT', 'DIE GRUFT', 'LA CRYPTE'], ['OLD INFIRMARY', 'ALTE KRANKENSTATION', 'VIEILLE INFIRMERIE'],
+  ['RIOT BLOCK', 'AUFSTANDSBLOCK', 'BLOC DES ÉMEUTES'], ['THE GRID', 'DAS RASTER', 'LA GRILLE'], ['WATCH POST', 'WACHPOSTEN', 'POSTE DE GUET'], ['SILENT HALL', 'STILLE HALLE', 'SALLE DU SILENCE'], ['THE ATTIC', 'DER DACHBODEN', 'LE GRENIER'],
+  ['DEATH ROW', 'TODESTRAKT', 'COULOIR DE LA MORT'], ['RED CORRIDOR', 'ROTER GANG', 'COULOIR ROUGE'], ['THE SWARM', 'DER SCHWARM', 'L’ESSAIM'], ['COLD STORAGE', 'KÜHLLAGER', 'CHAMBRE FROIDE'], ['BROKEN BRIDGE', 'KAPUTTE BRÜCKE', 'PONT BRISÉ'],
+  ['IRON GARRISON', 'EISERNE GARNISON', 'GARNISON DE FER'], ['THE FURNACE', 'DER HOCHOFEN', 'LA FOURNAISE'], ['HUNTING GROUND', 'JAGDREVIER', 'TERRAIN DE CHASSE'], ['THE CATACOMBS', 'DIE KATAKOMBEN', 'LES CATACOMBES'], ['SINKING CELLS', 'SINKENDE ZELLEN', 'CELLULES ENGLOUTIES'],
+  ['THE GAUNTLET', 'DER SPIESSRUTENLAUF', 'LE PARCOURS FATAL'], ['PRISM HALL', 'PRISMENHALLE', 'SALLE DES PRISMES'], ['THE HIVE', 'DER BIENENSTOCK', 'LA RUCHE'], ['DEAD AIR', 'FUNKSTILLE', 'SILENCE RADIO'], ['FALLEN SHAFT', 'EINGESTÜRZTER SCHACHT', 'PUITS EFFONDRÉ'],
+  ['STEEL LEGION', 'STÄHLERNE LEGION', 'LÉGION D’ACIER'], ['BURNING WEB', 'BRENNENDES NETZ', 'TOILE ARDENTE'], ['KILLER WINGS', 'KILLERFLÜGEL', 'AILES TUEUSES'], ['THE VAULT', 'DER TRESORRAUM', 'LA CHAMBRE FORTE'], ['SPLINTER DECK', 'SPLITTERDECK', 'PONT EN ÉCLATS'],
+  ['ELITE GUARD', 'ELITEWACHE', 'GARDE D’ÉLITE'], ['RED MAZE', 'ROTES LABYRINTH', 'LABYRINTHE ROUGE'], ['ROTOR STORM', 'ROTORSTURM', 'TEMPÊTE DE ROTORS'], ['NO ECHO', 'KEIN ECHO', 'SANS ÉCHO'], ['THE RUINS', 'DIE RUINEN', 'LES RUINES'],
+  ['LAST GARRISON', 'LETZTE GARNISON', 'DERNIÈRE GARNISON'], ['THE CORE', 'DER KERN', 'LE NOYAU'], ['THE FINAL HUNT', 'DIE LETZTE JAGD', 'LA CHASSE FINALE'], ['THE ABYSS', 'DER ABGRUND', 'L’ABÎME'], ['TOTAL DARKNESS', 'TOTALE DUNKELHEIT', 'NOIR TOTAL'],
+  ['FIRST STEPS', 'ERSTE SCHRITTE', 'PREMIERS PAS'], ['RED LIGHT', 'ROTLICHT', 'FEU ROUGE'], ['THIN ICE', 'DÜNNES EIS', 'GLACE MINCE'], ['TWO WATCHMEN', 'ZWEI WÄCHTER', 'DEUX VEILLEURS'], ['THE HUNTER', 'DER JÄGER', 'LE CHASSEUR'],
+  ['LONG HALL', 'LANGER FLUR', 'LONG COULOIR'], ['LIVE WIRES', 'UNTER STROM', 'SOUS TENSION'], ['CROSSFIRE', 'KREUZFEUER', 'FEUX CROISÉS'], ['FULL HOUSE', 'VOLLES HAUS', 'SALLE COMBLE'], ['LAST ONE OUT', 'DIE LETZTEN', 'LE DERNIER DEHORS'],
+  ['HOLD THE GATE', 'HALT DAS TOR', 'TIENS LA GRILLE'], ['YOUR TURN', 'DU BIST DRAN', 'À TON TOUR'], ['THROUGH THE RED', 'DURCH DAS ROT', 'À TRAVERS LE ROUGE'], ['TWO GATES', 'ZWEI TORE', 'DEUX GRILLES'], ['SPLIT KEYS', 'GETEILTE SCHLÜSSEL', 'CLÉS PARTAGÉES'],
+  ['SOMETHING HUNTS', 'ETWAS JAGT', 'QUELQUE CHOSE RÔDE'], ['ROTTEN LUCK', 'MORSCHES PECH', 'SOL MAUDIT'], ['THREE GATES', 'DREI TORE', 'TROIS GRILLES'], ['NO ONE ALONE', 'NIEMAND ALLEIN', 'PERSONNE SEUL'], ['TOGETHER', 'ZUSAMMEN', 'ENSEMBLE']
+]) { WORDS.de[en] = de; WORDS.fr[en] = fr; }
+let lang = (q => Object.hasOwn(LANGS, q) ? q : null)((() => { try { return JSON.parse(localStorage.getItem('noiseblind.lang')); } catch { return null; } })() || ''), caps = null;
+const keyCap = code => caps?.get(code)?.toUpperCase() || (lang === 'fr' && { KeyQ: 'A', KeyW: 'Z', KeyA: 'Q', KeyZ: 'W', KeyM: ',' }[code]) || code.slice(3);      // what is printed on that key
+const wasd = () => ['KeyW', 'KeyA', 'KeyS', 'KeyD'].map(keyCap).join('');
+const tl = (text, ...v) => (WORDS[lang]?.[text] ?? text).replace('WASD', wasd).replace('<b>M</b>', () => `<b>${keyCap('KeyM')}</b>`).replace(/\{(\d)\}/g, (_, i) => v[i]);
+const written = [];                              // the texts in the page itself: [put, English]
+function readPage() {
+  for (const el of document.querySelectorAll('[data-t]')) { const en = el.innerHTML; written.push([s => { el.innerHTML = s; }, en]); }
+  for (const a of ['aria-label', 'placeholder']) for (const el of document.querySelectorAll(`[${a}]`)) { const en = el.getAttribute(a); written.push([s => el.setAttribute(a, s), en]); }
+  const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, { acceptNode: n => n.parentElement.closest('script,style,[data-t],#langs') ? 2 : 1 });
+  for (let n; n = walk.nextNode();) { const node = n, s = n.data, en = s.trim(); if (WORDS.de[en]) written.push([q => { node.data = s.replace(en, () => q); }, en]); }
+  for (const k of document.querySelectorAll('#keyb kbd')) if (/^[A-Z]$/.test(k.textContent)) { const code = 'Key' + k.textContent; written.push([() => { k.textContent = keyCap(code); }, '']); }
+}
+function writePage() {
+  document.documentElement.lang = lang || 'en';
+  for (const [put, en] of written) put(tl(en));
+  useKeys(arrows); setView(view.on); $('langb').textContent = tl('Language: {0}', LANGS[lang || 'en']);
+}
+function setLang(to) { lang = to; store.set('lang', to); writePage(); }
+let afterLang = null;
+function askLang(then) {                        // in all three languages, because nobody knows yet which one it should be
+  afterLang = then; const likely = lang || (navigator.languages || [navigator.language]).map(q => String(q).slice(0, 2)).find(q => LANGS[q]) || 'en';
+  for (const b of $('langp').children) b.className = b.dataset.l === likely ? 'now' : '';
+  show('langs');
+}
+
 /* ───────── Tuning ───────── */
 const T = 40, SUB = 5, C = T / SUB;            // tile size, sound cells per tile, cell size
 const FAST = 150, SLOW = 62, NOISY = 88;       // player speeds; above NOISY the feet make sound
@@ -547,11 +835,11 @@ function lesson(n) {
 }
 let arrows = false;                             // the pictures and texts follow the keys the player really uses
 function useKeys(on) {
-  arrows = on; document.body.classList.toggle('arrows', on); $('bkey').textContent = on ? 'Ctrl' : 'E'; store.set('arrows', on);
+  arrows = on; document.body.classList.toggle('arrows', on); $('bkey').textContent = on ? tl('Ctrl') : 'E'; store.set('arrows', on);
 }
 const spoken = text => {
   const touch = isTouch();
-  return text.replace('{Walk}', touch ? 'Push the stick to walk' : arrows ? 'Walk with the arrow keys' : 'Walk with WASD or the arrow keys').replace('{Sneak}', touch ? 'Tap Sneak to walk silently' : 'Hold Shift to sneak silently').replace('{Throw}', touch ? 'Drag the grenade to aim and let go to throw it' : 'Press ' + (arrows ? 'right Ctrl' : 'E') + ', aim with the mouse and click to throw a grenade');
+  return tl(text).replace('{Walk}', tl(touch ? 'Push the stick to walk' : arrows ? 'Walk with the arrow keys' : 'Walk with WASD or the arrow keys')).replace('{Sneak}', tl(touch ? 'Tap Sneak to walk silently' : 'Hold Shift to sneak silently')).replace('{Throw}', touch ? tl('Drag the grenade to aim and let go to throw it') : tl('Press {0}, aim with the mouse and click to throw a grenade', arrows ? tl('right Ctrl') : 'E'));
 };
 /* The coach steps in when a player gets stuck on a step: caught twice, three wrong moves, or a long wait.
    It works out the next move and shows it on a picture of the keyboard, or as a finger on the real stick and bottle. */
@@ -573,10 +861,10 @@ function teach(moved, speed, dt) {
 }
 function nextMove() {                           // which way, how, or why to wait
   const mode = L.steps[L.step][2];
-  if (mode === 'look') return { wait: 'Wait and look around' };
+  if (mode === 'look') return { wait: tl('Wait and look around') };
   if (mode === 'throw') return { throw: true };
-  if (mode === 'laser') { const l = L.lasers[0], d = (L.flipped ? l.y - player.y : l.x - player.x) / T; if (d < 1.6 && d > .3 && !justOff(0)) return { wait: 'Wait for the laser to switch off' }; }
-  if (enemies.some(e => e.mode === 'hunt')) return { wait: 'Wait until the guard gets there' };
+  if (mode === 'laser') { const l = L.lasers[0], d = (L.flipped ? l.y - player.y : l.x - player.x) / T; if (d < 1.6 && d > .3 && !justOff(0)) return { wait: tl('Wait for the laser to switch off') }; }
+  if (enemies.some(e => e.mode === 'hunt')) return { wait: tl('Wait until the guard gets there') };
   const g = L.doorKeys[0] || L.exit, way = trailTo(player, g.x, g.y), p = way && (way[1] || way[0]); if (!p) return { wait: '' };
   let dx = p.x - player.x, dy = p.y - player.y;
   if (Math.abs(dx) > Math.abs(dy) ? Math.abs(dy) > 9 : Math.abs(dx) > 9) { if (Math.abs(dx) > Math.abs(dy)) dx = 0; else dy = 0; }   // line up with the opening first
@@ -590,13 +878,13 @@ function drawCoach(on) {
   if (!on) return;
   const m = nextMove(), hit = new Set(), tap = touch && !m.throw && m.wait === undefined && m.sneak !== sneaking; let say = m.wait;
   if (m.throw) {
-    if (touch) say = 'Drag this way, then let go';
-    else if (mouse.on) say = 'Point at the blue circle, then click';
-    else { say = arrows ? 'Press right Ctrl' : 'Press E'; hit.add(arrows ? 'ControlRight' : 'KeyE'); }
+    if (touch) say = tl('Drag this way, then let go');
+    else if (mouse.on) say = tl('Point at the blue circle, then click');
+    else { say = tl('Press {0}', arrows ? tl('right Ctrl') : 'E'); hit.add(arrows ? 'ControlRight' : 'KeyE'); }
   } else if (m.wait === undefined) {
-    const way = m.x ? m.x > 0 ? 3 : 1 : m.y > 0 ? 2 : 0, key = (arrows ? '↑←↓→' : 'WASD')[way];
-    hit.add(arrows ? ['ArrowUp', 'ArrowLeft', 'ArrowDown', 'ArrowRight'][way] : 'Key' + key); if (m.sneak) hit.add('ShiftLeft');
-    say = tap ? m.sneak ? 'Tap Sneak' : 'Tap Sneak to stop sneaking' : touch ? 'Push the stick, and hold' : m.sneak ? 'Hold Shift and ' + key + ' together' : 'Hold ' + key;
+    const way = m.x ? m.x > 0 ? 3 : 1 : m.y > 0 ? 2 : 0, code = 'Key' + 'WASD'[way], key = arrows ? '↑←↓→'[way] : keyCap(code);
+    hit.add(arrows ? ['ArrowUp', 'ArrowLeft', 'ArrowDown', 'ArrowRight'][way] : code); if (m.sneak) hit.add('ShiftLeft');
+    say = tap ? tl(m.sneak ? 'Tap Sneak' : 'Tap Sneak to stop sneaking') : touch ? tl('Push the stick, and hold') : tl(m.sneak ? 'Hold Shift and {0} together' : 'Hold {0}', key);
   }
   if ($('coachp').textContent !== say) $('coachp').textContent = say;
   for (const k of $('board3').querySelectorAll('[data-k]')) { const c = k.dataset.k, down = keys.has(c) || (c === 'ShiftLeft' && keys.has('ShiftRight')); k.className = (hit.has(c) ? 'hit' : '') + (down ? ' down' : ''); }
@@ -699,7 +987,7 @@ function drawFilm() {
     if (bottle) { const [a, b] = P(...S.mark), [q, w] = P(px, py), d = Math.hypot(a - q, b - w); x = (a - q) / d * 13 * aimed; y = (b - w) / d * 13 * aimed; held = t > .7 && t < S.throwAt; if (!held) x = y = 0; }
     else if (down) { const far = 13; x = tall ? Math.sin(dir) * far : Math.cos(dir) * far; y = tall ? Math.cos(dir) * far : Math.sin(dir) * far; }
     g.lineWidth = 1.3; g.strokeStyle = bottle ? '#a9dcef' : '#8d95a8'; dot(cx, cy, r); g.stroke();
-    if (!bottle) cap(tall ? 52 : 92, tall ? 44 : 74, 34, 'Sneak', slow && t > .25);
+    if (!bottle) cap(tall ? 52 : 92, tall ? 44 : 74, 34, tl('Sneak'), slow && t > .25);
     g.fillStyle = held ? '#ffb000' : '#76809a'; dot(cx + x, cy + y, 6); g.fill();
     return;
   }
@@ -708,15 +996,15 @@ function drawFilm() {
     g.fillStyle = lit ? '#140d00' : '#8fa0c4'; g.font = (lit ? '700 ' : '') + '9px system-ui,sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(text, x + w / 2, y + 8 + (lit ? 1 : 0));
   };
   if (S.throwAt > 0) {
-    cap(44, 76, arrows ? 28 : 17, arrows ? 'Ctrl' : 'E', t > .5 && t < 1);
+    cap(44, 76, arrows ? 28 : 17, arrows ? tl('Ctrl') : 'E', t > .5 && t < 1);
     const mx = 100 + aimed * 8, my = 68 - aimed * 2, click = t > S.throwAt - .15 && t < S.throwAt + .3;
     g.strokeStyle = '#8fa0c4'; g.lineWidth = 1.2; g.beginPath(); g.roundRect(mx, my, 22, 32, 11); g.fillStyle = '#0d1a38'; g.fill(); g.stroke();
     g.beginPath(); g.moveTo(mx + 11, my); g.lineTo(mx + 11, my + 13); g.moveTo(mx, my + 13); g.lineTo(mx + 22, my + 13); g.stroke();
     if (click) { g.fillStyle = '#ffb000'; g.beginPath(); g.roundRect(mx + .6, my + .6, 9.8, 11.8, [10, 0, 0, 0]); g.fill(); }
     return;
   }
-  cap(38, 85, 30, 'Shift', down && slow);
-  [...(arrows ? '↑←↓→' : 'WASD')].forEach((k, i) => cap(i ? 74 + i * 18 - 18 + 6 : 98, i ? 85 : 67, 16, k, down && seg === i));
+  cap(38, 85, 30, tl('Shift'), down && slow);
+  [...(arrows ? '↑←↓→' : wasd())].forEach((k, i) => cap(i ? 74 + i * 18 - 18 + 6 : 98, i ? 85 : 67, 16, k, down && seg === i));
 }
 function rng(a) {                               // mulberry32: same seed, same sector, on every device
   return () => { a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
@@ -1043,7 +1331,7 @@ function loadLevel(n) {
   fit();
   if (demo) return;
   if (duo) return duoLoaded(n);
-  $('lv').textContent = n < 0 ? 'Tutorial ' + -n : 'Level ' + n; $('nm').textContent = n < 0 ? LESSONS[-n - 1].name : CHAPTERS[Math.floor((n - 1) / 5)];
+  $('lv').textContent = n < 0 ? tl('Tutorial {0}', -n) : tl('Level {0}', n); $('nm').textContent = tl(n < 0 ? LESSONS[-n - 1].name : CHAPTERS[Math.floor((n - 1) / 5)]);
   $('hint').textContent = spoken(L.steps ? L.steps[0][0] : TIPS[n] || '');
   $('hint').style.opacity = 1;
   show('hud'); kit();
@@ -1068,7 +1356,7 @@ function turnLevel() {
 }
 function kit() {
   if (duo) return duoKit();
-  $('doorKeys').textContent = L.keys ? (L.keys > 1 ? 'Keys ' : 'Key ') + (L.keys - L.doorKeys.length) + ' of ' + L.keys : '';
+  $('doorKeys').textContent = L.keys ? tl(L.keys > 1 ? 'Keys {0} of {1}' : 'Key {0} of {1}', L.keys - L.doorKeys.length, L.keys) : '';
   $('left').textContent = player.bottles; $('throw').disabled = !player.bottles;
 }
 function solid(c, r) { return c < 0 || r < 0 || c >= L.cols || r >= L.rows || L.wall[r * L.cols + c] === 1; }
@@ -1361,7 +1649,7 @@ function update(dt) {
   if (Math.hypot(L.exit.x - player.x, L.exit.y - player.y) < 20) {
     if (!L.doorKeys.length) return win();
     if (!L.tried) { L.tried = true; Snd.locked(); }                          // rattle once per visit
-    $('hint').textContent = L.doorKeys.length > 1 ? 'Locked. ' + L.doorKeys.length + ' keys still to find.' : 'Locked. Find the key.'; $('hint').style.opacity = 1; L.told = time;
+    $('hint').textContent = L.doorKeys.length > 1 ? tl('Locked. {0} keys still to find.', L.doorKeys.length) : tl('Locked. Find the key.'); $('hint').style.opacity = 1; L.told = time;
   } else L.tried = false;
 }
 
@@ -1390,7 +1678,7 @@ function openDoor(quiet) {
   g.putImageData(im, 0, 0);
   if (quiet) return;
   Snd.unlatch();
-  $('hint').textContent = 'The door is open. Run for the light.'; $('hint').style.opacity = 1; L.told = time + 1.5;
+  $('hint').textContent = tl('The door is open. Run for the light.'); $('hint').style.opacity = 1; L.told = time + 1.5;
 }
 const beamAt = (x, y) => L.beam ? L.swing * L.beam[Math.floor(y / C) * L.gw + Math.floor(x / C)] || 0 : 0;
 
@@ -1401,7 +1689,7 @@ function caught(by, word) {
   if (demo) return;
   Snd.caught(); if (navigator.vibrate) try { navigator.vibrate(120); } catch {}
   if (L.steps) coach.caught[L.step] = (coach.caught[L.step] || 0) + 1;
-  say(word, false);
+  say(tl(word), false);
 }
 function win() {
   if (demo) { phase = 'won'; phaseT = 0; return emit(L.exit.x, L.exit.y, 1800, 1100, { rings: 4 }); }
@@ -1470,7 +1758,7 @@ async function keepSave() {
     localStorage.removeItem('noiseblind.unsent.' + name.toLowerCase()); unsent = false;
   } catch (e) {
     unsent = true;
-    if (phase === 'end' || phase === 'won') $('saved').textContent = e.status === 401 ? 'You were logged out. Log in again to save this.' : 'Not saved to your account yet. It will be sent when the server is back.';
+    if (phase === 'end' || phase === 'won') $('saved').textContent = tl(e.status === 401 ? 'You were logged out. Log in again to save this.' : 'Not saved to your account yet. It will be sent when the server is back.');
   }
 }
 async function resume() {                      // on load, and after logging in: pick up anything that was not sent
@@ -1484,19 +1772,19 @@ const goBack = () => phase === 'end' ? show('end') : toTitle();           // to 
 async function openBoard(level = 0) {
   boardLevel = level;
   $('taball').className = level ? '' : 'on'; $('tabone').className = level ? 'on' : '';
-  $('pick').hidden = !level; $('pickn').textContent = 'Level ' + level; $('pickb').disabled = level <= 1; $('pickf').disabled = level >= SECTORS.length;
+  $('pick').hidden = !level; $('pickn').textContent = tl('Level {0}', level); $('pickb').disabled = level <= 1; $('pickf').disabled = level >= SECTORS.length;
   $('boardj').hidden = !!account;
-  if ($('board').hidden) { $('table').hidden = true; $('boardp').textContent = 'Loading…'; show('board'); $('boardx').focus({ preventScroll: true }); }
+  if ($('board').hidden) { $('table').hidden = true; $('boardp').textContent = tl('Loading…'); show('board'); $('boardx').focus({ preventScroll: true }); }
   let v; try { await saving; v = await ask('GET', 'leaderboard' + (level ? '?level=' + level : '')); } catch (e) { v = { error: e.message }; }
   if (level !== boardLevel || $('board').hidden) return;                   // moved on while loading
   $('table').hidden = !v.total;
-  $('boardp').textContent = v.error || (!v.total ? 'Nobody is on this list yet. Be the first.' : level ? 'Fastest escapes from this level.' : 'Most level stars first, up to 3 for each level. Ties go to more levels, then less total time.');
+  $('boardp').textContent = tl(v.error || (!v.total ? 'Nobody is on this list yet. Be the first.' : level ? 'Fastest escapes from this level.' : 'Most level stars first, up to 3 for each level. Ties go to more levels, then less total time.'));
   if (!v.total) return;
-  $('table').tHead.innerHTML = '<tr><th>#</th><th>Player</th><th>Stars</th>' + (level ? '' : '<th>Levels</th>') + '<th>Time</th></tr>';
+  $('table').tHead.innerHTML = '<tr><th>#</th>' + ['Player', 'Stars', ...(level ? [] : ['Levels']), 'Time'].map(s => '<th>' + tl(s) + '</th>').join('') + '</tr>';
   const body = $('table').tBodies[0]; body.textContent = '';
   const add = (r, far) => {
     const tr = body.insertRow(); tr.className = (r.you ? 'you' : '') + (far ? ' gap' : '');
-    for (const t of [r.rank, r.name + (r.you ? ' (you)' : ''), '★ ' + r.stars, ...(level ? [] : [r.levels]), clock(r.time)]) tr.insertCell().textContent = t;
+    for (const t of [r.rank, r.name + (r.you ? ' ' + tl('(you)') : ''), '★ ' + r.stars, ...(level ? [] : [r.levels]), clock(r.time)]) tr.insertCell().textContent = t;
   };
   v.rows.forEach(r => add(r));
   if (v.you && v.you.rank > v.rows.length) add(v.you, true);               // your own place, even far down the list
@@ -1504,24 +1792,24 @@ async function openBoard(level = 0) {
 async function showRank() {                     // under the results of a finished level
   const n = li, t = time;
   $('rank').hidden = !hasAccounts || n < 1; if ($('rank').hidden) return;
-  $('rankj').hidden = !!account; $('rankt').textContent = account ? '' : 'Want your ' + clock(t) + ' on the leaderboard? Pick a username and password. No email needed.';
+  $('rankj').hidden = !!account; $('rankt').textContent = account ? '' : tl('Want your {0} on the leaderboard? Pick a username and password. No email needed.', clock(t));
   if (!account) return;
   try {
     await saving; const v = await ask('GET', 'leaderboard?level=' + n);
-    if (li === n && phase === 'end' && v.you) $('rankt').textContent = 'Your best time is number ' + v.you.rank + ' of ' + v.total + ' on this level.';
+    if (li === n && phase === 'end' && v.you) $('rankt').textContent = tl('Your best time is number {0} of {1} on this level.', v.you.rank, v.total);
   } catch {}
 }
 let joining = false, busy = false, toBoard = null;
 function openAccount(join = false, board = null) {
   joining = join; toBoard = board;              // the level list to show after signing up, 0 for the overall one, null for the menu
   const n = earned(guestSave().stars);
-  $('acch').textContent = account ? account : join ? 'Sign up' : 'Log in';
-  $('accp').textContent = account ? (unsent ? 'Some progress has not reached the server yet.' : 'Your progress is saved to this account.') : join ? 'Optional, and no email needed. It saves your progress, and shows your username, stars and times on the leaderboard.' : 'Log in to save your progress and to be on the leaderboard.';
+  $('acch').textContent = account ? account : tl(join ? 'Sign up' : 'Log in');
+  $('accp').textContent = tl(account ? (unsent ? 'Some progress has not reached the server yet.' : 'Your progress is saved to this account.') : join ? 'Optional, and no email needed. It saves your progress, and shows your username, stars and times on the leaderboard.' : 'Log in to save your progress and to be on the leaderboard.');
   $('accf').hidden = !!account; $('accout').hidden = !account;
-  $('accgo').textContent = join ? 'Create account' : 'Log in'; $('accswap').textContent = join ? 'I have an account' : 'Sign up instead';
-  $('accback').textContent = account ? 'Back' : 'Play without an account';
-  $('pass').autocomplete = join ? 'new-password' : 'current-password'; $('pass').value = ''; $('oops').textContent = join ? 'At least 8 characters. It cannot be recovered if you forget it.' : ''; $('oops').className = 'tip';
-  $('bringl').hidden = !n; $('bring').checked = true; $('bringt').textContent = 'Move my ' + n + (n === 1 ? ' guest star' : ' guest stars') + ' into this account';
+  $('accgo').textContent = tl(join ? 'Create account' : 'Log in'); $('accswap').textContent = tl(join ? 'I have an account' : 'Sign up instead');
+  $('accback').textContent = tl(account ? 'Back' : 'Play without an account');
+  $('pass').autocomplete = join ? 'new-password' : 'current-password'; $('pass').value = ''; $('oops').textContent = join ? tl('At least 8 characters. It cannot be recovered if you forget it.') : ''; $('oops').className = 'tip';
+  $('bringl').hidden = !n; $('bring').checked = true; $('bringt').textContent = tl(n === 1 ? 'Move my {0} guest star into this account' : 'Move my {0} guest stars into this account', n);
   show('account'); if (!account) $('user').focus();
 }
 async function submitAccount() {
@@ -1532,16 +1820,16 @@ async function submitAccount() {
     useAccount(await ask('POST', joining ? 'signup' : 'login', { name: $('user').value.trim(), password: $('pass').value, ...(bring && { progress: guestSave() }) }));
     if (bring) for (const k of ['campaign', 'reached']) localStorage.removeItem('noiseblind.' + k);
     $('pass').value = ''; await resume(); if (toBoard === null) toTitle(); else openBoard(toBoard);
-  } catch (e) { $('oops').textContent = e.message; $('pass').focus(); }
+  } catch (e) { $('oops').textContent = tl(e.message); $('pass').focus(); }
   busy = false; $('accgo').disabled = false;
 }
 async function logOut() {
-  try { await ask('POST', 'logout', {}); useAccount({ user: null }); toTitle(); } catch (e) { $('accp').textContent = e.message; }
+  try { await ask('POST', 'logout', {}); useAccount({ user: null }); toTitle(); } catch (e) { $('accp').textContent = tl(e.message); }
 }
 
 /* ───────── Screens ───────── */
 function show(id) {
-  for (const s of ['home', 'shop', 'title', 'pause', 'end', 'account', 'board', 'multi']) $(s).hidden = s !== id;
+  for (const s of ['langs', 'home', 'shop', 'title', 'pause', 'end', 'account', 'board', 'multi']) $(s).hidden = s !== id;
   $('pad').style.visibility = id === 'hud' ? 'visible' : 'hidden';
   $('hud').hidden = $('kit').hidden = id !== 'hud' && id !== 'pause';
   $('throw').hidden = $('sneak').hidden = id !== 'hud';
@@ -1564,18 +1852,18 @@ function drawGrid() {
   const now = current(), pages = SECTORS.length / PAGE;
   $('range').textContent = page * PAGE + 1 + '\u2013' + (page + 1) * PAGE;
   $('back').disabled = !page; $('fore').disabled = page === pages - 1;
-  $('grid').innerHTML = CHAPTERS.slice(page * 5, page * 5 + 5).map((name, c) => '<section><h3>Wing ' + (page * 5 + c + 1) + ': ' + name + (k => k > 1 ? ' <b>\u2605\u00d7' + k + '</b>' : '')(worth(page * PAGE + c * 5 + 1)) + '</h3><div>' + [1, 2, 3, 4, 5].map(k => {
+  $('grid').innerHTML = CHAPTERS.slice(page * 5, page * 5 + 5).map((name, c) => '<section><h3>' + tl('Wing {0}: {1}', page * 5 + c + 1, tl(name)) + (k => k > 1 ? ' <b>\u2605\u00d7' + k + '</b>' : '')(worth(page * PAGE + c * 5 + 1)) + '</h3><div>' + [1, 2, 3, 4, 5].map(k => {
     const n = page * PAGE + c * 5 + k, s = save.stars[n] || 0, ok = unlocked(n);
-    return `<button data-n="${n}" class="${n === now ? 'now' : ''}${n > NIGHTMARE ? ' hard' : ''}" ${ok ? '' : 'disabled'} aria-label="Level ${n}, ${ok ? s + ' of 3 stars' : 'locked'}">${n}<span class="st">${ok ? starRow(s) : '&nbsp;'}</span></button>`;
+    return `<button data-n="${n}" class="${n === now ? 'now' : ''}${n > NIGHTMARE ? ' hard' : ''}" ${ok ? '' : 'disabled'} aria-label="${ok ? tl('Level {0}, {1} of 3 stars', n, s) : tl('Level {0}, locked', n)}">${n}<span class="st">${ok ? starRow(s) : '&nbsp;'}</span></button>`;
   }).join('') + '</div></section>').join('');
 }
 function turnPage(to) { page = Math.max(0, Math.min(SECTORS.length / PAGE - 1, to)); drawGrid(); }
 function toTitle() {
   duo = null;
   phase = 'title'; paused = false; keys.clear();
-  $('total').innerHTML = '\u2605 ' + totalStars() + '<i> of </i><u>/</u>' + allStars();
+  $('total').innerHTML = '\u2605 ' + totalStars() + '<i> ' + tl('of') + ' </i><u>/</u>' + allStars();
   page = Math.floor((current() - 1) / PAGE); drawGrid();
-  $('who').hidden = $('boardb').hidden = !hasAccounts; $('who').textContent = account || 'Log in';
+  $('who').hidden = $('boardb').hidden = !hasAccounts; $('who').textContent = account || tl('Log in');
   show('title'); layoutTitle();
   if (!demo) startDemo();
 }
@@ -1589,23 +1877,23 @@ function begin(n) {
 function pause(on) {
   if (phase !== 'play' || paused === on) return;
   paused = on; keys.clear(); stick.id = null; dropAim();
-  const stuck = !!duo && (!duo.host || !!net?.random); $('again').hidden = stuck; $('quit').textContent = stuck ? 'Leave' : 'All levels'; $('resume').nextElementSibling.textContent = duo?.net ? 'Restart race' : 'Restart level';
+  const stuck = !!duo && (!duo.host || !!net?.random); $('again').hidden = stuck; $('quit').textContent = tl(stuck ? 'Leave' : 'All levels'); $('resume').nextElementSibling.textContent = tl(duo?.net ? 'Restart race' : 'Restart level');
   show(on ? 'pause' : 'hud');
   if (!on) Snd.unlock();
 }
 function results() {
   if (demo) return loadLevel(0);
   if (duo) return duoResults();
-  $('replay').hidden = false; $('menu').textContent = 'All levels';
+  $('replay').hidden = false; $('menu').textContent = tl('All levels');
   if (li < 0 && li > -LESSONS.length) return begin(li - 1);                // the tutorials follow each other
   if (li < 0) return toHome();
   phase = 'end';
   const { stars, quick, old, more } = L.score, last = li === SECTORS.length;
-  $('endh').textContent = last ? 'You escaped the darkness' : 'Level ' + li + ' clear';
-  $('ends').innerHTML = starRow(stars) + (more ? `<small>+${more} \u2605${worth(li) > 1 ? ', each counts ' + worth(li) + '\u00d7' : ''}</small>` : '');
-  $('goals').innerHTML = [[true, 'Unlocked the door and got out'], [quick, clock(time) + ', target ' + clock(L.par) + (old && old < time ? ', best ' + clock(old) : '')], [player.calm, player.calm ? 'No gasps, no cracked floors' : 'Gasped or cracked a floor']]
+  $('endh').textContent = last ? tl('You escaped the darkness') : tl('Level {0} clear', li);
+  $('ends').innerHTML = starRow(stars) + (more ? `<small>+${more} \u2605${worth(li) > 1 ? tl(', each counts {0}×', worth(li)) : ''}</small>` : '');
+  $('goals').innerHTML = [[true, tl('Unlocked the door and got out')], [quick, tl('{0}, target {1}', clock(time), clock(L.par)) + (old && old < time ? tl(', best {0}', clock(old)) : '')], [player.calm, tl(player.calm ? 'No gasps, no cracked floors' : 'Gasped or cracked a floor')]]
     .map(([ok, t]) => `<li class="${ok ? 'got' : ''}">${t}</li>`).join('');
-  $('next').hidden = last; $('next').textContent = 'Next level';
+  $('next').hidden = last; $('next').textContent = tl('Next level');
   $('ends').hidden = $('goals').hidden = false;
   show('end'); showRank();
 }
@@ -1615,6 +1903,11 @@ const MOVE = ['KeyW', 'KeyA', 'KeyS', 'KeyD', 'ArrowUp', 'ArrowDown', 'ArrowLeft
 addEventListener('keydown', e => {
   // right Ctrl takes out the bottle, so arrows and Shift must keep working while it is held
   if (e.metaKey || e.altKey || e.ctrlKey && !(phase === 'play' && /^(ControlRight|Arrow|Shift)/.test(e.code))) return;
+  if (!$('langs').hidden) {
+    const all = [...$('langp').children], to = { ArrowLeft: -1, ArrowUp: -1, ArrowRight: 1, ArrowDown: 1 }[e.code];
+    if (to) all[(Math.max(0, all.indexOf(document.activeElement)) + to + all.length) % all.length].focus();
+    if (e.code === 'Escape' && lang) afterLang(); return;
+  }
   if (!$('shop').hidden) { if (e.code === 'Escape') closeShop(); return; }
   if (!$('multi').hidden) { if (e.code === 'Escape') leaveMulti(); return; }
   if (!$('home').hidden) { if (e.code.startsWith('Arrow')) $(document.activeElement === $('tosingle') ? 'tomulti' : 'tosingle').focus(); if (e.code === 'KeyM') Snd.toggle(); return; }
@@ -1754,6 +2047,7 @@ const root = document.documentElement, goFull = root.requestFullscreen || root.w
 const inFull = () => document.fullscreenElement || document.webkitFullscreenElement;
 if (navigator.standalone || matchMedia('(display-mode: standalone),(display-mode: fullscreen)').matches) document.body.classList.add('solo');   // opened from the home screen: already full
 function fullNote(text) {
+  text = tl(text);
   if (phase === 'title') { $('howto').textContent = text; $('howto').style.display = 'block'; }
   else { $('hint').textContent = text; $('hint').style.opacity = 1; L.told = time + 3; }
 }
@@ -2409,7 +2703,7 @@ function drawGlows() {                          // on the floor: a shine under k
 }
 function setView(on) {
   view.on = on; glc.hidden = !in3d(); if (L) fit();
-  for (const b of document.querySelectorAll('.view3')) { b.textContent = in3d() ? 'View: 3D' : 'View: 2D'; b.hidden = !view.ok; }
+  for (const b of document.querySelectorAll('.view3')) { b.textContent = tl(in3d() ? 'View: 3D' : 'View: 2D'); b.hidden = !view.ok; }
 }
 function noSolid(e) { console.warn('3D view is off:', e); view.ok = false; setView(view.on); }
 try { Solid.start(); } catch (e) { noSolid(e); }
@@ -2514,12 +2808,12 @@ let shelf = 'hero', shopFrom = 'home', asked = -1, shelfT = 0;
 function openShop() { shopFrom = $('title').hidden ? 'home' : 'title'; asked = -1; $('shopn').textContent = ''; show('shop'); drawShop(); }
 function closeShop() { if (shopFrom === 'title') toTitle(); else toHome(); }
 function drawShop() {
-  $('purse').innerHTML = `<b>\u2605 ${purse()}</b> to spend`;
-  $('stabs').innerHTML = SHELVES.map(([k, n]) => `<button data-k="${k}" aria-pressed="${k === shelf}">${n}</button>`).join('');
+  $('purse').innerHTML = `<b>\u2605 ${purse()}</b> ${tl('to spend')}`;
+  $('stabs').innerHTML = SHELVES.map(([k, n]) => `<button data-k="${k}" aria-pressed="${k === shelf}">${tl(n)}</button>`).join('');
   const was = document.activeElement?.dataset?.i;
   $('shelf').innerHTML = SHOP[shelf].map(({ n, p }, i) => {
     const own = closet.own[shelf].includes(i), on = closet.on[shelf] === i;
-    return `<button data-i="${i}" class="${on ? 'on' : own ? 'own' : p > purse() ? 'far' : ''}"><canvas width="220" height="180"></canvas><b>${n}</b><span>${on ? 'In use' : own ? 'Use this' : asked === i ? 'Buy for \u2605 ' + p + '?' : '\u2605 ' + p}</span></button>`;
+    return `<button data-i="${i}" class="${on ? 'on' : own ? 'own' : p > purse() ? 'far' : ''}"><canvas width="220" height="180"></canvas><b>${tl(n)}</b><span>${on ? tl('In use') : own ? tl('Use this') : asked === i ? tl('Buy for ★ {0}?', p) : '\u2605 ' + p}</span></button>`;
   }).join('');
   if (was) $('shelf').children[was]?.focus({ preventScroll: true });
   shelfT = 0; drawShelf();
@@ -2527,9 +2821,9 @@ function drawShop() {
 function tapItem(i) {
   const { n, p } = SHOP[shelf][i], short = p - purse(), say = t => { $('shopn').textContent = t; };
   if (!closet.own[shelf].includes(i)) {
-    if (short > 0) { asked = -1; say(`${n} costs ${p} stars. You need ${short} more.`); return drawShop(); }
+    if (short > 0) { asked = -1; say(tl('{0} costs {1} stars. You need {2} more.', tl(n), p, short)); return drawShop(); }
     if (asked !== i) { asked = i; say(''); return drawShop(); }                  // a second tap buys, so nothing is bought by accident
-    closet.own[shelf].push(i); Snd.pickup(); say(n + ' is yours.');
+    closet.own[shelf].push(i); Snd.pickup(); say(tl('{0} is yours.', tl(n)));
   } else say('');
   asked = -1; closet.on[shelf] = i; store.set(closetName(), closet); drawShop();
 }
@@ -2677,7 +2971,7 @@ const duoSpec = n => DUO[n > TEAM ? 'team' : 'race'][n % 1000 - 1];
 const COLOURS = [['Yellow', '250,235,110'], ['Pink', PINK], ['Green', '120,240,140'], ['Purple', '175,145,255']];     // online, by slot: everyone sees themselves in white
 const crew = () => [player, ...mates];
 const shared = () => !!duo && !duo.net;          // both players at this keyboard
-const nameOf = p => duo.net ? !p.id ? 'You' : mates.length > 1 || p.many ? COLOURS[p.slot][0] : net?.random ? 'Opponent' : 'Friend' : p.id ? 'Pink' : 'White';
+const nameOf = p => tl(duo.net ? !p.id ? 'You' : mates.length > 1 || p.many ? COLOURS[p.slot][0] : net?.random ? 'Opponent' : 'Friend' : p.id ? 'Pink' : 'White');
 const bits = m => { let n = 0; for (; m; m >>= 1) n += m & 1; return n; };
 
 function duoLoaded(n) {                         // the rest of loadLevel for two
@@ -2699,24 +2993,24 @@ function duoLoaded(n) {                         // the rest of loadLevel for two
     const slot = duo.net ? i ? others[i - 1].slot : net.slot : i, [x, y] = many ? [[-11, -11], [11, 11], [11, -11], [-11, 11]][slot] : [i ? 11 : -11, 0];
     Object.assign(p, { id: i, slot, many, rgb: !i ? WHITE : many ? COLOURS[slot][1] : PINK, x: p.x + x, y: p.y + y, need: (1 << L.all.length) - 1, downs: 0, safe: 0, beatT: 0, net: !!i && duo.net });
   });
-  $('lv').textContent = (duo.mode === 'race' ? 'Race ' : 'Team ') + duo.k; $('nm').textContent = DUO_NAMES[duo.mode][duo.k - 1] || CHAPTERS[Math.floor((duo.k - 1) / 5)];
-  $('hint').textContent = duo.mode === 'team' ? duo.k === 1 ? 'Stand on a green plate to hold the gate open for your partner.' : 'Get both of you out. Plates open the gate of the same colour.'
-    : duo.net ? many ? 'First one out of the door wins. You are white.' : 'First one out of the door wins. Pink is your ' + pal() + '.' : 'White: WASD. Pink: arrows. First one out of the door wins.';
+  $('lv').textContent = tl(duo.mode === 'race' ? 'Race {0}' : 'Team {0}', duo.k); $('nm').textContent = tl(DUO_NAMES[duo.mode][duo.k - 1] || CHAPTERS[Math.floor((duo.k - 1) / 5)]);
+  $('hint').textContent = tl(duo.mode === 'team' ? duo.k === 1 ? 'Stand on a green plate to hold the gate open for your partner.' : 'Get both of you out. Plates open the gate of the same colour.'
+    : duo.net ? many ? 'First one out of the door wins. You are white.' : 'First one out of the door wins. Pink is your {0}.' : 'White: WASD. Pink: arrows. First one out of the door wins.', pal());
   $('hint').style.opacity = 1;
   show('hud'); kit();
 }
 function duoKit() {                             // who still needs what
-  const all = L.all.length, have = p => (all > 1 ? 'Keys ' : 'Key ') + (all - bits(p.need)) + ' of ' + all;
+  const all = L.all.length, have = p => tl(all > 1 ? 'Keys {0} of {1}' : 'Key {0} of {1}', all - bits(p.need), all);
   $('doorKeys').textContent = have(player); $('left').textContent = player.bottles; $('throw').disabled = !player.bottles;
   if (duo.net && (mates.length > 1 || mate?.many)) { $('duohud').innerHTML = '<p>' + mates.map(p => `<b style="color:rgb(${p.rgb})"><span class="nm">${nameOf(p)} </span>${all - bits(p.need)}/${all}</b>`).join('') + '</p>'; return; }
-  $('duohud').innerHTML = (duo.net ? [mate] : [player, mate]).map(p => `<p><b style="color:rgb(${p.rgb})">${nameOf(p)}</b>${duo.net ? '' : '<span class="bar2"><i></i></span>'}<span>${have(p)}</span>${duo.net ? '' : `<span>Grenades ${p.bottles}</span>`}</p>`).join('');
+  $('duohud').innerHTML = (duo.net ? [mate] : [player, mate]).map(p => `<p><b style="color:rgb(${p.rgb})">${nameOf(p)}</b>${duo.net ? '' : '<span class="bar2"><i></i></span>'}<span>${have(p)}</span>${duo.net ? '' : `<span>${tl('Grenades {0}', p.bottles)}</span>`}</p>`).join('');
 }
 function syncKeys() {                           // the keys still lying there, as this screen should show them
   if (duo.mode === 'team') player.need = mate.need = player.need & mate.need;
   const left = duo.net ? player.need : player.need | mate.need;
   L.doorKeys = L.all.filter((q, i) => left >> i & 1);
   if (!L.beam && (!player.need || !duo.net && !mate.need)) {
-    openDoor(false); if (duo.mode === 'team') $('hint').textContent = 'The door is open. Both of you must get out.';
+    openDoor(false); if (duo.mode === 'team') $('hint').textContent = tl('The door is open. Both of you must get out.');
   }
   kit();
 }
@@ -2792,7 +3086,7 @@ function down(p, by, word) {                    // back to the start, or to the 
   emit(by.x, by.y, 200, 700, { rings: 2 }); Snd.caught(); if (p === player && navigator.vibrate) try { navigator.vibrate(120); } catch {}
   ripples = ripples.filter(w => w.p !== p);
   Object.assign(p, { x: L.back.x, y: L.back.y, vx: 0, vy: 0, panic: 0, stride: 0, creak: -1, safe: 2, downs: p.downs + 1, loud: false });
-  const hint = $('hint').style.opacity; say(duo.net ? word : nameOf(p) + ': ' + word.toLowerCase(), false); $('hint').style.opacity = hint; L.flash = time + 1;
+  const hint = $('hint').style.opacity; say(duo.net ? tl(word) : nameOf(p) + ': ' + tl(word).toLowerCase(), false); $('hint').style.opacity = hint; L.flash = time + 1;
 }
 function updateDuo(dt) {
   time += dt;
@@ -2817,7 +3111,7 @@ function updateDuo(dt) {
     L.all.forEach((q, i) => { if (p.need >> i & 1 && Math.hypot(q.x - p.x, q.y - p.y) < 22) { p.need &= ~(1 << i); Snd.pickup(); syncKeys(); } });
     const near = Math.hypot(L.exit.x - p.x, L.exit.y - p.y) < 22;
     p.out = near && !p.need;
-    if (near && p.need && !p.tried) { Snd.locked(); $('hint').textContent = (duo.net ? 'Locked. You' : 'Locked. ' + nameOf(p)) + ' still need' + (duo.net ? ' ' : 's ') + bits(p.need) + (bits(p.need) > 1 ? ' keys.' : ' key.'); $('hint').style.opacity = 1; L.told = time - 3; }
+    if (near && p.need && !p.tried) { Snd.locked(); $('hint').textContent = tl((duo.net ? 'Locked. You still need {0}' : 'Locked. {1} still needs {0}') + (bits(p.need) > 1 ? ' keys.' : ' key.'), bits(p.need), nameOf(p)); $('hint').style.opacity = 1; L.told = time - 3; }
     p.tried = near;
   }
   if (L.beam) L.swing = Math.min(1, L.swing + dt * 2.5);
@@ -2832,7 +3126,7 @@ function finish(who) {                          // the winner's slot, or -1 for 
   if (who >= 0 && duo.host) tally[who]++;       // guests are told the score
   emit(L.exit.x, L.exit.y, 1800, 1100, { rings: 4 }); Snd.chime();
   const won = crew().find(p => p.slot === who);
-  say(who < 0 ? 'You both escaped' : !won ? 'The race is over' : duo.net && !won.id ? 'You win' : duo.net && !won.many ? 'Your ' + pal() + ' wins' : nameOf(won) + ' wins', true);
+  say(who < 0 ? tl('You both escaped') : !won ? tl('The race is over') : duo.net && !won.id ? tl('You win') : duo.net && !won.many ? tl('Your {0} wins', pal()) : tl('{0} wins', nameOf(won)), true);
   if (duo.net && duo.host) netSend();           // the others should not have to wait for the news
 }
 function duoResults() {
@@ -2840,13 +3134,13 @@ function duoResults() {
   const team = duo.mode === 'team', guest = duo.net && (!duo.host || net.random), best = store.get('team') || {}, old = best[duo.k];
   if (team && !(old <= time)) store.set('team', { ...best, [duo.k]: time });
   $('endh').textContent = $('alert').textContent;
-  $('goals').innerHTML = (team ? ['Time ' + clock(time) + (old ? ', best ' + clock(Math.min(old, time)) : ''), player.downs + mate.downs ? 'Caught ' + (player.downs + mate.downs) + (player.downs + mate.downs > 1 ? ' times' : ' time') : 'Nobody was caught']
-    : ['Time ' + clock(time), crew().map((p, i) => (i ? nameOf(p).toLowerCase() : nameOf(p)) + ' ' + tally[p.slot]).join(', ') + (tally.reduce((a, b) => a + b) > 1 ? ' after ' + tally.reduce((a, b) => a + b) + ' races' : '')]).map(t => `<li class="got">${t}</li>`).join('');
+  $('goals').innerHTML = (team ? [tl('Time {0}', clock(time)) + (old ? tl(', best {0}', clock(Math.min(old, time))) : ''), player.downs + mate.downs ? tl(player.downs + mate.downs > 1 ? 'Caught {0} times' : 'Caught {0} time', player.downs + mate.downs) : tl('Nobody was caught')]
+    : [tl('Time {0}', clock(time)), crew().map((p, i) => (i && lang !== 'de' ? nameOf(p).toLowerCase() : nameOf(p)) + ' ' + tally[p.slot]).join(', ') + (tally.reduce((a, b) => a + b) > 1 ? tl(' after {0} races', tally.reduce((a, b) => a + b)) : '')]).map(t => `<li class="got">${t}</li>`).join('');
   $('ends').hidden = $('rank').hidden = true; $('goals').hidden = false;
   if (net?.random) net.nextAt = performance.now() + 8000;
-  $('saved').textContent = net?.random ? 'The next race starts in a few seconds.' : guest ? 'The host picks what comes next.' : '';
-  $('next').hidden = guest || duo.k === DUO[duo.mode].length; $('next').textContent = team ? 'Next level' : 'Next race';
-  $('replay').hidden = guest; $('menu').textContent = guest ? 'Leave' : 'All levels';
+  $('saved').textContent = net?.random ? tl('The next race starts in a few seconds.') : guest ? tl('The host picks what comes next.') : '';
+  $('next').hidden = guest || duo.k === DUO[duo.mode].length; $('next').textContent = tl(team ? 'Next level' : 'Next race');
+  $('replay').hidden = guest; $('menu').textContent = tl(guest ? 'Leave' : 'All levels');
   show('end'); document.activeElement.blur();    // Enter also throws, so it must not press a button here
 }
 function startDuo(mode, k) {
@@ -2909,11 +3203,11 @@ function channel(name, on) {                    // on: { ready, got, lost }
   ws.onmessage = m => {
     let d; try { d = JSON.parse(m.data); } catch { return; }
     if (!c.open || d.topic !== topic) return;
-    if (d.event === 'phx_reply' && d.ref === '1') { if (d.payload?.status === 'ok') on.ready(); else lost('Could not connect. Try again.'); }
-    else if (d.event === 'phx_error' || d.event === 'phx_close') lost('The connection was lost.');
+    if (d.event === 'phx_reply' && d.ref === '1') { if (d.payload?.status === 'ok') on.ready(); else lost(tl('Could not connect. Try again.')); }
+    else if (d.event === 'phx_error' || d.event === 'phx_close') lost(tl('The connection was lost.'));
     else if (d.event === 'broadcast' && d.payload?.payload) on.got(d.payload.payload);
   };
-  ws.onclose = ws.onerror = () => lost('The connection was lost. Check your internet and try again.');
+  ws.onclose = ws.onerror = () => lost(tl('The connection was lost. Check your internet and try again.'));
   return c;
 }
 function openRoom(code, random = null) {        // with a code: join it. Without: make one. random: 'host' or 'guest' of a match with a stranger
@@ -2955,7 +3249,7 @@ function huntTick() {
   hunt.sent = t; hunt.ch.send({ f: hunt.id, v: VERSION, seek: 1 });
   if (t - hunt.since > 12000 && !hunt.slow) { hunt.slow = true; drawMulti(); }
 }
-const pal = () => net?.random ? 'opponent' : 'friend';
+const pal = () => tl(net?.random ? 'opponent' : 'friend');
 function post(data) { if (net?.ready) net.ch.send({ f: net.id, v: VERSION, ...data }); }
 function closeRoom(text = '') {
   if (!net) return;
@@ -2979,7 +3273,7 @@ function netSend() {
   post(d);
 }
 function dropPeer(id) {                         // host: a guest is gone, the others play on
-  const gone = mates.find(p => p.key === id), name = gone && nameOf(gone), text = 'Your ' + pal() + ' left.';
+  const gone = mates.find(p => p.key === id), name = gone && nameOf(gone), text = tl('Your {0} left.', pal());
   net.peers.delete(id); net.peer = net.peers.keys().next().value || null;
   if (!net.peer) {
     if (net.random) return closeRoom(text);
@@ -2990,7 +3284,7 @@ function dropPeer(id) {                         // host: a guest is gone, the ot
 function leftRace(id, name) {
   if (!duo?.net || !mates.some(p => p.key === id)) return;
   mates = mates.filter(p => p.key !== id); mate = mates[0]; kit();
-  if (phase === 'play') { $('hint').textContent = name + ' left the race.'; $('hint').style.opacity = 1; L.told = time - 3; }
+  if (phase === 'play') { $('hint').textContent = tl('{0} left the race.', name); $('hint').style.opacity = 1; L.told = time - 3; }
 }
 function netTick() {                            // from every frame, and from a timer while the page is in the background
   huntTick();
@@ -2998,11 +3292,11 @@ function netTick() {                            // from every frame, and from a 
   const t = performance.now(), quiet = t - net.heard, live = duo?.net && phase === 'play', n = net.peers.size + 1;
   if (net.random && !net.peer && quiet > 9000) { closeRoom(); return findRandom(); }        // they never came: look for someone else
   if (net.random && net.host && net.peer && (phase === 'title' || phase === 'end') && t > net.nextAt) return pick('race', 1 + Math.floor(Math.random() * 50));
-  if (net.ready && !net.peer && !net.host && quiet > 8000) return closeRoom('There is no open room with that code.');
+  if (net.ready && !net.peer && !net.host && quiet > 8000) return closeRoom(tl('There is no open room with that code.'));
   if (net.host) { for (const [id, q] of net.peers) if (t - q.heard > 25000) return dropPeer(id); }
-  else if (net.peer && quiet > 25000) return closeRoom('Your ' + pal() + ' lost the connection.');
+  else if (net.peer && quiet > 25000) return closeRoom(tl('Your {0} lost the connection.', pal()));
   const slow = live && mates.find(p => { const q = net.peers.get(p.key); return q && (q.away || t - q.heard > 4000); });
-  if (slow) { const who = slow.many ? nameOf(slow) : 'your ' + pal(); $('hint').textContent = net.peers.get(slow.key).away ? who[0].toUpperCase() + who.slice(1) + ' looked away from the game.' : 'Waiting for ' + who + '…'; $('hint').style.opacity = 1; L.told = time - 5; }
+  if (slow) { const who = slow.many ? nameOf(slow) : pal(); $('hint').textContent = tl(net.peers.get(slow.key).away ? slow.many ? '{0} looked away from the game.' : 'Your {0} looked away from the game.' : slow.many ? 'Waiting for {0}…' : 'Waiting for your {0}…', who); $('hint').style.opacity = 1; L.told = time - 5; }
   const pace = Math.max(100, n * n * 12.5);     // every message reaches everyone, so a full room speaks less often
   if (t - net.sent > (live ? net.out.length || Math.hypot(player.vx, player.vy) > 5 ? pace : net.host ? Math.max(200, pace) : 350 : 1000)) netSend();
 }
@@ -3021,20 +3315,20 @@ function heard(d) {
       return netSend();
     }
   } else if (!net.peer) {
-    if (d.to === net.id && d.no) { if (net.random) { closeRoom(); return findRandom(); } return closeRoom(d.no === 2 ? 'One of you has an older version of the game. Reload the page on both devices.' : 'That room is full.'); }
+    if (d.to === net.id && d.no) { if (net.random) { closeRoom(); return findRandom(); } return closeRoom(tl(d.no === 2 ? 'One of you has an older version of the game. Reload the page on both devices.' : 'That room is full.')); }
     if (!d.host || !Array.isArray(d.m) || !d.m.some(q => Array.isArray(q) && q[0] === net.id)) return;
     net.peer = d.f; net.peers.set(d.f, { slot: 0, seen: 0, heard: t, away: false });
   }
   const boss = !net.host && d.f === net.peer, from = net.peers.get(d.f);
   if (!from) return;
-  if (d.bye) { if (net.host) dropPeer(d.f); else if (boss) closeRoom(net.peers.size > 1 ? 'The host left, so the room closed.' : 'Your ' + pal() + ' left.'); return; }
+  if (d.bye) { if (net.host) dropPeer(d.f); else if (boss) closeRoom(net.peers.size > 1 ? tl('The host left, so the room closed.') : tl('Your {0} left.', pal())); return; }
   if (!(d.q > from.seen)) return;
   from.seen = d.q; from.heard = t; from.away = !!d.away; from.skin = SHOP.hero[d.s] ? d.s : 0;
   if (boss) {
     net.heard = t;
     if (Array.isArray(d.m)) {                   // who is in the room
       const list = d.m.slice(0, SEATS - 1).filter(q => Array.isArray(q) && typeof q[0] === 'string' && q[0].length <= 20 && [1, 2, 3].includes(q[1])), me = list.find(q => q[0] === net.id);
-      if (!me) return closeRoom('The connection was lost.');
+      if (!me) return closeRoom(tl('The connection was lost.'));
       const before = net.peers.size; net.slot = me[1];
       for (const [id, slot] of list) if (id !== net.id && !net.peers.has(id)) net.peers.set(id, { slot, seen: 0, heard: t, away: false });
       for (const id of net.peers.keys()) if (id !== net.peer && !list.some(q => q[0] === id)) { const p = mates.find(q => q.key === id); net.peers.delete(id); leftRace(id, p && nameOf(p)); }
@@ -3086,14 +3380,14 @@ function drawMulti() {
   const race = multi.mode === 'race', online = race && multi.where === 'online', joined = net?.peer, best = store.get('team') || {};
   $('mrace').className = race ? 'on' : ''; $('mteam').className = race ? '' : 'on'; $('mteam').disabled = isTouch() || busy;
   $('mhow').hidden = !race; $('msame').className = online ? '' : 'on'; $('monline').className = online ? 'on' : ''; $('msame').disabled = isTouch() || busy;
-  $('mwhat').textContent = (race ? 'Find every key yourself. The first one out of the door wins.' + (online ? ' For 2 to 4 players.' : '') : 'Share the keys, hold gates open for each other, and get out together. On one device.') + (isTouch() ? ' Playing on one device, and team levels, need a computer with a keyboard.' : '');
-  $('mkeys').hidden = online; $('mroom').hidden = !online; $('mrandom').hidden = $('mstart').hidden = $('mcode').hidden = busy; $('mopen').hidden = !busy; $('mleave').textContent = hunt ? 'Cancel' : net?.random ? 'Leave' : 'Leave room';
-  $('mnote').textContent = note || (hunt ? !hunt.ready ? 'Connecting…' : hunt.slow ? 'Nobody else is looking right now. Keep this open and the race starts when someone comes.' : 'Looking for an opponent…' : !net ? '' : net.random ? net.late ? 'A race is running. You join the next one.' : joined ? 'Opponent found. The race starts in a moment.' : 'Opponent found. Connecting…' : !net.ready ? 'Connecting…' : joined ? net.late ? 'A race is running. You join the next one.' : net.peers.size + 1 + ' of ' + SEATS + ' players are here. ' + (net.host ? 'Pick a race.' : 'The host picks the race.') : net.host ? 'Send up to three friends this code or the link.' : 'Looking for the room…');
+  $('mwhat').textContent = (race ? tl('Find every key yourself. The first one out of the door wins.') + (online ? ' ' + tl('For 2 to 4 players.') : '') : tl('Share the keys, hold gates open for each other, and get out together. On one device.')) + (isTouch() ? ' ' + tl('Playing on one device, and team levels, need a computer with a keyboard.') : '');
+  $('mkeys').hidden = online; $('mroom').hidden = !online; $('mrandom').hidden = $('mstart').hidden = $('mcode').hidden = busy; $('mopen').hidden = !busy; $('mleave').textContent = tl(hunt ? 'Cancel' : net?.random ? 'Leave' : 'Leave room');
+  $('mnote').textContent = note || tl(hunt ? !hunt.ready ? 'Connecting…' : hunt.slow ? 'Nobody else is looking right now. Keep this open and the race starts when someone comes.' : 'Looking for an opponent…' : !net ? '' : net.random ? net.late ? 'A race is running. You join the next one.' : joined ? 'Opponent found. The race starts in a moment.' : 'Opponent found. Connecting…' : !net.ready ? 'Connecting…' : joined ? net.late ? 'A race is running. You join the next one.' : tl('{0} of {1} players are here.', net.peers.size + 1, SEATS) + ' ' + tl(net.host ? 'Pick a race.' : 'The host picks the race.') : net.host ? 'Send up to three friends this code or the link.' : 'Looking for the room…');
   $('mroomcode').textContent = net && !net.random ? net.code : ''; $('mpager').hidden = $('mgrid').hidden = online && (!net || net.random); $('mlink').hidden = !net?.host || net.random || net.peers.size >= SEATS - 1;
   const ready = !online || net?.host && joined && !net.random;
   const count = DUO[multi.mode].length, pages = Math.ceil(count / PAGE), first = (multi.page = Math.max(0, Math.min(pages - 1, multi.page))) * PAGE;
-  $('mrange').textContent = (race ? 'Races ' : 'Levels ') + (first + 1) + '\u2013' + Math.min(count, first + PAGE); $('mprev').disabled = !multi.page; $('mnext').disabled = multi.page === pages - 1;
-  $('mgrid').innerHTML = DUO[multi.mode].slice(first, first + PAGE).map((q, j) => j + first).map(i => `<button data-k="${i + 1}" ${ready ? '' : 'disabled'} aria-label="${race ? 'Race' : 'Team level'} ${i + 1}">${i + 1}${!race && best[i + 1] ? `<span class="st">${clock(best[i + 1])}</span>` : ''}</button>`).join('');
+  $('mrange').textContent = tl(race ? 'Races {0}' : 'Levels {0}', (first + 1) + '\u2013' + Math.min(count, first + PAGE)); $('mprev').disabled = !multi.page; $('mnext').disabled = multi.page === pages - 1;
+  $('mgrid').innerHTML = DUO[multi.mode].slice(first, first + PAGE).map((q, j) => j + first).map(i => `<button data-k="${i + 1}" ${ready ? '' : 'disabled'} aria-label="${tl(race ? 'Race {0}' : 'Team level {0}', i + 1)}">${i + 1}${!race && best[i + 1] ? `<span class="st">${clock(best[i + 1])}</span>` : ''}</button>`).join('');
 }
 $('tomulti').onclick = openMulti; $('mback').onclick = leaveMulti;
 $('mrace').onclick = () => { multi.mode = 'race'; note = ''; drawMulti(); }; $('mteam').onclick = () => { multi.mode = 'team'; note = ''; drawMulti(); };
@@ -3105,11 +3399,11 @@ $('mrandom').onclick = findRandom;
 $('mleave').onclick = () => { if (hunt) { stopHunt(); drawMulti(); } else closeRoom(); };
 $('mcode').onsubmit = e => {
   e.preventDefault(); const code = $('mcodein').value.toUpperCase().replace(/[^A-Z0-9]/g, '');
-  if (code.length !== 5) { note = 'A room code has 5 letters or numbers.'; drawMulti(); } else { $('mcodein').blur(); openRoom(code); }
+  if (code.length !== 5) { note = tl('A room code has 5 letters or numbers.'); drawMulti(); } else { $('mcodein').blur(); openRoom(code); }
 };
 $('mlink').onclick = async () => {
   const link = location.href.split(/[?#]/)[0] + '?room=' + net.code;
-  try { if (isTouch() && navigator.share) await navigator.share({ url: link }); else { await navigator.clipboard.writeText(link); $('mlink').textContent = 'Copied'; setTimeout(() => { $('mlink').textContent = 'Copy link'; }, 1500); } } catch {}
+  try { if (isTouch() && navigator.share) await navigator.share({ url: link }); else { await navigator.clipboard.writeText(link); $('mlink').textContent = tl('Copied'); setTimeout(() => { $('mlink').textContent = tl('Copy link'); }, 1500); } } catch {}
 };
 setInterval(netTick, 500);
 addEventListener('pagehide', () => { stopHunt(); closeRoom(); });
@@ -3139,12 +3433,18 @@ function frame(ms) {
   if (shared()) duoBars();
 }
 document.body.classList.toggle('muted', Snd.muted);
-if (store.get('arrows')) useKeys(true);
+readPage(); if (store.get('arrows')) arrows = true; writePage();
+navigator.keyboard?.getLayoutMap?.().then(m => { caps = m; writePage(); if (!$('home').hidden) drawGrid(); }).catch(() => {});      // not in every browser
+$('langp').onclick = e => { const b = e.target.closest('button'); if (b) { setLang(b.dataset.l); afterLang(); } };
+$('langb').onclick = () => askLang(toHome);
 resize(); toHome();
 // a new player starts in the tutorial: nothing saved here, not logged in, and never finished or skipped it
 const newcomer = !store.get('tutored') && !store.get('reached') && !totalStars() && !token;
 const invite = (new URLSearchParams(location.search).get('room') || '').toUpperCase();
-if (/^[A-Z0-9]{5}$/.test(invite)) { history.replaceState(null, '', location.pathname); multi.where = 'online'; openMulti(); openRoom(invite); } else if (newcomer) begin(-1);
+function enter() {                              // an invitation first, then the tutorial for someone new
+  if (/^[A-Z0-9]{5}$/.test(invite)) { history.replaceState(null, '', location.pathname); multi.where = 'online'; openMulti(); openRoom(invite); } else if (newcomer && !account) begin(-1); else toHome();
+}
+if (lang) enter(); else askLang(enter);         // the language comes before everything else
 if (hasAccounts) ask('GET', 'me').then(async v => {
   if (!v.user || account) return;
   useAccount(v); await resume();
