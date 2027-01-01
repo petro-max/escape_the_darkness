@@ -68,8 +68,8 @@ create or replace function game.store(p_id bigint, p jsonb) returns void languag
   -- the shop: whatever was ever bought stays, and what was put on last is worn. Only known shelves and numbers get in.
   update game.players as g set closet = jsonb_build_object(
     'own', (select jsonb_object_agg(k, (select coalesce(jsonb_agg(n), '[]') from generate_series(0, 199) as n
-      where g.closet->'own'->k @> to_jsonb(n) or p->'closet'->'own'->k @> to_jsonb(n))) from unnest(array['hero', 'guard', 'drone', 'radio', 'grenade', 'floor']) as k),
-    'on', coalesce(g.closet->'on', '{}') || coalesce((select jsonb_object_agg(k, n) from unnest(array['hero', 'guard', 'drone', 'radio', 'grenade', 'floor']) as k, generate_series(0, 199) as n
+      where g.closet->'own'->k @> to_jsonb(n) or p->'closet'->'own'->k @> to_jsonb(n))) from unnest(array['hero', 'guard', 'drone', 'radio', 'grenade', 'floor', 'emote']) as k),
+    'on', coalesce(g.closet->'on', '{}') || coalesce((select jsonb_object_agg(k, n) from unnest(array['hero', 'guard', 'drone', 'radio', 'grenade', 'floor', 'emote']) as k, generate_series(0, 199) as n
       where p->'closet'->'on'->k = to_jsonb(n)), '{}'))
   where g.id = p_id and jsonb_typeof(p->'closet') = 'object'
 $$;

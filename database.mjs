@@ -73,7 +73,7 @@ export function openDatabase(dir, levels) {
     const now = p?.closet;                      // the shop: whatever was ever bought stays, and what was put on last is worn
     if (now && typeof now === 'object') {
       const was = closetOf(id), fine = i => Number.isInteger(i) && i >= 0 && i < 200, list = v => Array.isArray(v) ? v.filter(fine) : [], out = { own: {}, on: {} };
-      for (const k of ['hero', 'guard', 'drone', 'radio', 'grenade', 'floor']) {
+      for (const k of ['hero', 'guard', 'drone', 'radio', 'grenade', 'floor', 'emote']) {
         out.own[k] = [...new Set([...list(was?.own?.[k]), ...list(now.own?.[k])])];
         const on = fine(now.on?.[k]) ? now.on[k] : was?.on?.[k]; if (fine(on)) out.on[k] = on;
       }
