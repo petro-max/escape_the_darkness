@@ -16,7 +16,7 @@ body{position:fixed;inset:0;color-scheme:dark;color:#e9e4da;font:16px/1.5 "Aveni
   touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none}
 canvas{position:absolute;inset:0;width:100%;height:100%;display:block}#gl[hidden]{display:none}
 .side{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;flex:none}.toshop{align-self:center;flex:none;font:inherit;min-height:40px;padding:0 20px;margin-top:clamp(8px,2.4vh,22px);border-radius:20px;border:1.5px solid #8a6200;background:#000b;color:#ffc34a;cursor:pointer}.toshop:hover{border-color:#ffc34a}#title .toshop{margin-top:clamp(4px,.8vh,12px)}
-#shop{background:#000d;overflow-y:auto;scrollbar-width:thin;gap:clamp(6px,1.4vh,14px);padding:max(18px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) 18px max(14px,env(safe-area-inset-left));box-sizing:border-box}#shop>*{flex:none}#shop h2{margin:0;font-size:clamp(26px,4.4vh,40px)}#purse b{color:#ffc34a}#shopn{min-height:1.5em;color:#ffe3a6}
+#shop{background:#000d;overflow-y:auto;touch-action:pan-y;scrollbar-width:thin;gap:clamp(6px,1.4vh,14px);padding:max(18px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) 18px max(14px,env(safe-area-inset-left));box-sizing:border-box}#shop>*{flex:none}#shop h2{margin:0;font-size:clamp(26px,4.4vh,40px)}#purse b{color:#ffc34a}#shopn{min-height:1.5em;color:#ffe3a6}
 #stabs{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}#stabs button{font:inherit;font-weight:600;min-height:44px;padding:0 16px;border-radius:22px;border:1.5px solid #6b4b00;background:#000b;color:#ffc34a;cursor:pointer}#stabs [aria-pressed=true]{background:#ffb000;border-color:#ffb000;color:#140d00}
 #shopback{font:inherit;font-weight:600;min-height:48px;padding:0 28px;border-radius:24px;border:1.5px solid #ffb000;background:none;color:#ffc34a;cursor:pointer}#shopback:hover{background:#1c1300}
 #shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:10px;width:min(100%,780px)}#shelf button{font:inherit;padding:6px 6px 10px;border-radius:14px;border:1.5px solid #4a3a12;background:#000;color:#c9c2b5;cursor:pointer;min-width:0}#shelf button:hover{border-color:#ffb000}#shelf canvas{position:static;height:auto;aspect-ratio:220/180;border-radius:9px;pointer-events:none}#shelf b,#shelf span{display:block;line-height:1.35}#shelf b{color:#f4efe6;font-weight:600}#shelf span{color:#ffc34a}#shelf .own span{color:#8fd6f2}#shelf .price{color:#ffc34a!important}#shelf .far span{color:#857c6c}#shelf .on{border-color:#ffb000;background:#1c1300}
@@ -67,6 +67,7 @@ h2{margin:0 0 8px;font-size:clamp(34px,6vw,48px);line-height:1.05;font-weight:60
 
 #title{text-shadow:0 0 4px #000,0 0 10px #000;overflow-y:auto;touch-action:pan-y;scrollbar-width:none}
 #title>*{flex:none}
+@media(max-width:600px){#total .most{display:none}}
 .bar{display:flex;justify-content:space-between;align-items:baseline;width:min(100%,560px);margin:clamp(10px,1.8vh,24px) 0 4px}
 .bar h2{font-size:20px;margin:0}
 .bar span{color:#ffc34a;font-variant-numeric:tabular-nums;margin-left:auto}
@@ -146,9 +147,9 @@ h2{margin:0 0 8px;font-size:clamp(34px,6vw,48px);line-height:1.05;font-weight:60
 #duohud p{margin:0;display:flex;gap:14px;align-items:center;line-height:1.5}#duohud b{min-width:3em}#duohud .bar2{width:80px;height:6px;border-radius:3px;background:#2a2721;overflow:hidden}#duohud i{display:block;height:100%;transform-origin:0 50%;transform:scaleX(0);background:#e9e4da}
 #duohud.two{right:max(18px,env(safe-area-inset-right));display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 20px}
 #duohud.net{left:auto;right:max(14px,env(safe-area-inset-right))}#duohud.net p{gap:6px}#duohud.net b+b{margin-left:8px}#duohud.net b{min-width:0}.touch #duohud .nm{display:none}
-#langs{justify-content:safe center;background:#000c;overflow-y:auto}#langs h2{font-size:clamp(22px,3.6vw,34px);line-height:1.35}#langs h2 span{display:block}#langp{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-top:clamp(14px,4vh,36px)}#langp button{font:inherit;font-size:22px;font-weight:600;min-height:60px;min-width:170px;padding:0 26px;border-radius:30px;border:1.5px solid #8a6200;background:#000c;color:#ffc34a;cursor:pointer}#langp button:hover,#langp .now{border-color:#ffb000;background:#1c1300}
+#langs{justify-content:safe center;background:#000c;overflow-y:auto;touch-action:pan-y}#langs h2{font-size:clamp(22px,3.6vw,34px);line-height:1.35}#langs h2 span{display:block}#langp{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-top:clamp(14px,4vh,36px)}#langp button{font:inherit;font-size:22px;font-weight:600;min-height:60px;min-width:170px;padding:0 26px;border-radius:30px;border:1.5px solid #8a6200;background:#000c;color:#ffc34a;cursor:pointer}#langp button:hover,#langp .now{border-color:#ffb000;background:#1c1300}
 #langb{align-self:center;flex:none;font:inherit;min-height:40px;padding:0 20px;margin-top:clamp(8px,2.4vh,22px);border-radius:20px;border:1.5px solid #3f6d7d;background:#000b;color:#a9dcef;cursor:pointer}#langb:hover{border-color:#a9dcef}
-#home{text-shadow:0 0 4px #000,0 0 10px #000;overflow-y:auto;scrollbar-width:none}#home>*{flex:none}
+#home{text-shadow:0 0 4px #000,0 0 10px #000;overflow-y:auto;touch-action:pan-y;scrollbar-width:none}#home>*{flex:none}
 #modes{display:flex;flex-wrap:wrap;justify-content:center;gap:16px;margin-top:clamp(18px,7vh,64px);width:min(100%,600px)}#modes button{flex:1 1 240px;font:inherit;padding:clamp(14px,3.4vh,30px) 16px;border-radius:18px;border:1.5px solid #8a6200;background:#000c;color:#c9c2b5;cursor:pointer}#modes b{display:block;font-size:clamp(22px,3.4vw,28px);line-height:1.3;color:#ffc34a}#modes button:hover,#modes button:focus-visible{border-color:#ffb000;background:#1c1300}
 #tohome{align-self:center;flex:none;font:inherit;min-height:40px;padding:0 20px;margin-top:clamp(4px,.8vh,12px);border-radius:20px;border:1.5px solid #8a6200;background:#000b;color:#ffc34a;cursor:pointer}#tohome:hover{border-color:#ffc34a}
 #multi{padding-top:14px;justify-content:safe center;background:#000e;overflow-y:auto;touch-action:pan-y}#multi>*{flex:none}#multi h2{margin:0}
@@ -1148,8 +1149,8 @@ const guestSave = () => Object.assign({ stars: {}, best: {} }, store.get('campai
 let save = guestSave(), account = null, unsent = false;
 // the last ten open together, so nobody is stuck behind the first of them
 const unlocked = n => n === 1 || save.stars[n - 1] > 0 || (n > NIGHTMARE && save.stars[NIGHTMARE] > 0) || (!account && n <= (store.get('reached') || 0) + 1);
-// A level is rated with one to three stars, and that is what is saved and ranked. What a star is worth grows with the level.
-const worth = n => n > NIGHTMARE ? 10 : Math.ceil(n / 50), earned = stars => Object.entries(stars).reduce((sum, [n, k]) => sum + k * worth(+n), 0);
+// A level is rated with one to three stars, and that is what is saved and ranked. A star counts 2 in levels 1 to 5, 3 in levels 6 to 10, and so on.
+const worth = n => 1 + Math.ceil(n / 5), earned = stars => Object.entries(stars).reduce((sum, [n, k]) => sum + k * worth(+n), 0);
 const totalStars = () => earned(save.stars), allStars = () => SECTORS.reduce((sum, _, i) => sum + 3 * worth(i + 1), 0);
 const starRow = k => '\u2605'.repeat(k) + '<i>' + '\u2605'.repeat(3 - k) + '</i>';
 
@@ -1885,7 +1886,7 @@ function turnPage(to) { page = Math.max(0, Math.min(SECTORS.length / PAGE - 1, t
 function toTitle() {
   duo = null;
   phase = 'title'; paused = false; keys.clear();
-  $('total').innerHTML = '\u2605 ' + totalStars() + '<i> ' + tl('of') + ' </i><u>/</u>' + allStars();
+  $('total').innerHTML = '\u2605 ' + totalStars() + '<span class="most"><i> ' + tl('of') + ' </i><u>/</u>' + allStars() + '</span>';
   page = Math.floor((current() - 1) / PAGE); drawGrid();
   $('who').hidden = $('boardb').hidden = !hasAccounts; $('who').textContent = account || tl('Log in');
   show('title'); layoutTitle();
@@ -2029,7 +2030,7 @@ for (const n of ['pointerup', 'pointercancel']) cv.addEventListener(n, e => {
   if (e.pointerId !== stick.id) return;
   stick.id = null;
 });
-document.addEventListener('touchmove', e => { if (!e.target.closest('#title,#account,#board,#multi')) e.preventDefault(); }, { passive: false });
+document.addEventListener('touchmove', e => { if (!e.target.closest('#title,#account,#board,#multi,#shop,#home,#langs')) e.preventDefault(); }, { passive: false });
 
 $('grid').onclick = e => { const b = e.target.closest('button'); if (b) begin(+b.dataset.n); };
 $('back').onclick = () => turnPage(page - 1);
