@@ -61,7 +61,7 @@ h2{margin:0 0 8px;font-size:clamp(34px,6vw,48px);line-height:1.05;font-weight:60
 
 #title{text-shadow:0 0 4px #000,0 0 10px #000;overflow-y:auto;touch-action:pan-y;scrollbar-width:none}
 #title>*{flex:none}
-.bar{display:flex;justify-content:space-between;align-items:baseline;width:min(100%,560px);margin:clamp(10px,2.4vh,24px) 0 6px}
+.bar{display:flex;justify-content:space-between;align-items:baseline;width:min(100%,560px);margin:clamp(10px,1.8vh,24px) 0 4px}
 .bar h2{font-size:20px;margin:0}
 .bar span{color:#ffc34a;font-variant-numeric:tabular-nums;margin-left:auto}
 #who{min-width:0;flex:0 1 auto;font:inherit;color:#f4efe6;background:none;border:0;padding:10px 0 10px 18px;margin:-10px 0;cursor:pointer;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#6b4b00;max-width:11em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -82,10 +82,10 @@ h2{margin:0 0 8px;font-size:clamp(34px,6vw,48px);line-height:1.05;font-weight:60
 #pager button:disabled{color:#4a453b;cursor:default}
 #total{white-space:nowrap;flex:none}#total i,#total u{font-style:normal;text-decoration:none}#total u{display:none}
 @media(max-width:600px){#pager .wide,#total i{display:none}#total u{display:inline}}
-#grid{width:min(100%,560px);display:grid;gap:clamp(6px,1.4vh,14px)}
+#grid{width:min(100%,560px);display:grid;gap:clamp(4px,.9vh,14px)}
 #grid h3{margin:0 0 4px;font-size:14px;font-weight:400;color:#a39c8f;text-align:left}
 #grid div{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
-#grid button{font:inherit;font-size:20px;font-weight:600;line-height:1.1;height:clamp(46px,6vh,58px);padding:0;border-radius:10px;border:1.5px solid #6b4b00;background:#0d0900;color:#ffc34a;cursor:pointer;font-variant-numeric:tabular-nums}
+#grid button{font:inherit;font-size:20px;font-weight:600;line-height:1.1;height:clamp(44px,5.3vh,58px);padding:0;border-radius:10px;border:1.5px solid #6b4b00;background:#0d0900;color:#ffc34a;cursor:pointer;font-variant-numeric:tabular-nums}
 #grid button:hover:enabled{border-color:#ffb000}
 #grid button.hard:enabled{border-color:#8a1f1f;background:#140404;color:#ff6b6b}
 #grid button.now:enabled{background:#ffb000;border-color:#ffb000;color:#140d00}
@@ -135,6 +135,19 @@ h2{margin:0 0 8px;font-size:clamp(34px,6vw,48px);line-height:1.05;font-weight:60
 #throw svg{width:24px;height:30px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round}
 #throw:disabled{opacity:.3}
 #throw kbd{position:absolute;left:50%;top:-30px;min-width:24px;padding:0 5px;box-sizing:border-box;transform:translateX(-50%);border:1.5px solid #a9dcef;border-radius:6px;font:inherit;font-size:14px;line-height:21px}
+#duohud{position:absolute;top:calc(max(8px,env(safe-area-inset-top)) + 58px);left:max(18px,env(safe-area-inset-left));font-size:14px;color:#a39c8f;pointer-events:none}
+#duohud p{margin:0;display:flex;gap:14px;align-items:center;line-height:1.5}#duohud b{min-width:3em}#duohud .bar2{width:80px;height:6px;border-radius:3px;background:#2a2721;overflow:hidden}#duohud i{display:block;height:100%;transform-origin:0 50%;transform:scaleX(0);background:#e9e4da}
+#duohud.two{right:max(18px,env(safe-area-inset-right));display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 20px}
+#duohud.net{left:auto;right:max(14px,env(safe-area-inset-right))}#duohud.net p{gap:6px}
+#modes{display:flex;gap:10px;margin-top:clamp(6px,1vh,14px)}#modes button{font:inherit;font-weight:600;min-height:40px;padding:0 22px;border-radius:22px;border:1.5px solid #8a6200;background:#000b;color:#ffc34a;cursor:pointer}#modes button.on{background:#ffb000;border-color:#ffb000;color:#140d00}
+#multi{padding-top:14px;justify-content:safe center;background:#000e;overflow-y:auto;touch-action:pan-y}#multi>*{flex:none}#multi h2{margin:0}
+.pair{display:flex;gap:10px;justify-content:center;margin-top:14px}.pair button{font:inherit;font-weight:600;min-height:44px;min-width:120px;padding:0 20px;border-radius:22px;border:1.5px solid #8a6200;background:none;color:#ffc34a;cursor:pointer}.pair button.on{background:#ffb000;border-color:#ffb000;color:#140d00}.pair button:disabled{border-color:#2f2a20;color:#6d675c;cursor:default}
+#mwhat{margin-top:12px!important;color:#c9c2b5}#mkeys{margin-top:12px;display:grid;gap:4px;color:#c9c2b5}#mkeys b{color:#f4efe6}#mkeys .pink{color:#ff8ce6}
+#mroom{margin-top:12px;display:grid;justify-items:center;gap:10px}#mcode{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:center}#mcode input{font:inherit;font-size:18px;letter-spacing:3px;text-transform:uppercase;text-align:center;width:8em;height:44px;border-radius:10px;border:1.5px solid #6b4b00;background:#0d0900;color:#f4efe6;user-select:text;-webkit-user-select:text;touch-action:auto}
+#mroom .act{font:inherit;font-weight:600;min-height:44px;padding:0 20px;border-radius:22px;border:1.5px solid #ffb000;background:none;color:#ffc34a;cursor:pointer}#mopen{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center}#mroomcode{font-size:34px;letter-spacing:6px;font-weight:600;color:#f4efe6;user-select:text;-webkit-user-select:text;margin-right:8px}
+#mnote{min-height:1.5em;color:#ffe8b2}#mgrid{width:min(100%,460px);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:10px}
+#mgrid button{font:inherit;font-size:20px;font-weight:600;line-height:1.1;height:54px;padding:0;border-radius:10px;border:1.5px solid #6b4b00;background:#0d0900;color:#ffc34a;cursor:pointer;font-variant-numeric:tabular-nums}#mgrid button:hover:enabled{border-color:#ffb000}#mgrid button:disabled{border-color:#25211a;color:#5c564b;cursor:default}#mgrid .st{letter-spacing:0}
+#multi .row{margin:14px 0}#multi .row button:first-child{background:none;color:#ffc34a}
 #pad{position:absolute;left:max(16px,env(safe-area-inset-left));bottom:max(16px,env(safe-area-inset-bottom));width:124px;height:124px;border-radius:50%;border:1.5px solid #6e6a62;background:#0008;pointer-events:none;visibility:hidden;display:none}
 .touch #pad{display:block}
 #sneak{position:absolute;right:max(18px,env(safe-area-inset-right));bottom:calc(max(20px,env(safe-area-inset-bottom)) + 78px);width:68px;height:56px;border-radius:28px;border:1.5px solid #c9c4ba;background:#000a;color:#f4efe6;font:inherit;font-size:15px;font-weight:600;padding:0;cursor:pointer;touch-action:none}
@@ -201,6 +214,7 @@ body.lesson.touch #hint{top:calc(max(8px,env(safe-area-inset-top)) + 86px)}
     <button id="mute" aria-label="Toggle sound"><svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="wave" d="M15.5 9a4.5 4.5 0 0 1 0 6M18.3 6.5a8 8 0 0 1 0 11"/><path class="cross" d="M16 9.5l5 5m0-5l-5 5"/></svg></button></div>
 </header>
 <div id="kit" hidden><span>Panic<div><i id="panic"></i></div></span><span id="doorKeys"></span></div>
+<div id="duohud" hidden></div>
 <button id="throw" hidden aria-label="Throw bottle"><span id="knob"><svg viewBox="0 0 24 30"><path d="M9.5 2h5v8c3 2 4 4 4 7v11h-13V17c0-3 1-5 4-7z"/></svg><span id="left"></span></span><kbd class="keys" id="bkey">E</kbd><u></u></button>
 <button id="sneak" aria-pressed="false" hidden>Sneak<u></u></button>
 <div id="pad" aria-hidden="true"><i></i><u></u></div>
@@ -213,12 +227,27 @@ body.lesson.touch #hint{top:calc(max(8px,env(safe-area-inset-top)) + 86px)}
 <main class="screen" id="title">
   <h1 class="sr">ESCAPE THE DARKNESS</h1>
   <p class="tag">PRISON BREAKOUT — MOVE IN THE SHADOWS</p>
+  <div id="modes"><button class="on" aria-current="true">Single player</button><button id="tomulti">Multiplayer</button></div>
   <div class="bar"><div id="pager"><button id="back" aria-label="Earlier levels">‹</button><h2><span class="wide">Levels </span><b id="range"></b></h2><button id="fore" aria-label="Later levels">›</button></div><span id="total"></span><button id="who" hidden></button><button class="full" aria-label="Full screen"><svg viewBox="0 0 24 24"><path class="grow" d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/><path class="shrink" d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5"/></svg></button></div>
   <div id="grid"></div>
   <div id="extras"><div id="lessons"><span>Tutorial</span><button data-n="-1">1 Sneak</button><button data-n="-2">2 Listen</button><button data-n="-3">3 Throw</button></div><button id="boardb" hidden>Leaderboard</button></div>
   <p class="how keys" style="max-width:none"><b>WASD</b> or <b>arrows</b> to move, <b>Shift</b> to sneak, <b>E</b> or <b>right Ctrl</b> then <b>click</b> to throw a bottle.</p>
   <p class="how drag" id="howto"><b>Stick</b> to move, tap <b>Sneak</b> to be silent. Drag the <b>bottle</b> to throw. <b>Pinch</b> to zoom.</p>
 </main>
+
+<section class="screen" id="multi" hidden>
+  <h2>Multiplayer</h2>
+  <div class="pair"><button id="mrace">Race</button><button id="mteam">Team</button></div>
+  <p id="mwhat"></p>
+  <div class="pair" id="mhow"><button id="msame">Same device</button><button id="monline">Online</button></div>
+  <div id="mkeys"><span><b>White</b>: <b>WASD</b> to move, left <b>Shift</b> to sneak, <b>E</b> to throw ahead</span><span><b class="pink">Pink</b>: <b>arrows</b> to move, right <b>Shift</b> to sneak, <b>Enter</b> to throw ahead</span></div>
+  <div id="mroom"><div id="mstart"><button id="mcreate" class="act">Create a room</button></div>
+    <form id="mcode"><label class="sr" for="mcodein">Room code</label><input id="mcodein" maxlength="8" placeholder="CODE" autocomplete="off" autocapitalize="characters" spellcheck="false"><button class="act" type="submit">Join</button></form>
+    <div id="mopen"><span id="mroomcode"></span><button id="mlink" class="act">Copy link</button><button id="mleave" class="act">Leave room</button></div>
+    <p id="mnote" role="status"></p></div>
+  <div id="mgrid"></div>
+  <div class="row"><button id="mback">Back</button></div>
+</section>
 
 <section class="screen" id="pause" hidden>
   <h2>Paused</h2>
@@ -666,7 +695,7 @@ function rng(a) {                               // mulberry32: same seed, same s
    be reached; extra links add loops. Hazards then go on the links of the critical route. */
 function generate(n) {
   if (n <= 0) return lesson(-n);
-  const S = SECTORS[n - 1], rand = rng(S.seed * 7919 + (S.as || n)), int = k => Math.floor(rand() * k);
+  const S = n > RACE ? duoSpec(n) : SECTORS[n - 1], rand = rng(S.seed * 7919 + (S.as || n)), int = k => Math.floor(rand() * k);
   const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = int(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   const P = 6, { w, h } = S, cols = w * P + 1, rows = h * P + 1, count = w * h;
   const wall = new Uint8Array(cols * rows).fill(1), carve = (c, r) => { if (c > 0 && r > 0 && c < cols - 1 && r < rows - 1) wall[r * cols + c] = 0; };
@@ -700,6 +729,12 @@ function generate(n) {
 
   // carve rooms and corridors
   const size = Array.from({ length: count }, (_, id) => stops.includes(id) ? 1 : [0, 1, 1, 2, 2][int(5)]);
+  const same = (l, m) => l.includes(m[0]) && l.includes(m[1]), gated = [];
+  if (S.gates) {                                // on links with no way round, spread along the route
+    const cut = route.slice(1).map((v, i) => [route[i], v]).filter((l, i, all) => all.findIndex(m => same(l, m)) === i && reach(start, l).dist.some(d => d < 0));
+    for (let k = 0; k < S.gates; k++) { const l = cut[Math.floor((k + .5) * cut.length / S.gates)]; if (l && !gated.includes(l)) gated.push(l); }
+    for (const id of gated.flat()) size[id] = Math.max(1, size[id]);
+  }
   for (let id = 0; id < count; id++) for (let y = -size[id]; y <= size[id]; y++) for (let x = -size[id]; x <= size[id]; x++) carve(cx(id) + x, cy(id) + y);
   for (const [a, b] of links) {
     const flat = cy(a) === cy(b), wide = rand() < .3, nook = rand() < .6 ? (rand() < .5 ? 1 : -1) : 0;
@@ -709,9 +744,9 @@ function generate(n) {
   }
 
   // hazards: one per link, critical route first, never on the first link
-  const same = (l, m) => l.includes(m[0]) && l.includes(m[1]);
-  const used = links.filter(l => route.some((v, i) => i && same(l, [v, route[i - 1]])) && !l.includes(start));
-  const pool = [...shuffle(used), ...shuffle(links.filter(l => !used.includes(l) && !l.includes(start)))];
+  const free = gated.length ? links.filter(l => !gated.some(g => same(l, g))) : links;
+  const used = free.filter(l => route.some((v, i) => i && same(l, [v, route[i - 1]])) && !l.includes(start));
+  const pool = [...shuffle(used), ...shuffle(free.filter(l => !used.includes(l) && !l.includes(start)))];
   const mid = ([a, b]) => ({ c: (cx(a) + cx(b)) / 2, r: (cy(a) + cy(b)) / 2, flat: cy(a) === cy(b) });
   const open = (c, r) => !wall[r * cols + c];
   const across = (c, r, flat) => {              // every floor tile across a corridor at one point
@@ -720,6 +755,10 @@ function generate(n) {
     for (; open(c + dc * k, r + dr * k); k++) out.push({ c: c + dc * k, r: r + dr * k });
     return out;
   };
+  const taken = new Set(), gates = gated.map(l => {                       // one plate on each side, in a corner no patrol walks through
+    const m = mid(l), plates = l.map(id => { const q = [[-1, -1], [1, 1], [-1, 1], [1, -1]].map(([x, y]) => ({ c: cx(id) + x, r: cy(id) + y })).find(q => !taken.has(q.r * cols + q.c)); taken.add(q.r * cols + q.c); return q; });
+    return { tiles: across(m.c, m.r, m.flat), plates };
+  });
   const posts = [], lasers = [], creaks = [], cables = [], radios = [], patrols = [], drones = [];
   for (let k = 0; k < S.post; k++) {            // a post guard may only block a link that has a way round
     const i = pool.findIndex(l => used.includes(l) && reach(start, l).dist.every(d => d >= 0) && !l.includes(exit));
@@ -734,7 +773,7 @@ function generate(n) {
     for (const o of [-1, 0, 1]) for (const t of across(m.c + (m.flat ? o : 0), m.r + (m.flat ? 0 : o), m.flat))
       if (!creaks.some(q => q.c === t.c && q.r === t.r)) creaks.push(t);
   }
-  const rooms = shuffle(order.filter(id => size[id] && !stops.includes(id)));
+  const rooms = shuffle(order.filter(id => size[id] && !stops.includes(id) && !gated.some(l => l.includes(id))));
   for (const id of rooms.slice(0, S.radio)) radios.push({ c: cx(id) + size[id] * (rand() < .5 ? 1 : -1), r: cy(id) + size[id] * (rand() < .5 ? 1 : -1) });
   for (const id of shuffle(rooms.filter(id => size[id] === 2)).slice(0, S.cable)) {   // cables keep off the middle lines, so rooms stay passable
     const t = { c: cx(id) + (rand() < .5 ? 1 : -1), r: cy(id) + (rand() < .5 ? 1 : -1) };
@@ -749,7 +788,7 @@ function generate(n) {
   // the exit door goes in a solid wall of the last room, mid-wall if it can
   const doors = [0, -1, 1].flatMap(o => [[1, 0], [0, -1], [0, 1], [-1, 0]].map(([dx, dy]) => ({ c: cx(exit) + dx + (dy ? o : 0), r: cy(exit) + dy + (dx ? o : 0), dx, dy })));
   const door = doors.find(q => !open(q.c + q.dx, q.r + q.dy));
-  return { ...S, cols, rows, wall, start: spot(start), exit: door, doorKeys: stops.slice(1, -1).map(spot), posts, lasers, creaks, cables, radios, patrols, drones };
+  return { ...S, cols, rows, wall, start: spot(start), exit: door, doorKeys: stops.slice(1, -1).map(spot), posts, lasers, creaks, cables, radios, patrols, drones, gates };
 }
 
 /* ───────── State ───────── */
@@ -759,6 +798,7 @@ const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 let W = 0, H = 0, dpr = 1, now = 0;
 let phase = 'title', paused = false, phaseT = 0;
 let L = null, li = 1, time = 0;
+let duo = null, mate = null, tally = [0, 0];     // a game for two: { mode, k, net, host }, the other player, races won
 let player, enemies, waves, ripples, ghosts, light, cold, sparkT, beatT, catcher, bottle;
 const keys = new Set();
 const stick = { id: null, x0: 0, y0: 0, x: 0, y: 0 };
@@ -926,6 +966,7 @@ function turned(G) {
   const out = { ...G, flipped: true, cols: G.rows, rows: G.cols, wall, start: flip(G.start), exit: { ...flip(G.exit), dx: G.exit.dy, dy: G.exit.dx } };
   for (const k of ['doorKeys', 'posts', 'creaks', 'cables', 'radios']) out[k] = G[k].map(flip);
   for (const k of ['patrols', 'drones']) out[k] = G[k].map(p => p.map(flip));
+  if (G.gates) out.gates = G.gates.map(g => ({ tiles: g.tiles.map(flip), plates: g.plates.map(flip) }));
   out.lasers = G.lasers.map(l => ({ ...l, x0: l.y0, y0: l.x0, x1: l.y1, y1: l.x1 }));
   return out;
 }
@@ -967,6 +1008,7 @@ function loadLevel(n) {
   if (!stick.fixed) stick.id = null;            // a thumb on the fixed stick keeps steering after a restart
   fit();
   if (demo) return;
+  if (duo) return duoLoaded(n);
   $('lv').textContent = n < 0 ? 'Tutorial ' + -n : 'Level ' + n; $('nm').textContent = n < 0 ? LESSONS[-n - 1].name : CHAPTERS[Math.floor((n - 1) / 5)];
   $('hint').textContent = spoken(L.steps ? L.steps[0][0] : TIPS[n] || '');
   $('hint').style.opacity = 1;
@@ -991,6 +1033,7 @@ function turnLevel() {
   if (was[3]) pause(true);
 }
 function kit() {
+  if (duo) return duoKit();
   $('doorKeys').textContent = L.keys ? (L.keys > 1 ? 'Keys ' : 'Key ') + (L.keys - L.doorKeys.length) + ' of ' + L.keys : '';
   $('left').textContent = player.bottles; $('throw').disabled = !player.bottles;
 }
@@ -1102,7 +1145,7 @@ function trailTo(e, x, y) {                    // shortest way through the tiles
   for (let a = from; ; a = next.get(a)) { out.push({ x: (a % L.cols + .5) * T, y: (Math.floor(a / L.cols) + .5) * T }); if (a === goal) return out; }
 }
 function alertTo(e, x, y) {
-  if (e.kind === 'radio') return;
+  if (e.kind === 'radio' || duo && !duo.host) return;
   const t = trailTo(e, x, y);
   if (t) { e.trail = t; e.mode = 'hunt'; e.wait = 0; }
 }
@@ -1147,6 +1190,7 @@ function mouseAim(on) {
 }
 function dropAim() { mouseAim(false); aim.id = null; $('throw').classList.remove('aim'); $('knob').style.transform = ''; }
 function throwBottle(a = player.a, reach = THROW) {
+  if (duo) return duoThrow(player, a, reach);
   if (phase !== 'play' || paused || !player.bottles || bottle) return;
   player.bottles--; oops();                     // in the tutorial only: a throw that works ends the step anyway
   const dx = Math.cos(a), dy = Math.sin(a); let d = 0;
@@ -1158,6 +1202,51 @@ function ownRipple() {
   const field = soundField(player.x, player.y, HEAR);
   ripples.push({ x: player.x, y: player.y, max: HEAR, speed: 330, age: 0, field });
   emit(player.x, player.y, HEAR, 330, { field, own: true, ice: true, rings: 0, gain: STEP_LIGHT, fade: STEP_FADE });
+}
+
+function stir(dt) {                             // everything that is not a player; returns how near the nearest guard is
+  // enemies move and make noise
+  let near = Infinity;
+  for (const e of enemies) {
+    e.t += dt;
+    if (e.kind === 'radio') {
+      if (e.t < BURST_EVERY) continue;
+      e.t -= BURST_EVERY;
+      e.field = e.field || soundField(e.x, e.y, 1100);     // sentries never move, so reuse it
+      emit(e.x, e.y, 1100, 620, { from: e, field: e.field, rings: 3, crackle: true });
+      ghost(e); Snd.radio(e.x, e.y);
+      continue;
+    }
+    if (duo && !duo.host) glide(e, dt); else moveEnemy(e, dt);
+    near = Math.min(near, Math.hypot(e.x - player.x, e.y - player.y));
+    const hot = e.mode === 'hunt';
+    if (e.kind === 'drone') {
+      if (e.t >= (hot ? .22 : .4)) { e.t = 0; emit(e.x, e.y, 105, 420, { from: e, gain: .6, rings: 1 }); ghost(e, .8); Snd.click(e.x, e.y, hot); }
+    } else if (e.t >= STEP_EVERY) {
+      e.t -= STEP_EVERY; e.foot = -e.foot;
+      emit(e.x, e.y, 215, 330, { from: e }); ghost(e); Snd.guardStep(e.x, e.y);
+    }
+  }
+  // a passing wave gives away any enemy it washes over; loud ones also draw them in
+  for (const w of waves) for (const e of enemies)
+    if (e !== w.from && !w.hit.has(e) && w.age * w.speed < w.max && fieldAt(w.field, e.x, e.y) <= w.age * w.speed) {
+      w.hit.add(e); if (!w.dark) ghost(e, .8);
+      if (w.lure) alertTo(e, w.x, w.y);
+    }
+
+  // lasers zap as they switch on, which is the moment they can be seen
+  for (const l of L.lasers) {
+    const on = laserOn(l, time);
+    if (on && !l.was) { emit(l.x, l.y, 78, 300, { gain: .7, rings: 1 }); Snd.zap(l.x, l.y); }
+    l.was = on;
+  }
+  // live cables crackle one at a time
+  if (L.cables.length && (sparkT -= dt) <= 0) {
+    sparkT = .7 + Math.random() * .6;
+    const c = L.cables[Math.floor(Math.random() * L.cables.length)];
+    emit(c.x, c.y, 62, 260, { gain: .55, rings: 1 }); Snd.spark(c.x, c.y);
+  }
+  return near;
 }
 
 function update(dt) {
@@ -1173,6 +1262,7 @@ function update(dt) {
   }
   if (phase === 'won') { if (phaseT > 1.4) results(); return; }
   if (phase !== 'play') return;
+  if (duo) return updateDuo(dt);
 
   time += dt;
   if (!L.steps && time > 9 && !(time - L.told < 2.5)) { $('hint').style.opacity = 0; if (TIPS[li] && !L.grown && !pinch.on) growMap(); }
@@ -1206,47 +1296,7 @@ function update(dt) {
     emit(bottle.x, bottle.y, LURE, 420, { lure: true, ice: true, rings: 3 }); Snd.smash(bottle.x, bottle.y); bottle = null;
   }
 
-  // enemies move and make noise
-  let near = Infinity;
-  for (const e of enemies) {
-    e.t += dt;
-    if (e.kind === 'radio') {
-      if (e.t < BURST_EVERY) continue;
-      e.t -= BURST_EVERY;
-      e.field = e.field || soundField(e.x, e.y, 1100);     // sentries never move, so reuse it
-      emit(e.x, e.y, 1100, 620, { from: e, field: e.field, rings: 3, crackle: true });
-      ghost(e); Snd.radio(e.x, e.y);
-      continue;
-    }
-    moveEnemy(e, dt);
-    near = Math.min(near, Math.hypot(e.x - player.x, e.y - player.y));
-    const hot = e.mode === 'hunt';
-    if (e.kind === 'drone') {
-      if (e.t >= (hot ? .22 : .4)) { e.t = 0; emit(e.x, e.y, 105, 420, { from: e, gain: .6, rings: 1 }); ghost(e, .8); Snd.click(e.x, e.y, hot); }
-    } else if (e.t >= STEP_EVERY) {
-      e.t -= STEP_EVERY; e.foot = -e.foot;
-      emit(e.x, e.y, 215, 330, { from: e }); ghost(e); Snd.guardStep(e.x, e.y);
-    }
-  }
-  // a passing wave gives away any enemy it washes over; loud ones also draw them in
-  for (const w of waves) for (const e of enemies)
-    if (e !== w.from && !w.hit.has(e) && w.age * w.speed < w.max && fieldAt(w.field, e.x, e.y) <= w.age * w.speed) {
-      w.hit.add(e); if (!w.dark) ghost(e, .8);
-      if (w.lure) alertTo(e, w.x, w.y);
-    }
-
-  // lasers zap as they switch on, which is the moment they can be seen
-  for (const l of L.lasers) {
-    const on = laserOn(l, time);
-    if (on && !l.was) { emit(l.x, l.y, 78, 300, { gain: .7, rings: 1 }); Snd.zap(l.x, l.y); }
-    l.was = on;
-  }
-  // live cables crackle one at a time
-  if (L.cables.length && (sparkT -= dt) <= 0) {
-    sparkT = .7 + Math.random() * .6;
-    const c = L.cables[Math.floor(Math.random() * L.cables.length)];
-    emit(c.x, c.y, 62, 260, { gain: .55, rings: 1 }); Snd.spark(c.x, c.y);
-  }
+  const near = stir(dt);
 
   // panic and heartbeat
   player.panic = Math.max(0, player.panic + panicRate(near, speed) * dt);
@@ -1457,10 +1507,12 @@ async function logOut() {
 
 /* ───────── Screens ───────── */
 function show(id) {
-  for (const s of ['title', 'pause', 'end', 'account', 'board']) $(s).hidden = s !== id;
+  for (const s of ['title', 'pause', 'end', 'account', 'board', 'multi']) $(s).hidden = s !== id;
   $('pad').style.visibility = id === 'hud' ? 'visible' : 'hidden';
   $('hud').hidden = $('kit').hidden = id !== 'hud' && id !== 'pause';
   $('throw').hidden = $('sneak').hidden = id !== 'hud';
+  $('duohud').hidden = !duo || id !== 'hud' && id !== 'pause'; $('duohud').className = duo?.net ? 'net' : 'two';
+  if (shared()) $('kit').hidden = $('throw').hidden = true;
   $('skip').hidden = id !== 'hud' || !L.steps; boxed = '';      // placed again with the text box
   $('alert').hidden = true;
   if (id !== 'hud') $('coach').hidden = $('film').hidden = true;
@@ -1485,6 +1537,7 @@ function drawGrid() {
 }
 function turnPage(to) { page = Math.max(0, Math.min(SECTORS.length / PAGE - 1, to)); drawGrid(); }
 function toTitle() {
+  duo = null;
   if (li < 0) store.set('tutored', true);       // skipped or left: do not open it by itself again
   phase = 'title'; paused = false; keys.clear();
   $('total').innerHTML = '\u2605 ' + totalStars() + '<i> of </i><u>/</u>' + SECTORS.length * 3;
@@ -1494,15 +1547,19 @@ function toTitle() {
   if (!demo) startDemo();
 }
 function begin(n) {
+  duo = null;
   Object.assign(coach, { caught: [], wrong: 0, stuck: 0 }); Snd.unlock(); keys.clear(); setSneak(false); loadLevel(n); }
 function pause(on) {
   if (phase !== 'play' || paused === on) return;
   paused = on; keys.clear(); stick.id = null; dropAim();
+  $('again').hidden = !!duo && !duo.host; $('quit').textContent = duo && !duo.host ? 'Leave' : 'All levels'; $('resume').nextElementSibling.textContent = duo?.net ? 'Restart race' : 'Restart level';
   show(on ? 'pause' : 'hud');
   if (!on) Snd.unlock();
 }
 function results() {
   if (demo) return loadLevel(0);
+  if (duo) return duoResults();
+  $('replay').hidden = false; $('menu').textContent = 'All levels';
   if (li < 0 && li > -LESSONS.length) return begin(li - 1);                // the tutorials follow each other
   if (li < 0) store.set('tutored', true);
   phase = 'end';
@@ -1525,19 +1582,21 @@ const MOVE = ['KeyW', 'KeyA', 'KeyS', 'KeyD', 'ArrowUp', 'ArrowDown', 'ArrowLeft
 addEventListener('keydown', e => {
   // right Ctrl takes out the bottle, so arrows and Shift must keep working while it is held
   if (e.metaKey || e.altKey || e.ctrlKey && !(phase === 'play' && /^(ControlRight|Arrow|Shift)/.test(e.code))) return;
+  if (!$('multi').hidden) { if (e.code === 'Escape') leaveMulti(); return; }
   if (!$('account').hidden || !$('board').hidden) { if (e.code === 'Escape') goBack(); return; }       // typing a name must not steer the game
   if (MOVE.includes(e.code)) {
     keys.add(e.code);
     if (e.code.startsWith('Arrow')) e.preventDefault();
-    if (phase === 'play' && !e.code.startsWith('Shift') && arrows !== e.code.startsWith('Arrow')) useKeys(!arrows);
+    if (phase === 'play' && !shared() && !e.code.startsWith('Shift') && arrows !== e.code.startsWith('Arrow')) useKeys(!arrows);
   }
   if (e.repeat) return;
   if (!MOVE.includes(e.code) && !['KeyE', 'ControlRight', 'KeyM', 'KeyP', 'KeyR', 'Escape'].includes(e.code)) oops();
   if (e.code === 'KeyM') Snd.toggle();
-  if (e.code === 'KeyE' || e.code === 'ControlRight') mouseAim(!mouse.on);
+  if (shared()) { if (e.code === 'KeyE') duoThrow(player); if (e.code === 'Enter') duoThrow(mate); }      // not Ctrl: with W it would close the tab
+  else if (e.code === 'KeyE' || e.code === 'ControlRight') mouseAim(!mouse.on);
   if (e.code === 'Escape' && mouse.on) return mouseAim(false);
   if ((e.code === 'Escape' || e.code === 'KeyP') && phase === 'play') pause(!paused);
-  if (e.code === 'KeyR' && phase === 'play') loadLevel(li);
+  if (e.code === 'KeyR' && phase === 'play' && !duo) loadLevel(li);
   if (phase === 'title' && e.code.startsWith('Arrow')) {                          // arrows walk the sector grid
     const n = Math.max(0, document.activeElement.dataset.n || current()) + { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -5, ArrowDown: 5 }[e.code];
     if (n >= 1 && n <= SECTORS.length && unlocked(n)) {
@@ -1546,14 +1605,14 @@ addEventListener('keydown', e => {
     }
   }
   if ((e.code === 'Enter' || e.code === 'Space') && document.activeElement.tagName !== 'BUTTON') {
-    if (phase === 'title') begin(current()); else if (phase === 'end') $(li < SECTORS.length ? 'next' : 'menu').click(); else if (paused) pause(false);
+    if (phase === 'title') begin(current()); else if (duo) { if (paused) pause(false); } else if (phase === 'end') $(li < SECTORS.length ? 'next' : 'menu').click(); else if (paused) pause(false);
     e.preventDefault();
   }
 });
-addEventListener('keyup', e => keys.delete(e.code));
+addEventListener('keyup', e => { keys.delete(e.code); if (!e.shiftKey) { keys.delete('ShiftLeft'); keys.delete('ShiftRight'); } });      // Windows can miss one of two Shifts going up
 for (const n of ['keydown', 'pointerup']) addEventListener(n, () => { if (phase !== 'title') Snd.unlock(); });
-addEventListener('blur', () => { keys.clear(); pause(true); });
-document.addEventListener('visibilitychange', () => { if (document.hidden) pause(true); });
+addEventListener('blur', () => { keys.clear(); if (!duo?.net) pause(true); });
+document.addEventListener('visibilitychange', () => { if (duo?.net) netSend(); else if (document.hidden) pause(true); });
 addEventListener('gesturestart', e => e.preventDefault());                  // stops iPhone page zoom
 addEventListener('contextmenu', e => { if (e.target.tagName !== 'INPUT') e.preventDefault(); });
 
@@ -1562,7 +1621,7 @@ setTouch(matchMedia('(pointer: coarse)').matches);
 const fingers = new Map(), pinch = { on: false, d: 1, z: 1 };
 const spread = () => { const [a, b] = [...fingers.values()]; return Math.hypot(a.x - b.x, a.y - b.y) || 1; };
 cv.addEventListener('pointerdown', e => {
-  Snd.unlock();
+  Snd.unlock(); if (shared()) return;
   const thumb = e.pointerType !== 'mouse' && isTouch(), playing = phase !== 'title' && phase !== 'end' && !paused;
   if (thumb && playing) {
     const h = padHome();
@@ -1603,15 +1662,16 @@ for (const n of ['pointerup', 'pointercancel']) cv.addEventListener(n, e => {
   if (e.pointerId !== stick.id) return;
   stick.id = null;
 });
-document.addEventListener('touchmove', e => { if (!e.target.closest('#title,#account,#board')) e.preventDefault(); }, { passive: false });
+document.addEventListener('touchmove', e => { if (!e.target.closest('#title,#account,#board,#multi')) e.preventDefault(); }, { passive: false });
 
 $('grid').onclick = e => { const b = e.target.closest('button'); if (b) begin(+b.dataset.n); };
 $('back').onclick = () => turnPage(page - 1);
 $('fore').onclick = () => turnPage(page + 1);
-$('next').onclick = () => begin(li > 0 ? li + 1 : current());
+$('next').onclick = () => duo ? pick(duo.mode, duo.k + 1) : begin(li > 0 ? li + 1 : current());
 $('lessons').onclick = e => { const b = e.target.closest('button'); if (b) begin(+b.dataset.n); };
-$('replay').onclick = () => begin(li);
-$('menu').onclick = $('skip').onclick = toTitle;
+$('replay').onclick = () => duo ? pick(duo.mode, duo.k) : begin(li);
+const quit = () => !duo ? toTitle() : duo.host ? openMulti() : closeRoom();
+$('menu').onclick = $('skip').onclick = quit;
 $('who').onclick = () => openAccount();
 $('accf').onsubmit = e => { e.preventDefault(); submitAccount(); };
 $('accswap').onclick = () => openAccount(!joining, toBoard);
@@ -1668,8 +1728,8 @@ for (const b of document.querySelectorAll('.full')) b.onclick = async () => {
 };
 for (const n of ['fullscreenchange', 'webkitfullscreenchange']) document.addEventListener(n, () => document.body.classList.toggle('isfull', !!inFull()));
 $('resume').onclick = () => pause(false);
-$('again').onclick = () => loadLevel(li);
-$('quit').onclick = toTitle;
+$('again').onclick = () => duo ? pick(duo.mode, duo.k) : loadLevel(li);
+$('quit').onclick = quit;
 $('mute').onclick = e => { Snd.toggle(); e.currentTarget.blur(); };
 $('pbtn').onclick = () => pause(!paused);
 
@@ -1686,13 +1746,14 @@ function fit() {
   cam.top = !touch ? 70 : low ? 60 : 92; cam.end = !touch ? 70 : low ? 6 : H - pad.top + 18;       // room for the bars above and below
   cam.left = touch && low ? pad.right + 8 : 0; cam.right = touch && low ? 94 : 0;                // the stick on one side, the bottle on the other
   if (L.steps) { cam.top = low ? 116 : touch ? H < 700 ? 246 : 280 : 216; if (!touch) cam.end = H < 700 ? 180 : 230; else if (!low) cam.end += 40; }     // room for the big text and the keyboard
+  if (duo) cam.top = low ? 92 : 118;
   if (TIPS[li] && !L.grown) {                   // keep the map clear of the text that explains something new
     const h = $('hint'), was = h.textContent; h.textContent = spoken(TIPS[li]); boxHint();
     cam.top = Math.max(cam.top, h.getBoundingClientRect().bottom + 8);
     h.textContent = was; boxHint();
   }
   const all = Math.min((touch ? W - (low ? cam.left + cam.right : 8) : W) / (L.w - T), (H - cam.top - cam.end) / (L.h - T), 2.2);
-  cam.base = touch || all >= .5 ? all : Math.max(all, Math.min(1.15, Math.min(W, H) / 370));   // phones see it all; small windows follow you
+  cam.base = touch || shared() || all >= .5 ? all : Math.max(all, Math.min(1.15, Math.min(W, H) / 370));   // phones see it all; small windows follow you
   if (demo) cam.base = Math.min(W / (L.w - T), H / (L.h - T));
   zoomTo(touch && !demo ? cam.z : 1);
   cam.x = cam.y = null;
@@ -1724,7 +1785,7 @@ function growMap() {                            // the text is gone: the map gli
 function moveCam(dt) {
   const q = L.glide; if (q) cam.s = cam.base * cam.z;
   if (demo) { cam.x = (L.w - W / cam.s) / 2; cam.y = (L.h - H / cam.s) / 2; return; }
-  const vw = W / cam.s, vh = H / cam.s, own = isTouch() || L.steps || TIPS[li] && !L.grown, top = (own ? cam.top : 92) / cam.s, end = (own ? cam.end : 92) / cam.s;
+  const vw = W / cam.s, vh = H / cam.s, own = isTouch() || duo || L.steps || TIPS[li] && !L.grown, top = (own ? cam.top : 92) / cam.s, end = (own ? cam.end : 92) / cam.s;
   // centre the map between the bars if it fits, otherwise follow the player and stop at its edges
   const axis = (p, size, view, a, b) => size + a + b <= view + T * 1.5 ? (size - view - a + b) / 2 : Math.max(-a, Math.min(p - view / 2, size - view + b));
   const tx = axis(player.x, L.w, vw, cam.left / cam.s, cam.right / cam.s), ty = axis(player.y, L.h, vh, top, end);
@@ -1874,6 +1935,7 @@ function drawWorld() {
   ctx.globalAlpha = 1;
   ctx.fillStyle = '#000';                      // walls stay solid black; only their edges answer
   ctx.fill(L.walls);
+  if (duo) drawGates(thick);
 
   // creaky floor: orange dashed tiles
   ctx.setLineDash([6, 4]); ctx.lineWidth = 1.6 * thick;
@@ -1923,7 +1985,7 @@ function drawWorld() {
   for (const w of ripples) {
     const R = w.age * w.speed; if (R < 6) continue;
     wavefront(w.field, R);
-    ctx.strokeStyle = `rgba(${WHITE},${.12 + .42 * (1 - R / w.max)})`; ctx.lineWidth = 1.2 * thick; ctx.stroke();
+    ctx.strokeStyle = `rgba(${w.p ? w.p.rgb : WHITE},${.12 + .42 * (1 - R / w.max)})`; ctx.lineWidth = 1.2 * thick; ctx.stroke();
   }
   drawExit(L.exit);
   L.doorKeys.forEach(drawKey);
@@ -1948,8 +2010,9 @@ function drawWorld() {
   for (const q of ghosts) if (phase === 'caught' || beamAt(q.x, q.y) <= .1) drawBody(q.kind, q.x, q.y, q.a, q.foot || 1, q.k * Math.pow(1 - q.age / 1.5, 1.3), phase === 'caught' ? RED : AMBER);
   if (phase === 'caught' && catcher.kind) drawBody(catcher.kind, catcher.x, catcher.y, catcher.a, catcher.foot || 1, 1, RED);
 
+  if (duo) drawMate(thick);
   // player
-  const { x, y } = player, beat = player.beat || 0, gone = phase === 'won' ? Math.max(0, 1 - phaseT * 2.5) : 1;
+  const { x, y } = player, beat = player.beat || 0, gone = duo && phase === 'won' && L.who === 1 ? 1 : player.safe ? blink(player) : phase === 'won' ? Math.max(0, 1 - phaseT * 2.5) : 1;
   if (gone) {
     const gr = ctx.createRadialGradient(x, y, 1, x, y, 20 + beat * 8);
     gr.addColorStop(0, `rgba(${WHITE},${.32 * gone})`); gr.addColorStop(1, `rgba(${WHITE},0)`);
@@ -1961,11 +2024,11 @@ function drawWorld() {
 
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   // pointers to goals that are off screen: missing keys, then the door
-  for (const q of L.doorKeys.length ? L.doorKeys : [L.exit]) {
+  for (const q of [...(L.doorKeys.length ? L.doorKeys : [L.exit]), ...(duo?.net ? [mate] : [])]) {
     const ex = (q.x - cam.x) * cam.s, ey = (q.y - cam.y) * cam.s;
     if (phase !== 'play' || (ex > 0 && ey > 0 && ex < W && ey < H)) continue;
     ctx.save(); ctx.translate(Math.max(20, Math.min(W - 20, ex)), Math.max(108, Math.min(H - 110, ey))); ctx.rotate(Math.atan2(ey - H / 2, ex - W / 2));
-    ctx.strokeStyle = `rgb(${L.doorKeys.length ? KEY : GOLD})`; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.moveTo(-5, -8); ctx.lineTo(4, 0); ctx.lineTo(-5, 8); ctx.stroke(); ctx.restore();
+    ctx.strokeStyle = `rgb(${q === mate ? PINK : L.doorKeys.length ? KEY : GOLD})`; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.moveTo(-5, -8); ctx.lineTo(4, 0); ctx.lineTo(-5, 8); ctx.stroke(); ctx.restore();
   }
   if (phase === 'caught') {
     const k = Math.max(0, 1 - phaseT / .8), gr = ctx.createRadialGradient(W / 2, H / 2, Math.min(W, H) * .2, W / 2, H / 2, Math.hypot(W, H) * .55);
@@ -2049,12 +2112,391 @@ function drawTitle() {
   }
 }
 
+/* ───────── Two players ─────────
+   Race: each player needs every key, and the first one out wins. On one device, or online with a room code.
+   Team: the keys are shared and both must get out. Gates stay open only while someone stands on one of their plates.
+   `player` is the one on this device (WASD on a shared one), `mate` is the other. Being caught costs the way back,
+   never the level. Levels are numbered RACE + 1... and TEAM + 1..., every seed checked by a solver. */
+const RACE = 1000, TEAM = 2000, PINK = '255,140,230', GATE = ['110,235,150', '240,225,110', '160,150,255'];
+const DUO = {
+  race: [
+    { seed: 31100, w: 4, h: 2, guard: 1, post: 0, radio: 1, laser: 0, drone: 0, creak: 0, cable: 0, bottles: 2, keys: 1, pace: 50 },
+    { seed: 31200, w: 4, h: 3, guard: 1, post: 0, radio: 1, laser: 1, drone: 0, creak: 0, cable: 0, bottles: 2, keys: 1, pace: 52 },
+    { seed: 31300, w: 5, h: 3, guard: 1, post: 0, radio: 1, laser: 2, drone: 0, creak: 1, cable: 0, bottles: 2, keys: 1, pace: 54 },
+    { seed: 31400, w: 5, h: 3, guard: 2, post: 0, radio: 1, laser: 2, drone: 0, creak: 1, cable: 0, bottles: 2, keys: 1, pace: 56 },
+    { seed: 31500, w: 5, h: 3, guard: 2, post: 0, radio: 1, laser: 2, drone: 1, creak: 2, cable: 0, bottles: 3, keys: 2, pace: 58 },
+    { seed: 31600, w: 6, h: 3, guard: 2, post: 1, radio: 1, laser: 3, drone: 1, creak: 2, cable: 0, bottles: 3, keys: 2, pace: 60 },
+    { seed: 31700, w: 6, h: 3, guard: 3, post: 0, radio: 1, laser: 3, drone: 1, creak: 3, cable: 1, bottles: 3, keys: 2, pace: 62 },
+    { seed: 31800, w: 6, h: 4, guard: 3, post: 1, radio: 2, laser: 3, drone: 2, creak: 3, cable: 2, bottles: 3, keys: 2, pace: 64 },
+    { seed: 31901, w: 6, h: 4, guard: 4, post: 1, radio: 2, laser: 4, drone: 2, creak: 4, cable: 2, bottles: 4, keys: 2, pace: 66 },
+    { seed: 32000, w: 7, h: 4, guard: 4, post: 1, radio: 2, laser: 5, drone: 3, creak: 5, cable: 3, bottles: 4, keys: 3, pace: 68 }],
+  team: [
+    { seed: 41100, w: 4, h: 2, guard: 0, post: 0, radio: 1, laser: 0, drone: 0, creak: 0, cable: 0, bottles: 2, keys: 1, pace: 50, gates: 1 },
+    { seed: 41200, w: 4, h: 3, guard: 1, post: 0, radio: 1, laser: 0, drone: 0, creak: 0, cable: 0, bottles: 2, keys: 1, pace: 50, gates: 1 },
+    { seed: 41300, w: 5, h: 3, guard: 1, post: 0, radio: 1, laser: 1, drone: 0, creak: 0, cable: 0, bottles: 2, keys: 1, pace: 52, gates: 1 },
+    { seed: 41400, w: 5, h: 3, guard: 1, post: 0, radio: 1, laser: 1, drone: 0, creak: 1, cable: 0, bottles: 2, keys: 1, pace: 54, gates: 2 },
+    { seed: 41501, w: 5, h: 3, guard: 2, post: 0, radio: 1, laser: 2, drone: 0, creak: 1, cable: 0, bottles: 3, keys: 2, pace: 56, gates: 2 },
+    { seed: 41600, w: 6, h: 3, guard: 2, post: 0, radio: 1, laser: 2, drone: 1, creak: 1, cable: 0, bottles: 3, keys: 2, pace: 58, gates: 2 },
+    { seed: 41702, w: 6, h: 3, guard: 2, post: 0, radio: 1, laser: 2, drone: 1, creak: 3, cable: 1, bottles: 3, keys: 2, pace: 60, gates: 2 },
+    { seed: 41800, w: 6, h: 4, guard: 3, post: 0, radio: 2, laser: 3, drone: 1, creak: 3, cable: 1, bottles: 3, keys: 2, pace: 62, gates: 3 },
+    { seed: 41901, w: 6, h: 4, guard: 3, post: 0, radio: 2, laser: 3, drone: 2, creak: 3, cable: 2, bottles: 4, keys: 2, pace: 64, gates: 3 },
+    { seed: 42000, w: 7, h: 4, guard: 4, post: 1, radio: 2, laser: 4, drone: 2, creak: 4, cable: 2, bottles: 4, keys: 3, pace: 66, gates: 3 }]
+};
+const DUO_NAMES = {
+  race: ['FIRST STEPS', 'RED LIGHT', 'THIN ICE', 'TWO WATCHMEN', 'THE HUNTER', 'LONG HALL', 'LIVE WIRES', 'CROSSFIRE', 'FULL HOUSE', 'LAST ONE OUT'],
+  team: ['HOLD THE GATE', 'YOUR TURN', 'THROUGH THE RED', 'TWO GATES', 'SPLIT KEYS', 'SOMETHING HUNTS', 'ROTTEN LUCK', 'THREE GATES', 'NO ONE ALONE', 'TOGETHER']
+};
+const duoSpec = n => DUO[n > TEAM ? 'team' : 'race'][n % 1000 - 1];
+const shared = () => !!duo && !duo.net;          // both players at this keyboard
+const nameOf = p => duo.net ? p.id ? 'Friend' : 'You' : p.id ? 'Pink' : 'White';
+const bits = m => { let n = 0; for (; m; m >>= 1) n += m & 1; return n; };
+
+function duoLoaded(n) {                         // the rest of loadLevel for two
+  const mid = q => ({ ...q, x: (q.c + .5) * T, y: (q.r + .5) * T });
+  L.gates = (L.gates || []).map(g => ({ tiles: g.tiles.map(mid), plates: g.plates.map(mid), open: 0, held: false }));
+  L.all = L.doorKeys; L.flying = []; L.told = 0;
+  // the areas between gates: a caught player returns to the last one where both were together, so nobody is ever shut in
+  L.area = new Int8Array(L.cols * L.rows); L.spots = [];
+  const gate = new Set(L.gates.flatMap(g => g.tiles.map(q => q.r * L.cols + q.c))), first = { x: player.x, y: player.y };
+  for (const s of [first, ...L.gates.flatMap(g => g.plates)]) {
+    const from = Math.floor(s.y / T) * L.cols + Math.floor(s.x / T); if (L.area[from]) continue;
+    const id = L.spots.push(s), q = [from]; L.area[from] = id;
+    for (const a of q) for (const b of [a - 1, a + 1, a - L.cols, a + L.cols]) if (!L.wall[b] && !gate.has(b) && !L.area[b]) { L.area[b] = id; q.push(b); }
+  }
+  L.back = first;
+  mate = { ...player };
+  [player, mate].forEach((p, i) => Object.assign(p, { id: i, rgb: i ? PINK : WHITE, x: p.x + (i ? 11 : -11), need: (1 << L.all.length) - 1, downs: 0, safe: 0, beatT: 0, net: !!i && duo.net }));
+  $('lv').textContent = (duo.mode === 'race' ? 'Race ' : 'Team ') + duo.k; $('nm').textContent = DUO_NAMES[duo.mode][duo.k - 1];
+  $('hint').textContent = duo.mode === 'team' ? duo.k === 1 ? 'Stand on a green plate to hold the gate open for your partner.' : 'Get both of you out. Plates open the gate of the same colour.'
+    : duo.net ? 'First one out of the door wins. Pink is your friend.' : 'White: WASD. Pink: arrows. First one out of the door wins.';
+  $('hint').style.opacity = 1;
+  show('hud'); kit();
+}
+function duoKit() {                             // who still needs what
+  const all = L.all.length, have = p => (all > 1 ? 'Keys ' : 'Key ') + (all - bits(p.need)) + ' of ' + all;
+  $('doorKeys').textContent = have(player); $('left').textContent = player.bottles; $('throw').disabled = !player.bottles;
+  $('duohud').innerHTML = (duo.net ? [mate] : [player, mate]).map(p => `<p><b style="color:rgb(${p.rgb})">${nameOf(p)}</b>${duo.net ? '' : '<span class="bar2"><i></i></span>'}<span>${have(p)}</span>${duo.net ? '' : `<span>Bottles ${p.bottles}</span>`}</p>`).join('');
+}
+function syncKeys() {                           // the keys still lying there, as this screen should show them
+  if (duo.mode === 'team') player.need = mate.need = player.need & mate.need;
+  const left = duo.net ? player.need : player.need | mate.need;
+  L.doorKeys = L.all.filter((q, i) => left >> i & 1);
+  if (!L.beam && (!player.need || !duo.net && !mate.need)) {
+    openDoor(false); if (duo.mode === 'team') $('hint').textContent = 'The door is open. Both of you must get out.';
+  }
+  kit();
+}
+function noise(p) {                             // one loud footstep
+  const field = soundField(p.x, p.y, HEAR);
+  ripples.push({ x: p.x, y: p.y, max: HEAR, speed: 330, age: 0, field, p });
+  emit(p.x, p.y, HEAR, 330, { field, own: true, ice: true, rings: 0, gain: STEP_LIGHT, fade: STEP_FADE });
+}
+function loud(kind, x, y) {                     // noises that bring guards
+  emit(x, y, LURE, 420, { lure: true, dark: kind === 'gasp', rings: kind === 'gasp' ? 2 : 3 });
+  if (kind === 'gasp') Snd.gasp(); else Snd.crack();
+}
+function tell(kind, a) { if (duo.net && net) { net.out.push([kind, ...a.map(Math.round)]); } }
+const flipXY = (x, y) => L.flipped ? [y, x] : [x, y];   // a phone held upright has the map turned, so positions travel unturned
+function duoThrow(p, a = p.a, reach = THROW) {
+  if (phase !== 'play' || paused || !p.bottles || L.flying.some(b => b.p === p)) return;
+  p.bottles--;
+  const dx = Math.cos(a), dy = Math.sin(a); let d = 0;
+  while (d < Math.min(reach, THROW) && !solid(Math.floor((p.x + dx * (d + 10)) / T), Math.floor((p.y + dy * (d + 10)) / T))) d += 4;
+  fly(p, p.x, p.y, p.x + dx * d, p.y + dy * d); tell('throw', [...flipXY(p.x, p.y), ...flipXY(p.x + dx * d, p.y + dy * d)]);
+  kit();
+}
+const fly = (p, x0, y0, x, y) => L.flying.push({ p, x0, y0, x, y, t: 0, len: .16 + Math.hypot(x - x0, y - y0) / 620 });
+function handInput(p) {
+  const still = { x: 0, y: 0, v: 0 }, on = c => keys.has(c);
+  if (duo.net) return paused ? still : readInput();
+  const [u, l, d, r, s] = p.id ? ['ArrowUp', 'ArrowLeft', 'ArrowDown', 'ArrowRight', 'ShiftRight'] : ['KeyW', 'KeyA', 'KeyS', 'KeyD', 'ShiftLeft'];
+  const x = on(r) - on(l), y = on(d) - on(u), m = Math.hypot(x, y);
+  return m ? { x: x / m, y: y / m, v: on(s) ? SLOW : FAST } : still;
+}
+const within = (p, q) => Math.abs(p.x - q.x) < T / 2 && Math.abs(p.y - q.y) < T / 2;
+function duoStep(p, dt) {
+  const inp = handInput(p), ease = 1 - Math.exp(-dt * 14), ox = p.x, oy = p.y;
+  const shut = L.gates.filter(g => g.open < .5 && !g.tiles.some(q => within(p, q)));       // never closes on someone
+  p.vx += (inp.x * inp.v - p.vx) * ease; p.vy += (inp.y * inp.v - p.vy) * ease; if (inp.v) p.a = Math.atan2(inp.y, inp.x);
+  p.x += p.vx * dt; p.y += p.vy * dt;
+  pushOut(p, PR);
+  for (const g of shut) for (const q of g.tiles) {
+    const nx = Math.max(q.x - T / 2, Math.min(p.x, q.x + T / 2)), ny = Math.max(q.y - T / 2, Math.min(p.y, q.y + T / 2)), dx = p.x - nx, dy = p.y - ny, d = Math.hypot(dx, dy);
+    if (d > 0 && d < PR) { p.x = nx + dx / d * PR; p.y = ny + dy / d * PR; }
+  }
+  const moved = Math.hypot(p.x - ox, p.y - oy), speed = moved / dt, tile = Math.floor(p.y / T) * L.cols + Math.floor(p.x / T);
+  p.safe = Math.max(0, p.safe - dt); p.loud = speed > NOISY;
+  if (p.loud) { p.stride += moved; if (p.stride >= STRIDE) { p.stride = 0; noise(p); Snd.ownStep(); } } else p.stride = Math.min(p.stride, STRIDE * .5);
+  if (tile !== p.creak) p.creak = -1;
+  if (p.loud && p.creak < 0 && L.creakSet.has(tile)) { p.creak = tile; loud('crack', p.x, p.y); tell('crack', flipXY(p.x, p.y)); }
+  return speed;
+}
+function follow(p, dt) {                        // the friend's dot glides to where they last said they were
+  if (p.tx === undefined) return;
+  const dx = p.tx - p.x, dy = p.ty - p.y, d = Math.hypot(dx, dy), k = d > 90 ? 1 : 1 - Math.exp(-dt * 14);
+  p.x += dx * k; p.y += dy * k;
+  if (p.loud && d < 90) { p.stride += d * k; if (p.stride >= STRIDE) { p.stride = 0; noise(p); } }
+}
+function duoNerves(p, speed, dt) {              // panic and heartbeat
+  let near = Infinity; for (const e of enemies) if (e.kind !== 'radio') near = Math.min(near, Math.hypot(e.x - p.x, e.y - p.y));
+  p.panic = Math.max(0, p.panic + panicRate(near, speed) * dt);
+  if (p.panic >= 1) { p.panic = .35; noise(p); loud('gasp', p.x, p.y); tell('gasp', flipXY(p.x, p.y)); }
+  const k = Math.max(near < 190 ? 1 - near / 190 : 0, p.panic > .5 ? p.panic - .3 : 0);
+  if (k > 0) { if ((p.beatT -= dt) <= 0) { p.beatT = 1 - .55 * k; Snd.heart(k); p.beat = 1; } } else p.beatT = Math.min(p.beatT, .1);
+  p.beat = Math.max(0, (p.beat || 0) - dt * 3);
+}
+function danger(p) {                            // what catches a player, same rules as alone
+  for (const e of enemies) {
+    if (Math.hypot(e.x - p.x, e.y - p.y) < PR + GR) return [e, 'Caught'];
+    if (e.kind !== 'drone') for (const w of ripples) if (w.p === p && fieldAt(w.field, e.x, e.y) <= w.age * w.speed) return [e, 'Heard'];
+  }
+  for (const c of L.cables) if (Math.abs(c.x - p.x) < T / 2 - 4 && Math.abs(c.y - p.y) < T / 2 - 4) return [c, 'Shocked'];
+  for (const l of L.lasers) if (l.was && p.x > l.x0 - 6 && p.x < l.x1 + 6 && p.y > l.y0 - 6 && p.y < l.y1 + 6) return [l, 'Tripped'];
+}
+function down(p, by, word) {                    // back to the start, or to the last area where both were
+  if (by.kind) ghost(by);
+  emit(by.x, by.y, 200, 700, { rings: 2 }); Snd.caught(); if (p === player && navigator.vibrate) try { navigator.vibrate(120); } catch {}
+  ripples = ripples.filter(w => w.p !== p);
+  Object.assign(p, { x: L.back.x, y: L.back.y, vx: 0, vy: 0, panic: 0, stride: 0, creak: -1, safe: 2, downs: p.downs + 1, loud: false });
+  const hint = $('hint').style.opacity; say(duo.net ? word : nameOf(p) + ': ' + word.toLowerCase(), false); $('hint').style.opacity = hint; L.flash = time + 1;
+}
+function updateDuo(dt) {
+  time += dt;
+  if (time > L.told + 6) $('hint').style.opacity = 0;
+  if (L.flash && time > L.flash) { $('alert').hidden = true; L.flash = 0; }
+  for (const g of L.gates) {
+    const held = g.plates.some(q => within(player, q) || within(mate, q));
+    if (held !== g.held) { g.held = held; if (held && Snd.ready()) Snd.hiss('bandpass', 1900, 4, .3, .05, { attack: .001 }); }
+    g.open = Math.max(0, Math.min(1, g.open + (held ? dt : -dt) * 6));
+  }
+  const speeds = [player, mate].map(p => p.net ? follow(p, dt) : duoStep(p, dt));
+  L.flying = L.flying.filter(b => {
+    if ((b.t += dt) < b.len) return true;
+    emit(b.x, b.y, LURE, 420, { lure: true, ice: true, rings: 3 }); Snd.smash(b.x, b.y);
+  });
+  stir(dt);
+  for (const w of ripples) for (const e of enemies) if (e.kind === 'drone' && w.told !== e && fieldAt(w.field, e.x, e.y) <= w.age * w.speed) { w.told = e; alertTo(e, w.x, w.y); }
+  for (const p of [player, mate]) {
+    if (p.net) continue;
+    duoNerves(p, speeds[p.id], dt);
+    const hit = !p.safe && danger(p); if (hit) { down(p, ...hit); continue; }
+    L.all.forEach((q, i) => { if (p.need >> i & 1 && Math.hypot(q.x - p.x, q.y - p.y) < 22) { p.need &= ~(1 << i); Snd.pickup(); syncKeys(); } });
+    const near = Math.hypot(L.exit.x - p.x, L.exit.y - p.y) < 22;
+    p.out = near && !p.need;
+    if (near && p.need && !p.tried) { Snd.locked(); $('hint').textContent = (duo.net ? 'Locked. You' : 'Locked. ' + nameOf(p)) + ' still need' + (duo.net ? ' ' : 's ') + bits(p.need) + (bits(p.need) > 1 ? ' keys.' : ' key.'); $('hint').style.opacity = 1; L.told = time - 3; }
+    p.tried = near;
+  }
+  if (L.beam) L.swing = Math.min(1, L.swing + dt * 2.5);
+  const at = p => L.area[Math.floor(p.y / T) * L.cols + Math.floor(p.x / T)], a = at(player);
+  if (duo.mode === 'team') { if (a && a === at(mate)) L.back = L.spots[a - 1]; if (player.out && mate.out) finish(-1); }
+  else if (!duo.net || duo.host) { const first = player.out ? 0 : mate.out ? 1 : -1; if (first >= 0) finish(first); }      // online the host decides, so both screens agree
+}
+function finish(who) {                          // -1 both, 0 the player here, 1 the other
+  if (phase !== 'play') return;
+  if (paused) { paused = false; show('hud'); }
+  phase = 'won'; phaseT = 0; L.who = who; dropAim();
+  if (who >= 0) tally[who]++;
+  emit(L.exit.x, L.exit.y, 1800, 1100, { rings: 4 }); Snd.chime();
+  say(who < 0 ? 'You both escaped' : duo.net ? who ? 'Your friend wins' : 'You win' : nameOf(who ? mate : player) + ' wins', true);
+}
+function duoResults() {
+  phase = 'end';
+  const team = duo.mode === 'team', guest = duo.net && !duo.host, best = store.get('team') || {}, old = best[duo.k];
+  if (team && !(old <= time)) store.set('team', { ...best, [duo.k]: time });
+  $('endh').textContent = $('alert').textContent;
+  $('goals').innerHTML = (team ? ['Time ' + clock(time) + (old ? ', best ' + clock(Math.min(old, time)) : ''), player.downs + mate.downs ? 'Caught ' + (player.downs + mate.downs) + (player.downs + mate.downs > 1 ? ' times' : ' time') : 'Nobody was caught']
+    : ['Time ' + clock(time), nameOf(player) + ' ' + tally[0] + ', ' + nameOf(mate).toLowerCase() + ' ' + tally[1] + (tally[0] + tally[1] > 1 ? ' after ' + (tally[0] + tally[1]) + ' races' : '')]).map(t => `<li class="got">${t}</li>`).join('');
+  $('ends').hidden = $('rank').hidden = true; $('goals').hidden = false;
+  $('saved').textContent = guest ? 'Your friend picks what comes next.' : '';
+  $('next').hidden = guest || duo.k === DUO[duo.mode].length; $('next').textContent = team ? 'Next level' : 'Next race';
+  $('replay').hidden = guest; $('menu').textContent = guest ? 'Leave' : 'All levels';
+  show('end'); document.activeElement.blur();    // Enter also throws, so it must not press a button here
+}
+function startDuo(mode, k) {
+  duo = { mode, k, net: !!net, host: !net || net.host };
+  Snd.unlock(); keys.clear(); setSneak(false); loadLevel((mode === 'team' ? TEAM : RACE) + k);
+}
+function pick(mode, k) {
+  if (!DUO[mode][k - 1]) return;
+  if (net) { if (!net.host || !net.peer) return; net.game++; net.k = k; }
+  startDuo(mode, k); netSend();
+}
+
+// drawing
+function drawGates(thick) {
+  L.gates.forEach((g, i) => {
+    const rgb = GATE[i % GATE.length];
+    for (const q of g.plates) {
+      ctx.fillStyle = `rgba(${rgb},${g.held ? .5 : .14})`; ctx.strokeStyle = `rgba(${rgb},.95)`; ctx.lineWidth = 2 * thick;
+      ctx.beginPath(); ctx.roundRect(q.x - 14, q.y - 14, 28, 28, 5); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.roundRect(q.x - 7, q.y - 7, 14, 14, 3); ctx.stroke();
+    }
+    for (const q of g.tiles) {
+      ctx.strokeStyle = `rgba(${rgb},${1 - g.open * .8})`; ctx.lineWidth = 2.2 * thick; ctx.strokeRect(q.x - 18, q.y - 18, 36, 36);
+      const h = 36 * (1 - g.open); if (h > 1) { ctx.beginPath(); for (const x of [-9, 0, 9]) { ctx.moveTo(q.x + x, q.y - 18); ctx.lineTo(q.x + x, q.y - 18 + h); } ctx.stroke(); }
+    }
+  });
+}
+function drawMate(thick) {
+  if (shared() && duo.mode === 'race') L.all.forEach((q, i) => {            // a key only one of them still needs wears that colour
+    const a = player.need >> i & 1, b = mate.need >> i & 1; if (a === b) return;
+    ctx.fillStyle = `rgb(${a ? WHITE : PINK})`; ctx.beginPath(); ctx.arc(q.x, q.y + 15 * thick, 3 * thick, 0, 7); ctx.fill();
+  });
+  for (const b of L.flying) {
+    const k = b.t / b.len; ctx.fillStyle = `rgb(${ICE})`; ctx.beginPath(); ctx.arc(b.x0 + (b.x - b.x0) * k, b.y0 + (b.y - b.y0) * k - Math.sin(k * Math.PI) * 14, 3 * thick, 0, 7); ctx.fill();
+  }
+  const { x, y } = mate, beat = mate.beat || 0, a = blink(mate) * (phase === 'won' && L.who ? Math.max(0, 1 - phaseT * 2.5) : 1); if (!a) return;
+  const gr = ctx.createRadialGradient(x, y, 1, x, y, 20 + beat * 8);
+  gr.addColorStop(0, `rgba(${PINK},${.4 * a})`); gr.addColorStop(1, `rgba(${PINK},0)`); ctx.fillStyle = gr; ctx.fillRect(x - 30, y - 30, 60, 60);
+  ctx.fillStyle = `rgba(${PINK},${a})`; ctx.beginPath(); ctx.arc(x, y, (5.2 + beat * 1.3) * thick, 0, 7); ctx.fill();
+}
+const blink = p => p.safe ? .45 + .35 * Math.sin(now * 14) : 1;             // just sent back: cannot be caught for a moment
+function duoBars() { const list = duo.net ? [] : [player, mate]; document.querySelectorAll('#duohud i').forEach((b, i) => { b.style.transform = 'scaleX(' + Math.min(1, list[i].panic) + ')'; b.style.background = list[i].panic > .65 ? '#ff4a4a' : ''; }); }
+
+/* Online races. Both play in a private room on Supabase Realtime, found by its code. Each device moves its own player
+   and says where it is about ten times a second; the host also moves the guards and decides who was first. Only numbers
+   are sent: there is no chat and no name. Everything received is checked before use. */
+let net = null, note = '';
+const LETTERS = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', VERSION = 1;
+const num = (v, lo, hi) => Number.isFinite(v) ? Math.max(lo, Math.min(hi, v)) : lo;
+const randomText = n => [...crypto.getRandomValues(new Uint8Array(n))].map(v => LETTERS[v % 32]).join('');
+function openRoom(code) {                       // with a code: join it. Without: make one
+  if (net) return;
+  const host = !code, me = net = { host, code: code || randomText(5), id: randomText(10), peer: null, game: 0, k: 0, seq: 0, seen: 0, heard: performance.now(), sent: 0, sentEnemies: 0, out: [], ready: false };
+  tally = [0, 0]; note = '';
+  const ws = me.ws = new WebSocket(SUPABASE.url.replace('http', 'ws') + '/realtime/v1/websocket?vsn=1.0.0&apikey=' + encodeURIComponent(SUPABASE.key));
+  me.topic = 'realtime:dark-race-' + me.code;
+  const mine = f => (...a) => { if (net === me) f(...a); };
+  ws.onopen = mine(() => ws.send(JSON.stringify({ topic: me.topic, event: 'phx_join', ref: '1', join_ref: '1', payload: { config: { broadcast: { self: false, ack: false }, presence: { key: '' }, postgres_changes: [], private: false } } })));
+  ws.onmessage = mine(m => {
+    let d; try { d = JSON.parse(m.data); } catch { return; }
+    if (d.topic !== me.topic) return;
+    if (d.event === 'phx_reply' && d.ref === '1') { if (d.payload?.status !== 'ok') return closeRoom('Could not open the room. Try again.'); me.ready = true; me.heard = performance.now(); netSend(); drawMulti(); }
+    else if (d.event === 'phx_error' || d.event === 'phx_close') closeRoom('The connection was lost.');
+    else if (d.event === 'broadcast' && d.payload?.payload) heard(d.payload.payload);
+  });
+  ws.onclose = ws.onerror = mine(() => closeRoom('The connection was lost. Check your internet and try again.'));
+  me.alive = setInterval(mine(() => { if (ws.readyState === 1) ws.send(JSON.stringify({ topic: 'phoenix', event: 'heartbeat', ref: 'h', payload: {} })); }), 25000);
+  drawMulti();
+}
+function post(data) { if (net?.ready && net.ws.readyState === 1) net.ws.send(JSON.stringify({ topic: net.topic, event: 'broadcast', ref: null, join_ref: '1', payload: { type: 'broadcast', event: 'm', payload: { f: net.id, v: VERSION, ...data } } })); }
+function closeRoom(text = '') {
+  if (!net) return;
+  const old = net; post({ to: old.peer, bye: 1 }); net = null; note = text; clearInterval(old.alive); try { old.ws.close(); } catch {}
+  if (duo?.net) openMulti(); else if (!$('multi').hidden) drawMulti();
+}
+function netSend() {
+  if (!net?.ready) return;
+  net.sent = performance.now();
+  if (!net.peer) { if (!net.host) post({ hi: 1 }); return; }
+  const d = { to: net.peer, q: ++net.seq, g: net.game, away: document.hidden ? 1 : 0 };
+  if (net.host) d.k = net.k;
+  if (duo?.net && phase !== 'title') {
+    const p = player, r = Math.round, [x, y] = flipXY(p.x, p.y);
+    d.p = [r(x), r(y), p.loud ? 1 : 0, p.need, p.out ? 1 : 0, p.safe ? 1 : 0]; d.ev = net.out.splice(0, 8);
+    if (net.host) {
+      d.t = Math.round(time * 100) / 100; if (phase !== 'play') d.won = L.who;
+      if (net.sent - net.sentEnemies > 180) { net.sentEnemies = net.sent; d.en = enemies.filter(e => e.kind !== 'radio').map(e => { const [a, b] = flipXY(e.x, e.y); return [r(a), r(b), r((L.flipped ? Math.PI / 2 - e.a : e.a) * 100), e.mode === 'hunt' ? 1 : 0]; }); }
+    }
+  }
+  post(d);
+}
+function netTick() {                            // from every frame, and from a timer while the page is in the background
+  if (!net) return;
+  const t = performance.now(), quiet = t - net.heard, live = duo?.net && phase === 'play';
+  if (net.ready && !net.peer && !net.host && quiet > 8000) return closeRoom('There is no open room with that code.');
+  if (net.peer && quiet > 25000) return closeRoom('Your friend lost the connection.');
+  if (live && (quiet > 4000 || net.away)) { $('hint').textContent = net.away ? 'Your friend looked away from the game.' : 'Waiting for your friend…'; $('hint').style.opacity = 1; L.told = time - 5; }
+  if (t - net.sent > (live ? net.out.length || Math.hypot(player.vx, player.vy) > 5 ? 100 : net.host ? 200 : 350 : 1000)) netSend();
+}
+function heard(d) {
+  if (!d || typeof d !== 'object' || typeof d.f !== 'string' || d.f.length > 20 || d.f === net.id) return;
+  if (net.host) {
+    if (d.hi) {
+      if (!net.peer && d.v === VERSION) { net.peer = d.f; net.heard = performance.now(); drawMulti(); }
+      if (net.peer === d.f) netSend(); else post({ to: d.f, no: d.v === VERSION ? 1 : 2 });
+      return;
+    }
+  } else if (!net.peer && d.to === net.id && !d.hi) {
+    if (d.no) return closeRoom(d.no === 2 ? 'One of you has an older version of the game. Reload the page on both devices.' : 'That room already has two players.');
+    if (!d.bye) { net.peer = d.f; drawMulti(); }
+  }
+  if (d.f !== net.peer || d.to !== net.id) return;
+  if (d.bye) return closeRoom('Your friend left.');
+  if (!(d.q > net.seen)) return;
+  net.seen = d.q; net.heard = performance.now(); net.away = !!d.away;
+  if (!net.host && Number.isInteger(d.g) && d.g !== net.game) {              // the host started a race, or went back to the list
+    net.game = d.g; net.out = [];
+    if (DUO.race[d.k - 1]) startDuo('race', d.k); else if (duo?.net) openMulti();
+  }
+  if (!duo?.net || d.g !== net.game || !Array.isArray(d.p)) return;
+  const spot = (x, y) => flipXY(...(L.flipped ? [num(x, 0, L.h), num(y, 0, L.w)] : [num(x, 0, L.w), num(y, 0, L.h)]));
+  [mate.tx, mate.ty] = spot(d.p[0], d.p[1]); mate.loud = !!d.p[2]; mate.out = !!d.p[4]; mate.safe = d.p[5] ? 1 : 0;
+  const need = num(d.p[3], 0, (1 << L.all.length) - 1) | 0; if (need !== mate.need) { mate.need = need; kit(); }
+  if (Array.isArray(d.ev) && phase === 'play') for (const e of d.ev.slice(0, 8)) {
+    if (!Array.isArray(e)) continue;
+    const [x, y] = spot(e[1], e[2]);
+    if (e[0] === 'throw') fly(mate, x, y, ...spot(e[3], e[4])); else if (e[0] === 'gasp' || e[0] === 'crack') loud(e[0], x, y);
+  }
+  if (net.host) return;
+  if (phase === 'play' && Math.abs(num(d.t, 0, 1e5) - time) > .15) { const by = num(d.t, 0, 1e5) - time; time += by; L.told += by; if (L.flash) L.flash += by; }
+  if (Array.isArray(d.en)) enemies.filter(e => e.kind !== 'radio').forEach((e, i) => {
+    const q = d.en[i]; if (!Array.isArray(q)) return;
+    [e.tx, e.ty] = spot(q[0], q[1]); const a = num(q[2], -1e5, 1e5) / 100; e.a = L.flipped ? Math.PI / 2 - a : a; e.mode = q[3] ? 'hunt' : null;
+  });
+  if (phase === 'play' && (d.won === 0 || d.won === 1)) finish(1 - d.won);
+}
+function glide(e, dt) {                         // a guest's guards go where the host says they are
+  if (e.tx === undefined) return;
+  const dx = e.tx - e.x, dy = e.ty - e.y, k = Math.hypot(dx, dy) > 120 ? 1 : 1 - Math.exp(-dt * 9);
+  e.x += dx * k; e.y += dy * k;
+}
+
+// the menu
+const multi = { mode: 'race', where: 'same' };
+function openMulti() {
+  phase = 'title'; paused = false; keys.clear(); duo = null;
+  if (net?.host) { net.game++; net.k = 0; netSend(); }
+  if (!demo) startDemo();
+  show('multi'); drawMulti();
+}
+function leaveMulti() { closeRoom(); note = ''; toTitle(); }
+function drawMulti() {
+  if (isTouch() && multi.where === 'same' && !net) { multi.mode = 'race'; multi.where = 'online'; }         // two at one keyboard needs a keyboard
+  if (net) { multi.mode = 'race'; multi.where = 'online'; }
+  const race = multi.mode === 'race', online = race && multi.where === 'online', joined = net?.peer, best = store.get('team') || {};
+  $('mrace').className = race ? 'on' : ''; $('mteam').className = race ? '' : 'on'; $('mteam').disabled = isTouch() || !!net;
+  $('mhow').hidden = !race; $('msame').className = online ? '' : 'on'; $('monline').className = online ? 'on' : ''; $('msame').disabled = isTouch() || !!net;
+  $('mwhat').textContent = (race ? 'Find every key yourself. The first one out of the door wins.' : 'Share the keys, hold gates open for each other, and get out together. On one device.') + (isTouch() ? ' Playing on one device, and team levels, need a computer with a keyboard.' : '');
+  $('mkeys').hidden = online; $('mroom').hidden = !online; $('mstart').hidden = $('mcode').hidden = !!net; $('mopen').hidden = !net;
+  $('mnote').textContent = note || (!net ? '' : !net.ready ? 'Connecting…' : joined ? net.host ? 'Your friend is here. Pick a race.' : 'Connected. Your friend picks the race.' : net.host ? 'Send your friend this code or the link.' : 'Looking for the room…');
+  $('mroomcode').textContent = net ? net.code : ''; $('mlink').hidden = !net?.host || !!joined;
+  const ready = !online || net?.host && joined;
+  $('mgrid').innerHTML = DUO[multi.mode].map((q, i) => `<button data-k="${i + 1}" ${ready ? '' : 'disabled'} aria-label="${race ? 'Race' : 'Team level'} ${i + 1}">${i + 1}${!race && best[i + 1] ? `<span class="st">${clock(best[i + 1])}</span>` : ''}</button>`).join('');
+}
+$('tomulti').onclick = openMulti; $('mback').onclick = leaveMulti;
+$('mrace').onclick = () => { multi.mode = 'race'; note = ''; drawMulti(); }; $('mteam').onclick = () => { multi.mode = 'team'; note = ''; drawMulti(); };
+$('msame').onclick = () => { multi.where = 'same'; note = ''; drawMulti(); }; $('monline').onclick = () => { multi.where = 'online'; note = ''; drawMulti(); };
+$('mgrid').onclick = e => { const b = e.target.closest('button'); if (b) { if (!net) tally = [0, 0]; pick(multi.mode, +b.dataset.k); } };
+$('mcreate').onclick = () => openRoom();
+$('mleave').onclick = () => closeRoom();
+$('mcode').onsubmit = e => {
+  e.preventDefault(); const code = $('mcodein').value.toUpperCase().replace(/[^A-Z0-9]/g, '');
+  if (code.length !== 5) { note = 'A room code has 5 letters or numbers.'; drawMulti(); } else { $('mcodein').blur(); openRoom(code); }
+};
+$('mlink').onclick = async () => {
+  const link = location.href.split(/[?#]/)[0] + '?room=' + net.code;
+  try { if (isTouch() && navigator.share) await navigator.share({ url: link }); else { await navigator.clipboard.writeText(link); $('mlink').textContent = 'Copied'; setTimeout(() => { $('mlink').textContent = 'Copy link'; }, 1500); } } catch {}
+};
+setInterval(netTick, 500);
+addEventListener('pagehide', () => closeRoom());
+
 /* ───────── Loop ───────── */
 function resize() {
   W = innerWidth; H = innerHeight; dpr = Math.min(devicePixelRatio || 1, 2);
   cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
   if (demo && isTouch() && H > W !== L.rows > L.cols) startDemo();
-  if (L && phase === 'play' && isTouch() && L.cols !== L.rows && H > W !== L.rows > L.cols) turnLevel();
+  if (L && !duo && phase === 'play' && isTouch() && L.cols !== L.rows && H > W !== L.rows > L.cols) turnLevel();
   fit(); layoutTitle();
 }
 addEventListener('resize', resize);
@@ -2062,21 +2504,24 @@ let last = 0;
 function frame(ms) {
   requestAnimationFrame(frame);
   const dt = Math.min(.05, Math.max(.001, (ms - last) / 1000)); last = ms;
-  if (!paused) now += dt;
+  netTick();
+  if (!paused || duo?.net) now += dt;
   ctx.setTransform(1, 0, 0, 1, 0, 0);
   ctx.fillStyle = '#000'; ctx.fillRect(0, 0, cv.width, cv.height);
   if (phase === 'title') { playDemo(dt); return drawTitle(); }
-  if (!paused) update(dt);
+  if (!paused || duo?.net) update(dt);      // online the world does not wait
   moveCam(dt); drawWorld(); boxHint(); drawFilm();
   $('time').textContent = clock(time);
   $('panic').style.transform = 'scaleX(' + Math.min(1, player.panic) + ')'; $('kit').classList.toggle('high', player.panic > .65);
+  if (shared()) duoBars();
 }
 document.body.classList.toggle('muted', Snd.muted);
 if (store.get('arrows')) useKeys(true);
 resize(); toTitle();
 // a new player starts in the tutorial: nothing saved here, not logged in, and never finished or skipped it
 const newcomer = !store.get('tutored') && !store.get('reached') && !totalStars() && !token;
-if (newcomer) begin(-1);
+const invite = (new URLSearchParams(location.search).get('room') || '').toUpperCase();
+if (/^[A-Z0-9]{5}$/.test(invite)) { history.replaceState(null, '', location.pathname); multi.where = 'online'; openMulti(); openRoom(invite); } else if (newcomer) begin(-1);
 if (hasAccounts) ask('GET', 'me').then(async v => {
   if (!v.user || account) return;
   useAccount(v); await resume();
