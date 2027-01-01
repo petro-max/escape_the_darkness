@@ -284,7 +284,7 @@ body.lesson.touch #hint{top:calc(max(8px,env(safe-area-inset-top)) + 86px)}
   <div class="bar"><div id="pager"><button id="back" aria-label="Earlier levels">‹</button><h2><span class="wide">Levels </span><b id="range"></b></h2><button id="fore" aria-label="Later levels">›</button></div><span id="total"></span><button id="who" hidden></button><button class="full" aria-label="Full screen"><svg viewBox="0 0 24 24"><path class="grow" d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/><path class="shrink" d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5"/></svg></button></div>
   <div id="grid"></div>
   <div id="extras"><div id="lessons"><span>Tutorial</span><button data-n="-1">1 Sneak</button><button data-n="-2">2 Listen</button><button data-n="-3">3 Throw</button></div><button id="boardb" hidden>Leaderboard</button></div>
-  <p class="how keys" style="max-width:none" data-t><b>WASD</b> or <b>arrows</b> to move, <b>Shift</b> to sneak, <b>E</b> or <b>right Ctrl</b> then <b>click</b> to throw a grenade.</p>
+  <p class="how keys" style="max-width:none" data-t><b>WASD</b> or <b>arrows</b> to move, <b>Shift</b> or <b>C</b> to crouch, <b>E</b> or <b>right Ctrl</b> then <b>click</b> to throw a grenade.</p>
   <p class="how drag" id="howto" data-t><b>Stick</b> to move, tap <b>Sneak</b> to be silent. Drag the <b>grenade</b> to throw. <b>Pinch</b> to zoom.</p>
 </main>
 
@@ -375,7 +375,7 @@ for (const [en, de, fr] of [
   ['2 Listen', '2 Horchen', '2 Écouter'],
   ['3 Throw', '3 Werfen', '3 Lancer'],
   ['Leaderboard', 'Bestenliste', 'Classement'],
-  ['<b>WASD</b> or <b>arrows</b> to move, <b>Shift</b> to sneak, <b>E</b> or <b>right Ctrl</b> then <b>click</b> to throw a grenade.', '<b>WASD</b> oder <b>Pfeiltasten</b> zum Laufen, <b>Shift</b> zum Schleichen, <b>E</b> oder <b>Strg rechts</b> und dann <b>Klick</b>, um eine Granate zu werfen.', '<b>WASD</b> ou <b>flèches</b> pour marcher, <b>Maj</b> pour avancer sans bruit, <b>E</b> ou <b>Ctrl droite</b> puis <b>clic</b> pour lancer une grenade.'],
+  ['<b>WASD</b> or <b>arrows</b> to move, <b>Shift</b> or <b>C</b> to crouch, <b>E</b> or <b>right Ctrl</b> then <b>click</b> to throw a grenade.', '<b>WASD</b> oder <b>Pfeiltasten</b> zum Laufen, <b>Shift</b> oder <b>C</b> zum Ducken, <b>E</b> oder <b>Strg rechts</b> und dann <b>Klick</b>, um eine Granate zu werfen.', '<b>WASD</b> ou <b>flèches</b> pour marcher, <b>Maj</b> ou <b>C</b> pour s’accroupir, <b>E</b> ou <b>Ctrl droite</b> puis <b>clic</b> pour lancer une grenade.'],
   ['<b>Stick</b> to move, tap <b>Sneak</b> to be silent. Drag the <b>grenade</b> to throw. <b>Pinch</b> to zoom.', '<b>Stick</b> zum Laufen, <b>Leise</b> antippen zum Schleichen. Zieh die <b>Granate</b> zum Werfen. Mit <b>zwei Fingern</b> zoomen.', '<b>Stick</b> pour marcher, touche <b>Furtif</b> pour ne pas faire de bruit. Fais glisser la <b>grenade</b> pour la lancer. <b>Pince</b> pour zoomer.'],
   ['<b>Esc</b> pause, <b>R</b> restart, <b>M</b> sound, <b>V</b> change view, <b>mouse wheel</b> zoom', '<b>Esc</b> Pause, <b>R</b> Neustart, <b>M</b> Ton, <b>V</b> Ansicht wechseln, <b>Mausrad</b> Zoom', '<b>Échap</b> pause, <b>R</b> recommencer, <b>M</b> son, <b>V</b> changer de vue, <b>molette</b> zoom'],
   ['Pause', 'Pause', 'Pause'],
@@ -1970,7 +1970,7 @@ addEventListener('keydown', e => {
     if (phase === 'play' && !shared() && !e.code.startsWith('Shift') && arrows !== e.code.startsWith('Arrow')) useKeys(!arrows);
   }
   if (e.repeat) return;
-  if (!MOVE.includes(e.code) && !['KeyE', 'ControlRight', 'KeyM', 'KeyP', 'KeyR', 'Escape'].includes(e.code)) oops();
+  if (!MOVE.includes(e.code) && !['KeyE', 'ControlRight', 'KeyM', 'KeyP', 'KeyR', 'KeyC', 'Escape'].includes(e.code)) oops();
   if (e.code === 'KeyM') Snd.toggle();
   if (shared()) { if (e.code === 'KeyE') duoThrow(player); if (e.code === 'Enter') duoThrow(mate); }      // not Ctrl: with W it would close the tab
   else if (e.code === 'KeyE' || e.code === 'ControlRight') mouseAim(!mouse.on);
@@ -2332,18 +2332,20 @@ function drawBooms(thick) {
   }
 }
 const poses = new WeakMap();                     // how each figure stands right now; only for drawing, never for the game
+const crouched = () => sneaking || keys.has('ShiftLeft') || keys.has('ShiftRight') || stick.id !== null && !isTouch() && Math.hypot(stick.x - stick.x0, stick.y - stick.y0) > 7 && Math.hypot(stick.x - stick.x0, stick.y - stick.y0) < STICK_QUIET;
 function pose(p, aimAt) {
-  let q = poses.get(p); if (!q) poses.set(p, q = { x: p.x, y: p.y, a: p.a || 0, to: p.a || 0, gait: 0, go: 0, slow: 0, t: now });
+  let q = poses.get(p); if (!q) poses.set(p, q = { x: p.x, y: p.y, a: p.a || 0, to: p.a || 0, gait: 0, go: 0, slow: 0, crouch: 0, t: now });
   const dt = Math.min(.1, now - q.t); if (dt <= 0) return q;
   const dx = p.x - q.x, dy = p.y - q.y, far = Math.hypot(dx, dy), d = far < 60 ? far : 0, v = d / dt, mix = s => 1 - Math.exp(-dt * s);      // far: sent back to the start
   q.to = aimAt ? aimAt.a : !p.net ? p.a || 0 : v > 12 ? Math.atan2(dy, dx) : q.to;
   q.gait += d * Math.PI / STRIDE; q.go += ((v > 8 ? 1 : 0) - q.go) * mix(12); if (v > 8) q.slow += ((v < NOISY ? 1 : 0) - q.slow) * mix(10);
+  q.crouch += ((p === player && !demo && !shared() ? crouched() : q.slow > .6) - q.crouch) * mix(13);      // others: seen from how they walk
   q.a += Math.atan2(Math.sin(q.to - q.a), Math.cos(q.to - q.a)) * mix(16); q.x = p.x; q.y = p.y; q.t = now;
   return q;
 }
 function drawPerson(p, rgb, alpha, aimAt) {
   const q = pose(p, aimAt), k = figureSize();
-  drawHero(ctx, { x: p.x, y: p.y, a: q.a, gait: q.gait, go: q.go, slow: q.slow, rgb, alpha, k: k * (1 + (p.beat || 0) * .08), hold: !!aimAt, look: lookOf(p), suit: suitOf(p, rgb), nade: look('grenade').c });
+  drawHero(ctx, { x: p.x, y: p.y, a: q.a, gait: q.gait, go: q.go, slow: q.slow, rgb, alpha, k: k * (1 + (p.beat || 0) * .08) * (1 - .12 * q.crouch), hold: !!aimAt, look: lookOf(p), suit: suitOf(p, rgb), nade: look('grenade').c });
 }
 function drawExit({ x, y, dx, dy }) {           // local axes: x points out through the wall, y runs along it
   const k = L.swing, half = 16, deep = 13, v = k ? 1 : lightAt(x, y);
@@ -2517,7 +2519,7 @@ const TILT = 60 * Math.PI / 180, UP = Math.sin(TILT), LEAN = Math.cos(TILT), WAL
 const in3d = () => view.mode !== '2d' && view.ok;
 /* Behind the player: the camera turns with the mouse or a finger, and WASD and the stick go where it looks. It climbs when a
    wall stands between it and the player. The whole level is in the corner, with the walls that sound has shown so far. */
-const eye = { yaw: 0, tilt: .5, lean: .5, far: 118, x: 0, y: 0, t: 0, looked: -9, id: null, px: 0, py: 0, e: [0, 0, 0], R: [0, 1, 0], U: [0, 0, 1], F: [1, 0, 0], sx: 0, sy: 0 };
+const eye = { low: 0, yaw: 0, tilt: .5, lean: .5, far: 118, x: 0, y: 0, t: 0, looked: -9, id: null, px: 0, py: 0, e: [0, 0, 0], R: [0, 1, 0], U: [0, 0, 1], F: [1, 0, 0], sx: 0, sy: 0 };
 const chase = () => view.mode === 'chase' && view.ok && !demo && !shared() && phase !== 'title';
 const held = () => document.pointerLockElement === cv;
 /* The mouse is locked while playing in this view, and free in every menu. Browsers refuse the lock for about a second after Esc,
@@ -2542,7 +2544,7 @@ function aimEye() {
   const dt = Math.min(.1, Math.max(0, now - eye.t)), mix = s => 1 - Math.exp(-dt * s), v = Math.hypot(player.vx, player.vy); eye.t = now;
   if (Math.hypot(player.x - eye.x, player.y - eye.y) > 70) { eye.x = player.x; eye.y = player.y; } else { eye.x += (player.x - eye.x) * mix(20); eye.y += (player.y - eye.y) * mix(20); }
   if (v > 30 && phase === 'play' && !mouse.on && now - eye.looked > 1.5 && (arrows || !held())) eye.yaw += Math.sin(Math.atan2(player.vy, player.vx) - eye.yaw) * 1.5 * dt;      // without a mouse it follows by itself
-  const c = Math.cos(eye.yaw), s = Math.sin(eye.yaw), chest = 15; let need = eye.tilt;
+  const c = Math.cos(eye.yaw), s = Math.sin(eye.yaw); eye.low += (crouched() - eye.low) * mix(11); const chest = 15 - 6 * eye.low; let need = eye.tilt;
   for (let d = 6; d < 70; d += 3) if (solid(Math.floor((eye.x - c * d) / T), Math.floor((eye.y - s * d) / T))) { need = Math.max(need, Math.atan2(TALL + 3 - chest, d)); break; }
   eye.lean += (need - eye.lean) * mix(need > eye.lean ? 16 : 5);
   const C2 = Math.cos(eye.lean), S2 = Math.sin(eye.lean); eye.F = [C2 * c, C2 * s, -S2]; eye.R = [-s, c, 0]; eye.U = [S2 * c, S2 * s, C2];
@@ -2640,8 +2642,11 @@ const Solid = {
     gl.drawArrays(gl.TRIANGLES, ...this.mesh[name]);
   },
   show(alpha, draw) { if (alpha <= .02) return; if (alpha < .99) this.later.push([alpha, draw]); else { this.alpha = 1; draw(); } },
-  person(B, { gait = 0, go = 0, slow = 0, suit = [1, 1, 1], pants = suit.map(v => v * .72), skin = SKIN, hair = BROWN, shoe = [.45, .47, .55], stripes = 0, hold = null, hat = '', top = suit, arms = 0, shape = '', glove = skin }) {
-    const swing = Math.sin(gait) * go * (1 - slow * .35), low = slow * go * 1.6, up = Math.abs(Math.cos(gait)) * go * .7 - low, put = (...a) => this.put(a[0], B, ...a.slice(1)), slim = shape === 'bones' ? .5 : 1;
+  person(B, { gait = 0, go = 0, slow = 0, crouch = 0, suit = [1, 1, 1], pants = suit.map(v => v * .72), skin = SKIN, hair = BROWN, shoe = [.45, .47, .55], stripes = 0, hold = null, hat = '', top = suit, arms = 0, shape = '', glove = skin }) {
+    const swing = Math.sin(gait) * go * (1 - slow * .35), low = slow * go * 1.6, up = Math.abs(Math.cos(gait)) * go * .7 * (1 - crouch * .7) - low * (1 - crouch) - 4.2 * (2 - Math.cos(1.35 * crouch) - Math.cos(1.15 * crouch)), put = (...a) => this.put(a[0], B, ...a.slice(1)), slim = shape === 'bones' ? .5 : 1;
+    const leg = s => {                          // thigh and shin: how far each swings, and where knee and ankle are
+      const t = swing * s * .85, a = t + (1.35 - t * .5) * crouch, b = t - (1.15 + t * .5) * crouch, kx = Math.sin(a) * 4.2, kz = 9.5 + up - Math.cos(a) * 4.2; return { a, b, kx, kz, x: kx + Math.sin(b) * 4.2, z: Math.max(1.1, kz - Math.cos(b) * 4.2), f: t * (1 - crouch * .7) };
+    };
     if (shape === 'snow') {
       const white = [.93, .96, 1], coal = [.1, .1, .13], hop = Math.abs(swing) * 1.5;
       put('ball', white, [0, 0, 6.5 + hop], [7, 7, 6.5]); put('ball', white, [0, 0, 15.5 + hop], [5.3, 5.3, 5]); put('ball', white, [0, 0, 23 + hop], [4, 4, 3.9]); put('ball', [1, .5, .12], [5, 0, 22.8 + hop], [2.6, .8, .8]);
@@ -2650,14 +2655,16 @@ const Solid = {
       put('tube', coal, [0, 0, 26.4 + hop], [4.8, 4.8, .4]); put('tube', coal, [0, 0, 28.8 + hop], [3.1, 3.1, 2.3]); return;
     }
     for (const s of [1, -1]) {
-      const t = swing * s * .85; put('ball', pants, [0, s * 2.5, 9.5 + up], [2.3 * slim, 2.3 * slim, 5.2], t, 0, -4); put('ball', shoe, [0, s * 2.5, 9.5 + up], [3, 1.9, 1.5], t, 1.1, -8.4);
-      const raised = hold && s > 0, w = raised ? 1.75 : arms ? arms + swing * s * .15 : -swing * s * .95 + slow * .35;
+      const t = swing * s * .85, g = leg(s);
+      if (crouch < .02) { put('ball', pants, [0, s * 2.5, 9.5 + up], [2.3 * slim, 2.3 * slim, 5.2], t, 0, -4); put('ball', shoe, [0, s * 2.5, 9.5 + up], [3, 1.9, 1.5], t, 1.1, -8.4); }
+      else { put('ball', pants, [0, s * 2.7, 9.5 + up], [2.3 * slim, 2.3 * slim, 3.3], g.a, 0, -2.1); put('ball', pants, [g.kx, s * 2.7, g.kz], [2 * slim, 2 * slim, 3.1], g.b, 0, -2.1); put('ball', shoe, [g.x, s * 2.7, g.z], [3, 1.9, 1.5], g.f, 1.1, 0); }
+      const raised = hold && s > 0, w = raised ? 1.75 : arms ? arms + swing * s * .15 : -swing * s * .95 * (1 - crouch * .5) + slow * .35 * (1 - crouch) + crouch * .75;
       put('ball', suit, [-.2, s * 5.3, 16.8 + up], [1.9 * slim, 1.9 * slim, 4.6], w, 0, -3.2, stripes); put('ball', glove, [-.2, s * 5.3, 16.8 + up], [1.5, 1.5, 1.6], w, 0, -7.8);
       if (raised) this.grenade({ ...B, x: B.x + (Math.cos(B.a) * 9.5 - Math.sin(B.a) * 5.3) * B.k, y: B.y + (Math.sin(B.a) * 9.5 + Math.cos(B.a) * 5.3) * B.k, h: (B.h || 0) + (20 + up) * B.k, k: B.k * .5 }, hold);
       if (slim === 1) put('ball', skin, [0, s * 4.1, 23 + up], [.9, .8, 1.1]);
     }
     if (shape === 'bones') { put('tube', suit, [0, 0, 13.5 + up], [.9, .9, 4.5]); for (const z of [11.5, 14, 16.5]) put('ball', suit, [.6, 0, z + up], [2.7, 4.2, .75]); put('ball', suit, [0, 0, 9 + up], [2.2, 3.4, 1.3]); }
-    else put('ball', suit, [0, 0, 13.8 + up], [3.7, 5.2, 5.8], slow * go * -.2, 0, 0, stripes);
+    else put('ball', suit, [0, 0, 13.8 + up], [3.7, 5.2, 5.8 - crouch * .7], slow * go * -.2 * (1 - crouch) - crouch * .3, 0, 0, stripes);
     put('ball', skin, [.5, 0, 23.2 + up], [4, 4, 4.3]); if (slim === 1) put('ball', hat === 'clown' ? [1, .15, .15] : skin, [4.6, 0, 22.8 + up], hat === 'clown' ? [1.4, 1.4, 1.4] : [.8, .7, .7]);
     for (const s of [1, -1]) put('ball', [.06, .04, .04], [4, s * 1.6, 24 + up], slim === 1 ? [.5, .55, .7] : [.8, 1.1, 1.3]);
     if (shape === 'bones') return;
@@ -2720,7 +2727,7 @@ const Solid = {
     if (hat === 'neon') {                       // dark racing suit with light strips, smooth visor helmet
       const a = [.75, 1, .2], b = [1, .25, .7]; put('ball', top, [0, 0, z + .4], [5, 4.9, 5.1]); put('ball', b, [2.1, 0, z + .8], [3.3, 4.1, 1.7], 0, 0, 0, 0, lit);
       put('box', a, [-.6, 0, z + 5.2], [3.2, .4, .8], .1, 0, 0, 0, 1); for (const [q, c] of [[16.6, a], [13.8, b], [11, a]]) put('tube', c, [0, 0, q + up], [q > 16 ? 3.45 : 3.85, q > 16 ? 4.85 : 5.35, .3], 0, 0, 0, 0, 1);
-      for (const s of [1, -1]) { put('ball', s > 0 ? a : b, [0, s * 6, 19 + up], [1.5, 1.2, .8], 0, 0, 0, 0, 1); put('ball', a, [0, s * 2.5, 9.5 + up], [2.5, 2.4, .5], swing * s * .85, 0, -5.5, 0, 1); }
+      for (const s of [1, -1]) { put('ball', s > 0 ? a : b, [0, s * 6, 19 + up], [1.5, 1.2, .8], 0, 0, 0, 0, 1); { const g = leg(s); put('ball', a, [g.kx, s * 2.6, g.kz], [2.5, 2.4, .5], g.b, 0, -1.3, 0, 1); } }
     }
     if (hat === 'regent') {                     // burnt bronze armour with fire in the cracks, tall spiked crown, torn cape
       const hot = [1, .22 + .2 * lit, .06], dark = suit, wine = [.72, .1, .14], sway = swing * .5;
@@ -2737,8 +2744,8 @@ const Solid = {
       put('ball', [.1, .1, .16], [1.5, 0, z + .9], [3.55, 4.4, 1.6]); put('ball', cool, [2, 0, z + 1.2], [3.3, 4.1, .8], 0, 0, 0, 0, .8); put('ball', pink, [2.1, 0, z + .5], [3.3, 4, .6], 0, 0, 0, 0, .8);
       for (const [q, w] of [[18, 5.3], [15.2, 5.9], [12.4, 5.8]]) put('ball', puff, [0, 0, q + up], [w * .8, w, 1.9]); for (const q of [16.6, 13.8]) put('tube', seam, [0, 0, q + up], [4, 5.2, .25]);
       put('tube', puff, [-.2, 0, 19.6 + up], [3.9, 4.3, 1]); put('box', [.14, .13, .18], [4.6, 0, 15 + up], [.25, .3, 3.6]);
-      for (const s of [1, -1]) { const w = hold && s > 0 ? 1.75 : -swing * s * .95 + slow * .35; for (const d of [-1.2, -3.6, -6]) put('ball', puff, [-.2, s * 5.7, 16.9 + up], [2.5, 2.4, 1.55], w, 0, d);
-        put('ball', s > 0 ? cool : pink, [0, s * 2.5, 9.5 + up], [3.7, 2.4, .6], swing * s * .85, 1.1, -9.3, 0, 1); }
+      for (const s of [1, -1]) { const w = hold && s > 0 ? 1.75 : -swing * s * .95 * (1 - crouch * .5) + slow * .35 * (1 - crouch) + crouch * .75; for (const d of [-1.2, -3.6, -6]) put('ball', puff, [-.2, s * 5.7, 16.9 + up], [2.5, 2.4, 1.55], w, 0, d);
+        const g = leg(s); put('ball', s > 0 ? cool : pink, [g.x, s * 2.6, g.z], [3.7, 2.4, .6], g.f, 1.1, -.9, 0, 1); }
       for (let i = -2; i <= 2; i++) { const v = 2.6 * beat(i); put('box', i % 2 ? pink : cool, [-4.9, i * 1.4, 13 + v + up], [.3, .45, v], 0, 0, 0, 0, 1); }
     }
     if (hat === 'glowcap') {                    // a wide mushroom cap that shines from below
@@ -2912,7 +2919,7 @@ put('tube', GOLDEN, [-3.6, 0, 15], [.7, .7, 3]); for (let i = 0; i < 8; i++) { c
     for (const q of ghosts) if (caught || beamAt(q.x, q.y) <= .1) foe(q, caught ? RED : AMBER, q.k * Math.pow(1 - q.age / 1.5, 1.3));
     if (caught && catcher.kind) foe(catcher, RED, 1);
     for (const b of bottle ? [bottle] : duo ? L.flying : []) { const t = b.t / b.len; this.grenade({ x: b.x0 + (b.x - b.x0) * t, y: b.y0 + (b.y - b.y0) * t, a: b.t * 9, k: .75 * Math.min(1.6, fat()), h: 24 * (1 - t) + 4 + Math.sin(t * Math.PI) * 22 }, nadeOf(b)); }
-    const someone = (p, rgb, alpha, aimAt) => { const q = pose(p, aimAt), suit = suitOf(p, rgb), item = lookOf(p); this.show(alpha, () => this.person({ x: p.x, y: p.y, a: q.a, k }, { ...item, pants: suit === item.suit ? item.pants : undefined, suit, gait: q.gait, go: q.go, slow: q.slow, hold: aimAt ? look('grenade') : null })); };
+    const someone = (p, rgb, alpha, aimAt) => { const q = pose(p, aimAt), suit = suitOf(p, rgb), item = lookOf(p); this.show(alpha, () => this.person({ x: p.x, y: p.y, a: q.a, k }, { ...item, pants: suit === item.suit ? item.pants : undefined, suit, gait: q.gait, go: q.go, slow: q.slow, crouch: q.crouch, hold: aimAt ? look('grenade') : null })); };
     if (duo) for (const p of mates) someone(p, p.rgb, fading(p));
     someone(player, caught ? '255,90,90' : WHITE, fading(player), shot);
     for (const b of booms) { const t = (now - b.t) / .7; if (t < 1) this.show((1 - t) ** 2 * (calm ? .4 : .85), () => this.put('ball', { x: b.x, y: b.y, a: 0, k: (6 + 16 * Math.sqrt(t)) * fat(), h: 8 }, [1, .72, .32], [0, 0, 0], [1, 1, .8], 0, 0, 0, 0, 1)); }
@@ -2995,6 +3002,7 @@ const flipView = () => { if (!view.ok) return; const to = VIEWS[(VIEWS.indexOf(v
 $('pov').onpointerdown = e => { e.preventDefault(); flipView(); };      // at once, also while the other thumb steers
 $('pov').onclick = e => { if (!e.detail) flipView(); };                 // screen readers and keyboards
 for (const b of document.querySelectorAll('.view3')) b.onclick = () => { flipView(); b.blur(); };
+addEventListener('keydown', e => { if (e.code === 'KeyC' && !e.repeat && !e.ctrlKey && !e.metaKey && !e.altKey && phase === 'play' && !paused && !shared() && !$('hud').hidden) setSneak(!sneaking); });
 addEventListener('keydown', e => { if (e.code === 'KeyV' && !e.repeat && !e.ctrlKey && !e.metaKey && !e.altKey && e.target.tagName !== 'INPUT') flipView(); });
 
 /* ───────── Shop ─────────
