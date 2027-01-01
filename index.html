@@ -137,7 +137,9 @@ h2{margin:0 0 8px;font-size:clamp(34px,6vw,48px);line-height:1.05;font-weight:60
 #throw kbd{position:absolute;left:50%;top:-30px;min-width:24px;padding:0 5px;box-sizing:border-box;transform:translateX(-50%);border:1.5px solid #a9dcef;border-radius:6px;font:inherit;font-size:14px;line-height:21px}
 #pad{position:absolute;left:max(16px,env(safe-area-inset-left));bottom:max(16px,env(safe-area-inset-bottom));width:124px;height:124px;border-radius:50%;border:1.5px solid #6e6a62;background:#0008;pointer-events:none;visibility:hidden;display:none}
 .touch #pad{display:block}
-#pad::before{content:"";position:absolute;inset:23px;border-radius:50%;border:1.5px dashed #4a463e}
+#sneak{position:absolute;right:max(18px,env(safe-area-inset-right));bottom:calc(max(20px,env(safe-area-inset-bottom)) + 78px);width:68px;height:56px;border-radius:28px;border:1.5px solid #c9c4ba;background:#000a;color:#f4efe6;font:inherit;font-size:15px;font-weight:600;padding:0;cursor:pointer;touch-action:none}
+#sneak[aria-pressed=true]{background:#f4efe6;color:#140d00}
+body:not(.touch) #sneak{display:none}
 #pad i{position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-23px;border-radius:50%;background:#8d887e}
 #pad.on i{background:#c9c4ba}#pad.loud i{background:#fff}
 body.lesson #hint{width:fit-content;box-sizing:border-box;padding:8px 22px 10px;border-radius:14px;background:#0e2148;top:92px;bottom:auto;left:20px;right:20px;max-width:25em;font-size:clamp(26px,3.2vw,42px);line-height:1.2;font-weight:600;color:#fff;text-wrap:balance}
@@ -156,7 +158,7 @@ body.lesson.touch #hint{top:calc(max(8px,env(safe-area-inset-top)) + 86px)}
 #mousepic{width:58px;fill:#0b0a08;stroke:#6d675c;stroke-width:2}#mousepic .lmb.hit{fill:#ffb000;stroke:#ffb000;animation:press 1s infinite}
 @keyframes press{0%,55%,100%{transform:none}25%{transform:translateY(4px)}}
 .touch #board3{display:none}
-.touch #coach{bottom:calc(max(16px,env(safe-area-inset-bottom)) + 134px)}
+.touch #coach{bottom:calc(max(16px,env(safe-area-inset-bottom)) + 146px)}
 #film{position:absolute;left:22px;bottom:22px;margin:0;width:clamp(150px,calc(50vw - 230px),290px);pointer-events:none}
 #film canvas{display:block;position:static;width:100%;height:auto;aspect-ratio:168/104;box-sizing:border-box;border:1.5px solid #35507f;border-radius:10px;background:#0d1a38}
 #film figcaption{font-size:15px;color:#a9c4ee;margin:0 0 5px 2px}
@@ -165,8 +167,8 @@ body.lesson.touch #hint{top:calc(max(8px,env(safe-area-inset-top)) + 86px)}
 .touch #film.tall{width:88px;left:calc(50% + 27px);margin-left:-44px;bottom:max(8px,env(safe-area-inset-bottom))}
 #film.tall canvas{aspect-ratio:88/140}
 @media (max-height:699px){#film{width:clamp(130px,calc(50vw - 230px),220px)}}
-#pad u,#throw u{position:absolute;left:50%;top:50%;width:52px;height:52px;margin:-26px;border-radius:50%;border:3px solid #ffb000;background:#ffb00055;opacity:0;pointer-events:none;box-sizing:border-box}
-#pad.help,#throw.help{border-color:#ffb000;border-style:solid;box-shadow:0 0 18px #ffb00088}
+#pad u,#throw u,#sneak u{position:absolute;left:50%;top:50%;width:52px;height:52px;margin:-26px;border-radius:50%;border:3px solid #ffb000;background:#ffb00055;opacity:0;pointer-events:none;box-sizing:border-box}
+#pad.help,#throw.help,#sneak.help{border-color:#ffb000;border-style:solid;box-shadow:0 0 18px #ffb00088}
 .keys{display:inline}
 .drag,.touch .keys{display:none}
 .touch .drag{display:inline}
@@ -200,6 +202,7 @@ body.lesson.touch #hint{top:calc(max(8px,env(safe-area-inset-top)) + 86px)}
 </header>
 <div id="kit" hidden><span>Panic<div><i id="panic"></i></div></span><span id="doorKeys"></span></div>
 <button id="throw" hidden aria-label="Throw bottle"><span id="knob"><svg viewBox="0 0 24 30"><path d="M9.5 2h5v8c3 2 4 4 4 7v11h-13V17c0-3 1-5 4-7z"/></svg><span id="left"></span></span><kbd class="keys" id="bkey">E</kbd><u></u></button>
+<button id="sneak" aria-pressed="false" hidden>Sneak<u></u></button>
 <div id="pad" aria-hidden="true"><i></i><u></u></div>
 <figure id="film" hidden aria-hidden="true"><figcaption>How it's done</figcaption><canvas></canvas></figure>
 <div id="coach" hidden aria-hidden="true"><p id="coachp"></p><div id="board3"><div id="keyb"><div class="k1"><kbd>Q</kbd><kbd data-k="KeyW">W</kbd><kbd data-k="KeyE">E</kbd><kbd>R</kbd><kbd>T</kbd></div><div class="k2"><kbd data-k="KeyA">A</kbd><kbd data-k="KeyS">S</kbd><kbd data-k="KeyD">D</kbd><kbd>F</kbd><kbd>G</kbd></div><div class="k3"><kbd data-k="ShiftLeft">Shift</kbd><kbd>Z</kbd><kbd>X</kbd><kbd>C</kbd><kbd>V</kbd></div></div><div id="keya"><div class="a1"><kbd data-k="ShiftLeft">Shift</kbd><kbd data-k="ArrowUp">↑</kbd></div><div class="a2"><kbd data-k="ControlRight">Ctrl</kbd><kbd data-k="ArrowLeft">←</kbd><kbd data-k="ArrowDown">↓</kbd><kbd data-k="ArrowRight">→</kbd></div></div><svg id="mousepic" viewBox="0 0 60 88"><path class="lmb" d="M29 3v31H4V28C4 14 14 3 29 3z"/><path d="M31 3v31h25V28C56 14 46 3 31 3zM4 37h52v22a26 26 0 0 1-52 0z"/></svg></div></div>
@@ -214,7 +217,7 @@ body.lesson.touch #hint{top:calc(max(8px,env(safe-area-inset-top)) + 86px)}
   <div id="grid"></div>
   <div id="extras"><div id="lessons"><span>Tutorial</span><button data-n="-1">1 Sneak</button><button data-n="-2">2 Listen</button><button data-n="-3">3 Throw</button></div><button id="boardb" hidden>Leaderboard</button></div>
   <p class="how keys" style="max-width:none"><b>WASD</b> or <b>arrows</b> to move, <b>Shift</b> to sneak, <b>E</b> or <b>right Ctrl</b> then <b>click</b> to throw a bottle.</p>
-  <p class="how drag" id="howto"><b>Stick</b> to move, <b>a little</b> to sneak. Drag the <b>bottle</b> to throw. <b>Pinch</b> to zoom.</p>
+  <p class="how drag" id="howto"><b>Stick</b> to move, tap <b>Sneak</b> to be silent. Drag the <b>bottle</b> to throw. <b>Pinch</b> to zoom.</p>
 </main>
 
 <section class="screen" id="pause" hidden>
@@ -490,7 +493,7 @@ function useKeys(on) {
 }
 const spoken = text => {
   const touch = isTouch();
-  return text.replace('{Walk}', touch ? 'Push the stick all the way to walk' : arrows ? 'Walk with the arrow keys' : 'Walk with WASD or the arrow keys').replace('{Sneak}', touch ? 'Push the stick only a little to sneak silently' : 'Hold Shift to sneak silently').replace('{Throw}', touch ? 'Drag the bottle to aim and let go to throw it' : 'Press ' + (arrows ? 'right Ctrl' : 'E') + ', aim with the mouse and click to throw a bottle');
+  return text.replace('{Walk}', touch ? 'Push the stick to walk' : arrows ? 'Walk with the arrow keys' : 'Walk with WASD or the arrow keys').replace('{Sneak}', touch ? 'Tap Sneak to walk silently' : 'Hold Shift to sneak silently').replace('{Throw}', touch ? 'Drag the bottle to aim and let go to throw it' : 'Press ' + (arrows ? 'right Ctrl' : 'E') + ', aim with the mouse and click to throw a bottle');
 };
 /* The coach steps in when a player gets stuck on a step: caught twice, three wrong moves, or a long wait.
    It works out the next move and shows it on a picture of the keyboard, or as a finger on the real stick and bottle. */
@@ -523,11 +526,11 @@ function nextMove() {                           // which way, how, or why to wai
 }
 function throwTarget() { const [x, y] = L.flipped ? [CORNER[1], CORNER[0]] : CORNER; return { x: x * T, y: y * T }; }
 function drawCoach(on) {
-  const touch = isTouch(), pad = $('pad'), but = $('throw');
-  $('coach').hidden = !on; pad.classList.remove('help'); but.classList.remove('help');
-  pad.lastChild.style.opacity = but.lastChild.style.opacity = 0;
+  const touch = isTouch(), pad = $('pad'), but = $('throw'), quiet = $('sneak');
+  $('coach').hidden = !on;
+  for (const b of [pad, but, quiet]) { b.classList.remove('help'); b.lastChild.style.opacity = 0; }
   if (!on) return;
-  const m = nextMove(), hit = new Set(); let say = m.wait;
+  const m = nextMove(), hit = new Set(), tap = touch && !m.throw && m.wait === undefined && m.sneak !== sneaking; let say = m.wait;
   if (m.throw) {
     if (touch) say = 'Drag this way, then let go';
     else if (mouse.on) say = 'Point at the blue circle, then click';
@@ -535,14 +538,14 @@ function drawCoach(on) {
   } else if (m.wait === undefined) {
     const way = m.x ? m.x > 0 ? 3 : 1 : m.y > 0 ? 2 : 0, key = (arrows ? '↑←↓→' : 'WASD')[way];
     hit.add(arrows ? ['ArrowUp', 'ArrowLeft', 'ArrowDown', 'ArrowRight'][way] : 'Key' + key); if (m.sneak) hit.add('ShiftLeft');
-    say = touch ? m.sneak ? 'Push only a little, and hold' : 'Push all the way, and hold' : m.sneak ? 'Hold Shift and ' + key + ' together' : 'Hold ' + key;
+    say = tap ? m.sneak ? 'Tap Sneak' : 'Tap Sneak to stop sneaking' : touch ? 'Push the stick, and hold' : m.sneak ? 'Hold Shift and ' + key + ' together' : 'Hold ' + key;
   }
   if ($('coachp').textContent !== say) $('coachp').textContent = say;
   for (const k of $('board3').querySelectorAll('[data-k]')) { const c = k.dataset.k, down = keys.has(c) || (c === 'ShiftLeft' && keys.has('ShiftRight')); k.className = (hit.has(c) ? 'hit' : '') + (down ? ' down' : ''); }
   $('mousepic').style.display = m.throw ? '' : 'none'; $('mousepic').firstChild.setAttribute('class', 'lmb' + (m.throw && mouse.on ? ' hit' : ''));
   if (!touch || m.wait !== undefined) return;
   // a finger that presses, slides and lets go, again and again
-  let x = m.x, y = m.y, far = m.sneak ? 26 : 56, el = pad;
+  let x = m.x, y = m.y, far = tap ? 0 : 56, el = tap ? quiet : pad;
   if (m.throw) { const q = throwTarget(), dx = q.x - player.x, dy = q.y - player.y, d = Math.hypot(dx, dy); x = dx / d; y = dy / d; far = AIM_MAX * Math.min(1, d / THROW); el = but; }
   const t = now % 1.8 / 1.8, go = Math.min(1, Math.max(0, (t - .15) / .35)), ease = go * go * (3 - 2 * go);
   el.classList.add('help'); el.lastChild.style.opacity = t < .1 ? t * 10 : t > .85 ? (1 - t) / .15 : 1;
@@ -632,16 +635,16 @@ function drawFilm() {
   // hands
   const dir = goes(t, S.path)[2], down = moving, slow = !!S.sneak, seg = Math.abs(Math.cos(dir)) > .7 ? Math.cos(dir) > 0 ? 3 : 1 : Math.sin(dir) > 0 ? 2 : 0;
   if (touch) {
-    const cx = tall ? 69 : 84, cy = tall ? 70 : 82, bottle = S.throwAt > 0, r = 15;
+    const bottle = S.throwAt > 0, cx = tall ? 69 : bottle ? 84 : 64, cy = tall ? bottle ? 70 : 88 : 82, r = 15;
     let x = 0, y = 0, held = down;
     if (bottle) { const [a, b] = P(...S.mark), [q, w] = P(px, py), d = Math.hypot(a - q, b - w); x = (a - q) / d * 13 * aimed; y = (b - w) / d * 13 * aimed; held = t > .7 && t < S.throwAt; if (!held) x = y = 0; }
-    else if (down) { const far = slow ? 5 : 13; x = tall ? Math.sin(dir) * far : Math.cos(dir) * far; y = tall ? Math.cos(dir) * far : Math.sin(dir) * far; }
+    else if (down) { const far = 13; x = tall ? Math.sin(dir) * far : Math.cos(dir) * far; y = tall ? Math.cos(dir) * far : Math.sin(dir) * far; }
     g.lineWidth = 1.3; g.strokeStyle = bottle ? '#a9dcef' : '#8d95a8'; dot(cx, cy, r); g.stroke();
-    if (!bottle) { g.setLineDash([2, 2]); g.strokeStyle = '#5a6684'; dot(cx, cy, 8.5); g.stroke(); g.setLineDash([]); }
+    if (!bottle) cap(tall ? 52 : 92, tall ? 44 : 74, 34, 'Sneak', slow && t > .25);
     g.fillStyle = held ? '#ffb000' : '#76809a'; dot(cx + x, cy + y, 6); g.fill();
     return;
   }
-  const cap = (x, y, w, text, lit) => {
+  function cap(x, y, w, text, lit) {
     g.beginPath(); g.roundRect(x, y + (lit ? 1 : 0), w, 15, 3); g.fillStyle = lit ? '#ffb000' : '#0d1a38'; g.fill(); g.strokeStyle = lit ? '#ffb000' : '#4a5d88'; g.lineWidth = 1; g.stroke();
     g.fillStyle = lit ? '#140d00' : '#8fa0c4'; g.font = (lit ? '700 ' : '') + '9px system-ui,sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(text, x + w / 2, y + 8 + (lit ? 1 : 0));
   };
@@ -1051,7 +1054,7 @@ function emit(x, y, max, speed, opt = {}) {
 /* ───────── Simulation ───────── */
 function readInput() {
   if (demo) return bot();
-  let x = 0, y = 0, slow = keys.has('ShiftLeft') || keys.has('ShiftRight');
+  let x = 0, y = 0, slow = keys.has('ShiftLeft') || keys.has('ShiftRight') || sneaking;
   if (keys.has('KeyA') || keys.has('ArrowLeft')) x--;
   if (keys.has('KeyD') || keys.has('ArrowRight')) x++;
   if (keys.has('KeyW') || keys.has('ArrowUp')) y--;
@@ -1060,15 +1063,17 @@ function readInput() {
   if (m) return { x: x / m, y: y / m, v: slow ? SLOW : FAST };
   if (stick.id !== null) {
     x = stick.x - stick.x0; y = stick.y - stick.y0; m = Math.hypot(x, y);
-    if (m > 7) return { x: x / m, y: y / m, v: m < STICK_QUIET ? SLOW : FAST };
+    if (m > 7) return { x: x / m, y: y / m, v: (isTouch() ? sneaking : m < STICK_QUIET) ? SLOW : FAST };
   }
   return { x: 0, y: 0, v: 0 };
 }
-const STICK_MAX = 62, STICK_QUIET = 38;
+const STICK_MAX = 62, STICK_QUIET = 38;         // dragging with a mouse: a short pull sneaks. On phones the Sneak button does that
+let sneaking = false;
+function setSneak(on) { sneaking = on; $('sneak').setAttribute('aria-pressed', on); }
 /* On phones the stick stays in its corner. A touch near it steers, measured from its fixed middle. */
 function drawPad() {
   const held = stick.id !== null && stick.fixed, dx = held ? stick.x - stick.x0 : 0, dy = held ? stick.y - stick.y0 : 0, m = Math.hypot(dx, dy), k = Math.min(1, STICK_MAX / (m || 1));
-  $('pad').classList.toggle('on', held); $('pad').classList.toggle('loud', held && m >= STICK_QUIET);
+  $('pad').classList.toggle('on', held); $('pad').classList.toggle('loud', held && m > 7 && !sneaking);
   $('pad').firstChild.style.transform = `translate(${dx * k}px,${dy * k}px)`;
 }
 function padHome() { const r = $('pad').getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; }
@@ -1455,7 +1460,7 @@ function show(id) {
   for (const s of ['title', 'pause', 'end', 'account', 'board']) $(s).hidden = s !== id;
   $('pad').style.visibility = id === 'hud' ? 'visible' : 'hidden';
   $('hud').hidden = $('kit').hidden = id !== 'hud' && id !== 'pause';
-  $('throw').hidden = id !== 'hud';
+  $('throw').hidden = $('sneak').hidden = id !== 'hud';
   $('skip').hidden = id !== 'hud' || !L.steps; boxed = '';      // placed again with the text box
   $('alert').hidden = true;
   if (id !== 'hud') $('coach').hidden = $('film').hidden = true;
@@ -1489,7 +1494,7 @@ function toTitle() {
   if (!demo) startDemo();
 }
 function begin(n) {
-  Object.assign(coach, { caught: [], wrong: 0, stuck: 0 }); Snd.unlock(); keys.clear(); loadLevel(n); }
+  Object.assign(coach, { caught: [], wrong: 0, stuck: 0 }); Snd.unlock(); keys.clear(); setSneak(false); loadLevel(n); }
 function pause(on) {
   if (phase !== 'play' || paused === on) return;
   paused = on; keys.clear(); stick.id = null; dropAim();
@@ -1622,6 +1627,8 @@ $('boardj').onclick = () => openAccount(true, boardLevel);
 $('rankj').onclick = () => openAccount(true, li);
 $('rankb').onclick = () => openBoard(li);
 addEventListener('pointermove', e => { if (e.pointerType === 'mouse') { mouse.x = e.clientX; mouse.y = e.clientY; } });
+// on or off at once when touched, also while the other thumb holds the stick
+$('sneak').addEventListener('pointerdown', e => { e.preventDefault(); Snd.unlock(); if (phase === 'play' && !paused) setSneak(!sneaking); });
 // bottle button. Mouse: same as E. Touch: tap to throw ahead, or drag it like a stick to aim; back to the middle cancels
 $('throw').addEventListener('pointerdown', e => {
   e.preventDefault(); Snd.unlock();
@@ -1676,7 +1683,7 @@ function zoomTo(z) {
 function fit() {
   if (!L) return;
   const touch = isTouch(), low = H < 560 && W > H, pad = $('pad').getBoundingClientRect();
-  cam.top = !touch ? 70 : low ? 60 : 92; cam.end = !touch ? 70 : low ? 6 : H - pad.top + 8;       // room for the bars above and below
+  cam.top = !touch ? 70 : low ? 60 : 92; cam.end = !touch ? 70 : low ? 6 : H - pad.top + 18;       // room for the bars above and below
   cam.left = touch && low ? pad.right + 8 : 0; cam.right = touch && low ? 94 : 0;                // the stick on one side, the bottle on the other
   if (L.steps) { cam.top = low ? 116 : touch ? H < 700 ? 246 : 280 : 216; if (!touch) cam.end = H < 700 ? 180 : 230; else if (!low) cam.end += 40; }     // room for the big text and the keyboard
   if (TIPS[li] && !L.grown) {                   // keep the map clear of the text that explains something new
